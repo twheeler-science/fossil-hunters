@@ -1,5 +1,10 @@
 # Fossil Hunters development tracker
 
+## Drill input responsiveness (Dec. 10, private teacher preview)
+
+- Reproduced a quick Up press being lost between animation frames. Initial direction input moves one tile immediately; a hold repeats after an initial delay. Pointer release, cancellation and lost capture stop repeats. Up at 0 m now reports that the rig is already at the surface. No change to fuel, excavation or return rules.
+- Exact packed build verified in desktop and touch Chromium: quick Up/W, on-screen tap, keyboard button activation, intentional hold and release, and surface feedback. Canyon rig/save regression also passed. Code `72f3535`, test `07d7d11`, private deployment `appgdep_6b1b17446a2c8191b70adc6a79ba1ec4`. Public game and Classroom unchanged.
+
 ## Workshop rig comparison (Dec. 10, private teacher preview)
 
 - Compare each rig’s actual scan range, cargo slots, fuel capacity and drill level before equipping. Rock fuel is compared at the same drill level, so the intrinsic Scout and Deep Bore tradeoffs are not confused with upgrades. Locked cards show starting specifications; unlocked cards reflect the individual rig’s saved upgrades. No balance, save or spending rules changed.
