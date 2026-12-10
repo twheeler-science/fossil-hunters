@@ -22,7 +22,7 @@ with sync_playwright() as p:
  click(locked,'Enter Rig Workshop')
  expect(locked.locator('#chooseRig-scout')).to_be_disabled()
  expect(locked.locator('#chooseRig-bore')).to_be_disabled()
- expect(locked.locator('#rigPaint option[value=chroma]')).to_be_disabled()
+ locked.locator('#paintCollection summary').click(); expect(locked.locator('.paintCard[data-rarity=chroma]')).to_contain_text('Locked')
  locked.close()
  lev={}
  for rig,scan,slots in [('scout',40,5),('bore',25,4)]:
@@ -49,7 +49,7 @@ with sync_playwright() as p:
   expect(q.locator('#log')).to_contain_text('Canyon Chroma paint')
   click(q,'Enter Rig Workshop')
   before=q.locator('#rigStats').inner_text()
-  q.locator('#rigPaint').select_option('chroma')
+  q.locator('#paintCollection summary').click(); q.locator('#paint-chroma').click()
   expect(q.locator('#shopRig')).to_have_attribute('data-paint','chroma')
   expect(q.locator('#rigStats')).to_have_text(before)
   click(q,'Cargo rack: upgrade for 140 RC')
