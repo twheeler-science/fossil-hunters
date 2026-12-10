@@ -28,6 +28,11 @@
 - Illustrated base camp skyline, four cached rock textures, visible strata labels, shaded excavated tunnels, rover sprite with headlamp, and individually drawn fossils. Museum cases use matching fossil illustrations, glass reflections, and a framed floor plan. No gameplay rules changed.
 - Inspected Chromium screenshots at surface/depth and in the museum. Verified deeper digging, specimen artwork, full expedition regressions, and narrow layout. The visual pass is in private preview only; production remains unchanged.
 
+## Illustrated discoveries (private preview)
+
+- Each fossil find opens a pause card with the fossil’s illustration, a short fact, game rarity, and simulated stratum/depth. Continue returns at the same location; fuel and movement are frozen while reading. Game rarity and simulated placement do not claim real-world rarity or age. Specimens still enter the museum only after being banked. Fossil fact references: [NPS fossil overview](https://www.nps.gov/subjects/fossils/about-fossils.htm), [Katmai fossils](https://www.nps.gov/katm/learn/nature/fossils.htm), [Grand Canyon fossils](https://www.nps.gov/grca/learn/nature/fossils.htm), and [brachiopods](https://www.nps.gov/articles/000/fossil-brachiopods.htm).
+- Chromium verified the card, art, accessible focus, depth/fuel freeze, Continue, and museum banking at desktop and 390 px. Gallery, effects, soundtrack and Node tests passed. Production remains unchanged.
+
 ## v0.3 development record (historical)
 
 
