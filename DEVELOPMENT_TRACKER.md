@@ -66,6 +66,11 @@
 - Base camp opens a separate illustrated service garage with four real upgrade stations, visible rig attachments, earned credit balance, permit messages, and its own original music loop using the existing controls. Keeps established prices and save data. Workshop checks, all five scanner stages, and the full three-expedition regression passed in Chromium.
 - The expandable museum plaque now leads with Steno’s 1666 shark observation, the 1669 sediment and layer explanation, and a brief biographical note. The fictional field-camp history is explicitly marked. Keyboard, touch, collapse, and narrow layouts passed; owner-private deployment confirmed. No public release.
 
+## Drill dashboard (private playtest)
+
+- The mine has a sticky digital depth/stratum, fuel and cargo HUD above the canvas. Fuel and cargo have readable counters and meters. Fuel marks the amount needed to return; contextual labels warn when to return or when reserve is insufficient, and flag a full hold. It does not change the underlying economy.
+- Chromium verified sticky positioning, actual drilling and specimen collection, warning states, return reset, 320 px and 390 px layouts, and the existing workshop and all three expedition flows. Public build unchanged.
+
 ## In progress / release gates
 
 1. Private media: the approved brown-hat concept and original 211.35-second voice memo were recovered into authorized workspace storage. A portrait crop and 26 clips were packaged into a private, local QA fixture using temporary captions. All 26 clips decoded in headless desktop Chromium; an actual recording played via the welcome button, 32% volume applied, mute paused without erasing the caption, and clip 26’s separate transcript panel worked. All 26 clips have edited captions and cue assignments. The current private build removes the recordings browser. Final packaged build passed the three-expedition Chromium playthrough and real-media controls. Some spoken-word nuances and a managed Chromebook remain to verify. Do not add real likeness/recordings to this public repository; a branch is not an access boundary.
