@@ -6,6 +6,13 @@
 - The only Classroom post with the direct link is Science Game Lab. The download-only item was removed. The private teacher Site is a separate preview, not the student link.
 - Future changes remain on this development branch until explicitly approved. Next priorities are evidence diagrams, accessibility, feedback, and mining/museum balance.
 
+## Museum and dialogue development preview (Dec. 9)
+
+- The museum is a separate walkable gallery at base, with eight selectable exhibit cases, secured finds, specimen labels and collection milestones. Keyboard arrow/WASD and E, as well as on-screen controls, work. Players return to the same mine after leaving the gallery.
+- Removed the recordings browser. Dialogue now plays from gameplay events: expedition start, discovery, fuel warning, rescue, research, museum arrival and inspection. Captions remain available with audio muted. Original assets are injected into the separate test build using the existing packer; do not publish the next version without approval.
+- Chromium passed `tests/test-gallery.py` at 1366 px and 414 px using the original media; passed the three-expedition regression and existing Node smoke tests. Managed school Chromebook not independently verified. Public v0.3 and its Classroom link were left unchanged.
+- Preserve the existing live one-time v0.2 save-migration logic when packaging the next authorized public update.
+
 ## v0.3 development record (historical)
 
 
