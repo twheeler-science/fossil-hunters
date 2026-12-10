@@ -1,5 +1,11 @@
 # Fossil Hunters development tracker
 
+## Workshop permit help and paint pairs (Dec. 10, private teacher preview)
+
+- Locked Drill, Fuel tank, Cargo rack and Scanner upgrades now show the Deep Survey Permit and exact price. “How to unlock” explains the next step using current document count and links back to the mine or straight to the Research Lab. Viewing help spends nothing; the original price and unlock rules are unchanged. Code `3d29e11`.
+- Uncommon: Survey Stripe and Rose Quartz. Rare: Strata Silver and Amethyst Pearl. Chroma: Canyon Chroma and Aurora Chroma. Each pair unlocks together through its existing milestone. Factory, Wildcat and existing saved finishes are unchanged. Finishes change appearance only. Code `07c9480`.
+- Chromium keyboard and touch passed progress at 0/1/3 strata, all four upgrade disclosures, the permit path and a post-unlock purchase, all tier gates and swatches, cosmetic stat invariance, old paint compatibility, rig/canyon rewards and forest replay. Published only to the owner-private preview, deployment `appgdep_6b1add88fb948191b030dae1141b3d3e`. Production, main and Classroom unchanged; school-managed Chromebook verification remains pending.
+
 ## Petrified Forest (Dec. 10, private teacher preview)
 
 - A fourth, optional area unlocks with the Deep Survey Permit. First Descent and the existing Canyon-to-Timeline unlock order are unchanged. Surface wood rewards lateral travel; shallow forest beds have ginkgo impressions and a concealed conifer cone. New surveys vary placements. A safe return with a cone earns a one-time +100 RC.
