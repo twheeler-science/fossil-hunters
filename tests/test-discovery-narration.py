@@ -1,0 +1,33 @@
+"""Test discovery voice cadence independently from browser audio throttling."""
+from pathlib import Path
+import os,sys
+from playwright.sync_api import sync_playwright,expect
+with sync_playwright() as p:
+ b=p.chromium.launch(**({'executable_path':os.environ['CHROMIUM_PATH']} if 'CHROMIUM_PATH' in os.environ else {}),args=['--no-sandbox','--disable-dev-shm-usage'])
+ t=b.new_page()
+ t.add_init_script('Math.random=()=>0.5')
+ t.goto(Path(sys.argv[1]).resolve().as_uri())
+ btn=lambda name:t.get_by_role('button',name=name,exact=True)
+ btn('▼ Drill').click()
+ t.wait_for_function("lastCue==='welcome' && voiceClip && voiceClip.currentTime>0.02")
+ t.evaluate("lastVoice=-Infinity")
+ for _ in range(3):btn('▼ Drill').click()
+ expect(t.get_by_role('dialog',name='Fern impression')).to_be_visible()
+ expect(t.locator('#dialog .dialogCaption')).to_be_empty()
+ assert t.evaluate("lastCue==='welcome' && lastFx==='find'")
+ btn('Continue').click()
+ t.evaluate('x=10;y=9;grid[10][10].f=3;grid[11][10].f=3;lastVoice=-Infinity;refresh()')
+ btn('▼ Drill').click()
+ expect(t.get_by_role('dialog',name='Belemnite')).to_be_visible()
+ expect(t.locator('#dialog .dialogCaption')).to_contain_text('belongs in the museum')
+ assert t.evaluate('lastFx==="rare" && state.rareNarration.join(",")==="0"')
+ btn('Continue').click()
+ t.evaluate('lastVoice=-Infinity')
+ btn('▼ Drill').click()
+ expect(t.get_by_role('dialog',name='Belemnite')).to_be_visible()
+ expect(t.locator('#dialog .dialogCaption')).to_be_empty()
+ assert t.evaluate('lastFx==="rare" && state.rareNarration.length===1')
+ t.reload()
+ assert t.evaluate('state.rareNarration.join(",")==="0"')
+ b.close()
+print('PASS: common finds retain cards and sound, first rare narrated, repeat rare silent, limit survives reload.')
