@@ -57,6 +57,10 @@
 - The camera starts close to the drill and current layer. All four Workshop Scanner upgrades widen the view and scan radius, ending at the full mine width. The camera follows the drill, clamps to the mine edges and shows scanner level, current stratum and depth.
 - Chromium verified all five levels, real workshop purchases, camera edges, maximum level and persistence, and the 390 px layout. Inspected starter and max screenshots. Specimen Exchange regression passed. Owner-only preview deployed; public build and Classroom unchanged.
 
+## Steno Institute name and museum history (private playtest)
+
+- Museum entrance has a collapsed, optional plaque with the real Nicolaus Steno and the fictional institute’s field-camp origin. A [NASA history](https://science.nasa.gov/earth/earth-observatory/nicolaus-steno/) link distinguishes historical facts from game lore. Desktop keyboard and mobile touch expansion, collapse, and return to the mine passed in Chromium. Production unchanged.
+
 ## In progress / release gates
 
 1. Private media: the approved brown-hat concept and original 211.35-second voice memo were recovered into authorized workspace storage. A portrait crop and 26 clips were packaged into a private, local QA fixture using temporary captions. All 26 clips decoded in headless desktop Chromium; an actual recording played via the welcome button, 32% volume applied, mute paused without erasing the caption, and clip 26’s separate transcript panel worked. All 26 clips have edited captions and cue assignments. The current private build removes the recordings browser. Final packaged build passed the three-expedition Chromium playthrough and real-media controls. Some spoken-word nuances and a managed Chromebook remain to verify. Do not add real likeness/recordings to this public repository; a branch is not an access boundary.
