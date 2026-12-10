@@ -1,5 +1,10 @@
 # Fossil Hunters development tracker
 
+## First Descent audio revision (Dec. 10, private teacher preview)
+
+- Replaced the original mining loop with “Beneath the Quiet”: 63 BPM, sparse brushed drums, low sustained harmony, and delayed electric-key notes. Scope limited to First Descent. The six other tracks rendered identically to the previous build.
+- Desktop and touch-width Chromium verified area transitions, actual narration ducking, and audio controls. Offline renders passed without clipping. Code `d054378`; owner-private deployment `appgdep_6b1adf48f18481919538f00a9aa8a41d`. Student version, main and Classroom unchanged.
+
 ## Area soundtracks (Dec. 10, private teacher preview)
 
 - Four original lo-fi arrangements distinguish First Descent, Across the Canyon, Between the Marks and Petrified Forest. The museum has a percussion-free chamber waltz; the garage has bass, shuffled drums and metallic accents. Research has its own subdued cue. All are synthesized locally with no soundtrack downloads or licensing dependencies.
