@@ -1,5 +1,11 @@
 # Fossil Hunters development tracker
 
+## Real fossil specimen photos (Dec. 10, private teacher preview)
+
+- Discovery cards now show eight distinct real specimen photos, labeled as examples, with source, license, alt text, and resize attribution. Images are embedded (about 305 KB additional HTML); no school network request is needed to view them. Facts, game rarity, narration, and quick notices for routine duplicates are unchanged.
+- Fixed a touch issue where the same tap that uncovered a fossil could activate Continue. Chromium verified each photo through excavation on desktop and at a 390 × 650 touch viewport: image decoding without external network, Continue visibility, keyboard/touch activation, focus return, and fast duplicate feedback. Source `0892e11`; regression `5e2e434`.
+- Published to the owner-only teacher preview (deployment `appgdep_6b1ad65b351081918c7231f10f4a99e4`). Main, the student game, and Classroom are unchanged. School-managed Chromebook verification is still pending.
+
 ## Steno museum artifact (Dec. 10, development branch)
 
 - The optional museum plaque now includes the public-domain shark-head and teeth engraving published with Steno’s 1667 study, with a source credit, alt text, and one optional observation. The 75 KB image is embedded; the classroom network does not have to reach Wikimedia.
