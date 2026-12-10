@@ -27,7 +27,26 @@
 .loadout{margin:10px 0;padding:10px;border:1px solid #566c70;border-radius:8px;background:#182930}.loadout h3{margin:0 0 4px}.loadout p{margin:4px 0 9px}.rigChoices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.rigChoice{text-align:left;width:100%;margin:0;line-height:1.3}.rigChoice strong,.rigChoice span{display:block}.rigChoice span{margin-top:4px;font-size:.83em}.rigChoice .rigCardStats{margin:7px 0 0;border-top:1px solid currentColor;padding-top:6px;font-variant-numeric:tabular-nums}.rigChoice .rigCardStats span{margin-top:2px;font-size:1em}.rigChoice[aria-pressed="true"]{border:2px solid #ffd78f;background:#374b4c}.rigChoice:disabled{opacity:.75}.rigPaint{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}.rigPaint select{max-width:100%}.rigStats{color:#ffdea2;font-weight:650}.rigBody{fill:var(--bodyPaint,#9d6336)}.rigTrim{fill:var(--trimPaint,#ebbb61)}.shopRig[data-paint="chroma"] .rigTrim{fill:url(#chromaStripe)}.shopRig[data-paint="aurora"] .rigTrim{fill:url(#auroraStripe)}.shopRig[data-rig="scout"] .scoutSilhouette,.shopRig[data-rig="bore"] .boreSilhouette{display:inline}.scoutSilhouette,.boreSilhouette{display:none}@media(max-width:500px){.rigChoices{grid-template-columns:1fr}.rigPaint{display:grid}}
 
 .paintCollection{border:1px solid #657e80;border-radius:8px;background:#172a32;padding:12px;margin:12px 0}.paintCollection summary{cursor:pointer;color:#ffe2a7}.paintCollection summary span{display:inline-block;margin-left:6px;color:#d4e2e3;font-size:.85rem}.paintCards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.paintCard{display:flex;flex-direction:column;align-items:flex-start;gap:5px;padding:8px;border:1px solid #647a7a;border-radius:7px;background:#1e333b}.paintCard[data-equipped="true"]{outline:2px solid #ffd78f;outline-offset:-2px}.paintSample{width:100%;height:26px;border:1px solid #b7c3be;border-radius:4px;background:linear-gradient(150deg,var(--sampleShade) 0 42%,var(--sampleMain) 43% 89%,var(--sampleShade) 90%)}.paintSample[data-paint=wildcat]{background:linear-gradient(150deg,#173966 0 13%,#285ca7 14% 62%,#70da79 63% 86%,#285ca7 87%)}.paintSample[data-paint=chroma]{background:linear-gradient(115deg,#78e4e1,#c69cff 52%,#ff9abe)}.paintSample[data-paint=aurora]{background:linear-gradient(115deg,#1b3763 10%,#59edc1 28%,#6399ff 53%,#ffc978 82%,#1b3763 100%)}.paintRarity,.paintStatus{font-size:.78rem;font-weight:700}.paintRarity{color:#e3e9e5}.paintCard[data-rarity="uncommon"] .paintRarity{color:#aee4bf}.paintCard[data-rarity="rare"] .paintRarity{color:#b9dcff}.paintCard[data-rarity="chroma"] .paintRarity{color:#f4c7ff}.paintCard p{font-size:.85rem;line-height:1.38;margin:0 0 auto}.paintCard button{width:100%;min-height:36px;margin:1px 0 0}.paintStatus{margin-top:5px;color:#dce4e4}@media(max-width:720px){.paintCards{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(pointer:coarse){.paintCard button{min-height:44px}}
-</style><main><header><div><small>STENO INSTITUTE • FIELD OPERATIONS</small><h1>FOSSIL HUNTERS</h1><small>Deep Earth · Museum development preview</small></div><div><button id="sound" type="button">Sound Effects: on</button> <label>Effects volume <input id="effectsVolume" type="range" min="0" max="100" value="34"></label> <button id="voice">Voice: off</button> <label>Voice volume <input id="volume" type="range" min="0" max="100" value="75"></label> <button id="music" type="button">Music: on</button> <label>Music volume <input id="musicVolume" type="range" min="0" max="100" value="28"></label></div></header><div class="stats"><div>Research credits<b id="bank"></b></div><div>Best depth<b id="best"></b></div></div><div class="layout"><section><div id="mineScene"><section class="drillHud" aria-label="Drill dashboard">
+.welcome{isolation:isolate;min-height:100svh;display:grid;place-items:center;position:relative;padding:clamp(18px,5vw,56px);background:#101d24;color:#f8efe1;overflow:hidden}
+.welcome[hidden]{display:none}.welcomeLandscape{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.welcomeCard{width:min(100%,710px);box-sizing:border-box;padding:clamp(21px,5vw,47px);background:#12242cf5;border:1px solid #7c8472;border-radius:20px;box-shadow:0 24px 80px #070c11b0}
+.welcomeKicker{margin:0;color:#e9c682;font-size:.75rem;font-weight:750;letter-spacing:.18em;text-transform:uppercase}
+.welcome h1{margin:.18em 0 .3em;font-size:clamp(2.2rem,8vw,4.4rem);line-height:.98;letter-spacing:-.045em;color:#fff5e5}
+.welcomeLead{font-size:clamp(1rem,2.5vw,1.23rem);line-height:1.45;margin:0 0 17px;max-width:48ch}
+.welcomeNote{display:flex;align-items:center;gap:13px;padding:13px;margin:0 0 20px;background:#1f353a;border:1px solid #506369;border-radius:12px}
+.welcomeNote p{margin:0;font-size:.94rem;line-height:1.4}.welcomeNote b{display:block;color:#f6d394;margin-bottom:3px}.welcomeNote img{width:64px;height:64px;object-fit:cover;border-radius:12px;flex:0 0 auto}
+.welcomeActions{display:flex;gap:8px;flex-wrap:wrap}.welcomeActions button{min-height:44px;padding:9px 16px;margin:0}.welcomeActions #enterMine{background:#edc478;color:#20170d;border:1px solid #ffe3a4;font-weight:800}
+.welcomeActions button:focus-visible{outline:3px solid #a2e4de;outline-offset:3px}.welcomeMeta{font-size:.78rem;margin:12px 0 0;color:#c4d7d5}
+@media(max-width:430px){.welcomeActions button{flex:1}.welcomeNote img{width:52px;height:52px}}
+</style><section class="welcome" id="welcomeScreen" aria-labelledby="welcomeTitle">
+<svg class="welcomeLandscape" aria-hidden="true" viewBox="0 0 960 640" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="welcomeSky" x2="1" y2="1"><stop stop-color="#152e3a"/><stop offset="1" stop-color="#0c141c"/></linearGradient></defs><path fill="url(#welcomeSky)" d="M0 0h960v640H0z"/><circle fill="#f0bd67" cx="775" cy="125" r="39" opacity=".7"/><path fill="#233c43" d="M0 274l152-83 135 39 126-98 119 110 144-10 113-76 171 70v414H0z"/><path fill="#41504a" d="M0 328l181-64 151 48 149-36 146 46 151-63 182 38v343H0z"/><path fill="#695740" d="M0 390l184-43 144 36 161-24 159 27 139-49 173 26v277H0z"/><path fill="#483f37" d="M0 472l162-30 170 40 219-42 112 23 155-36 142 28v185H0z"/><path fill="#27333a" d="M0 566l218-41 157 28 202-28 163 32 220-49v132H0z"/><path d="M0 418l180-39 149 35 164-32 151 31 137-42 179 18M0 498l163-30 173 42 214-40 114 23 155-37 141 28" stroke="#c19a68" stroke-width="3" opacity=".35" fill="none"/></svg>
+<div class="welcomeCard"><p class="welcomeKicker">Steno Institute · Field Operations</p>
+<h1 id="welcomeTitle">Fossil Hunters</h1>
+<p class="welcomeLead">A fossil tells you more when you know where you found it. Explore the rock layers, bring specimens back safely, and use the evidence to tell Earth’s story.</p>
+<div class="welcomeNote" id="welcomeNote"><p><b>Mr. Wheeler · Field guide</b><span id="welcomeAssignment">First assignment: bring back one fossil. Watch your fuel, and head back before you run low.</span></p></div>
+<div class="welcomeActions"><button id="enterMine" type="button">Start Drilling</button><button id="introMusic" type="button" aria-pressed="false">Play intro music</button></div>
+<p class="welcomeMeta" id="welcomeMeta">Music is optional. You can start without it.</p></div></section>
+<main id="gameMain" hidden inert><header><div><small>STENO INSTITUTE • FIELD OPERATIONS</small><h1>FOSSIL HUNTERS</h1><small>Deep Earth · Museum development preview</small></div><div><button id="sound" type="button">Sound Effects: on</button> <label>Effects volume <input id="effectsVolume" type="range" min="0" max="100" value="34"></label> <button id="voice">Voice: off</button> <label>Voice volume <input id="volume" type="range" min="0" max="100" value="75"></label> <button id="music" type="button">Music: on</button> <label>Music volume <input id="musicVolume" type="range" min="0" max="100" value="28"></label></div></header><div class="stats"><div>Research credits<b id="bank"></b></div><div>Best depth<b id="best"></b></div></div><div class="layout"><section><div id="mineScene"><section class="drillHud" aria-label="Drill dashboard">
 <div class="hudGauge"><span class="hudLabel">Depth</span><b id="depth"></b><span class="hudHint" id="hudLayer"></span></div>
 <div class="hudGauge" id="fuelGauge"><span class="hudLabel">Fuel</span><b id="fuel"></b><span class="hudMeter" aria-hidden="true"><i class="hudFill" id="fuelbar"></i><i class="hudReserveMark" id="hudReserveMark" hidden></i></span><span class="hudHint" id="hudFuelNote"></span></div>
 <div class="hudGauge" id="cargoGauge"><span class="hudLabel">Cargo</span><b id="cargo"></b><span class="hudMeter" aria-hidden="true"><i class="hudFill" id="hudCargoBar"></i></span><span class="hudHint" id="hudCargoNote"></span></div>
@@ -238,6 +257,7 @@ if(privateMedia?.portrait){
   portrait.alt='Mr. Wheeler wearing his brown explorer hat';
   portrait.style.objectFit='cover';
   $('mentor').querySelector('svg').replaceWith(portrait);
+  $('welcomeNote').prepend(portrait.cloneNode());
 }
 renderVoiceButton();
 const mentorLines={welcome:'Welcome to the Steno Institute, explorer!',fuel:'Keep an eye on your fuel, explorer.',rare:'Excellent find! That one belongs in the museum.',research:'Think like a scientist. What does the evidence tell you?',museum:'Welcome back to the museum!',rescue:'Well, that was an expensive field trip! At least your fossils are safe.'};
@@ -423,6 +443,7 @@ function closeMuseum(){
 }
 // Original four-bar arrangements. Music uses its own bus, independent of game effects.
 const themes={
+ intro:{name:'Welcome · The Field Lantern',bpm:64,style:'study',tone:'keys',ch:[[50,57,64,69],[46,53,60,65],[48,55,62,67],[45,52,59,64]],bass:[38,34,36,33],mel:[[74,0,0,69,0,72,0,0],[0,77,0,76,0,72,0,0],[74,0,0,79,0,74,0,0],[0,76,0,72,0,69,0,0]]},
  mine:{name:'First Descent · Beneath the Quiet',bpm:63,swing:.12,style:'lofi',tone:'keys',mystery:true,ch:[[50,57,65,76],[46,53,57,62],[43,50,58,69],[45,52,61,70]],bass:[38,34,43,45],mel:[[0,0,76,0,0,0,77,0],[0,0,72,0,0,0,0,0],[0,0,74,0,0,0,69,0],[0,0,70,0,0,0,73,0]],k:[0,5],sn:[6],hat:[3,7]},
  canyon:{name:'Across the Canyon · Sandstone Steps',bpm:82,swing:.13,style:'lofi',tone:'pluck',ch:[[50,53,57,60],[55,58,62,65],[53,57,60,64],[57,60,64,67]],bass:[38,43,41,45],mel:[[0,65,0,69,0,72,69,0],[0,62,0,65,0,67,65,0],[0,64,0,69,0,72,0,0],[0,67,0,64,0,69,0,0]],k:[0,4,7],sn:[2,6],hat:[0,3,4,7]},
  timeline:{name:'Between the Marks · Paper Measure',bpm:70,swing:.21,style:'lofi',tone:'keys',ch:[[55,59,62,66],[52,55,59,62],[57,60,64,67],[50,54,57,60]],bass:[43,40,45,38],mel:[[0,71,0,74,0,0,78,0],[0,0,76,71,0,0,67,0],[0,69,0,72,0,0,76,0],[0,74,0,0,69,0,66,0]],k:[0,5],sn:[2,6],hat:[1,4,7]},
@@ -438,7 +459,8 @@ try{
   const pref=localStorage.getItem('fh-music-volume');
   if(pref!==null&&Number.isFinite(Number(pref)))$('musicVolume').value=Math.max(0,Math.min(100,Number(pref)));
 }catch{}
-const musicZone=()=>inMuseum?'museum':inWorkshop?'workshop':paused&&/investigation|field check|evidence|research|strata/i.test($('dialog-title')?.textContent||'')?'research':(['mine','canyon','timeline','forest'][state.expedition]||'mine');
+let welcomeOpen=true,introPlaying=false;
+const musicZone=()=>welcomeOpen?'intro':inMuseum?'museum':inWorkshop?'workshop':paused&&/investigation|field check|evidence|research|strata/i.test($('dialog-title')?.textContent||'')?'research':(['mine','canyon','timeline','forest'][state.expedition]||'mine');
 function renderMusicButton(){
   $('music').textContent='Music: '+(musicEnabled?'on':'off');
   $('music').setAttribute?.('aria-pressed',String(musicEnabled));
@@ -549,7 +571,7 @@ function renderMusicStep(song,number,at,synth){
 function tickMusic(){
   if(!musicCtx||musicCtx.state!=='running')return;
   const now=musicCtx.currentTime;
-  const active=musicEnabled&&!document.hidden;
+  const active=musicEnabled&&!document.hidden&&(!welcomeOpen||introPlaying);
   const speaking=voiceEnabled&&voiceClip&&!voiceClip.paused&&!voiceClip.ended;
   const target=active?Number($('musicVolume').value||0)/100*(speaking?.18:1):0;
   if(target!==lastMusicGain){
@@ -584,8 +606,31 @@ $('music').onclick=()=>{
   renderMusicButton();if(musicEnabled)startMusic();tickMusic();
 };
 $('musicVolume').oninput=()=>{try{localStorage.setItem('fh-music-volume',$('musicVolume').value)}catch{}tickMusic()};
-window.addEventListener('pointerdown',startMusic);
-window.addEventListener('keydown',e=>{if(!e.altKey&&!e.ctrlKey&&!e.metaKey)startMusic()});
+window.addEventListener('pointerdown',()=>{if(!welcomeOpen)startMusic()});
+window.addEventListener('keydown',e=>{if(!welcomeOpen&&!e.altKey&&!e.ctrlKey&&!e.metaKey)startMusic()});
+const returning=state.runs>0||state.best>0||state.bank>0||Object.keys(state.museum).length>0;
+if(returning){
+ $('enterMine').textContent='Continue Expedition';
+ $('welcomeAssignment').textContent='Ready for another expedition? Check the mission board, pick a route, and leave enough fuel to get back.';
+ $('welcomeMeta').textContent='Your saved field progress is ready. Music is optional.';
+}
+$('introMusic').onclick=()=>{
+ introPlaying=!introPlaying;
+ if(introPlaying){
+   if(!musicEnabled){musicEnabled=true;try{localStorage.setItem('fh-music','on')}catch{}renderMusicButton()}
+   startMusic();
+ }
+ $('introMusic').textContent=introPlaying?'Pause intro music':'Play intro music';
+ $('introMusic').setAttribute('aria-pressed',String(introPlaying));
+ tickMusic();
+};
+$('enterMine').onclick=()=>{
+ if(!welcomeOpen)return;
+ welcomeOpen=false;introPlaying=false;
+ $('welcomeScreen').hidden=true;$('gameMain').hidden=false;$('gameMain').inert=false;
+ startMusic();tickMusic();
+ window.scrollTo(0,0);$('world').focus({preventScroll:true});
+};
 let fxBus=null,fxNoise=null,fxConnected=false,fxTarget=0,lastFx='',fxCount=0;
 try{
   sound=localStorage.getItem('fh-effects')!=='off';
@@ -1202,7 +1247,7 @@ function draw(now){
 }
 const moveKeys={ArrowDown:[0,1],s:[0,1],ArrowLeft:[-1,0],a:[-1,0],ArrowRight:[1,0],d:[1,0],ArrowUp:[0,-1],w:[0,-1]};
 function stepDrill(dx,dy){
- if(paused||inMuseum||inWorkshop)return false;
+ if(welcomeOpen||paused||inMuseum||inWorkshop)return false;
  if(dy<0&&y===0){say('Already at the surface.');return false}
  move(dx,dy);return true;
 }
@@ -1213,6 +1258,7 @@ function startDrillMove(key,dx,dy){
 }
 function frame(now){
  tickMusic();
+ if(welcomeOpen){requestAnimationFrame(frame);return}
  if(keys.size&&now>=nextMoveAt){
    const key=[...keys].at(-1),dir=moveKeys[key];
    if(dir)move(...dir);
@@ -1258,7 +1304,7 @@ const rechecks=[
 {q:'A core has R at the top, S below R, and T below S. What is the oldest-to-youngest order?',a:['R, S, T','S, T, R','T, S, R'],correct:2,why:'Read undisturbed layers from bottom to top.'},
 {q:'Two undisturbed layers contain fossils of different sizes. What evidence best establishes their relative order?',a:['Their vertical positions','The larger fossil','The darker rock'],correct:0,why:'Vertical position supports relative age in an undisturbed sequence.'}];
 function lab(stage=0,check=false,attempt=0){if(inMuseum||y!==0||state.layers.length<3||state.master)return;if(stage===0&&!check)say('Compare the layers and choose the best evidence.','research');if(!check&&stage===investigations.length){dialog('Independent field check','Apply your reasoning to a different formation. Two correct responses unlock your deep survey permit.',[['Begin independent check',()=>lab(0,true,attempt)],['Return to base',close]]);return}if(check&&stage===2){state.master=true;state.bank+=350;save();refresh();say('Deep survey permit earned.','breakthrough');playEffect('research');dialog('Master of Strata','Field Assistant promoted! +350 RC. Deep survey permit and advanced equipment unlocked.',[['Return to workshop',()=>{close();openWorkshop()}]]);return}let q=check?rechecks[(attempt*2+stage)%rechecks.length]:investigations[stage];dialog(check?'Independent field check · '+(stage+1)+'/2':'Guided investigation · '+(stage+1)+'/3',q.q,q.a.map((t,i)=>[t,()=>{if(i===q.correct){if(check)lab(stage+1,true,attempt);else dialog('Evidence confirmed',q.why,[['Continue',()=>lab(stage+1,false,attempt)]])}else {say('Review the evidence before trying again.','retry');dialog('Revisit the evidence',q.why,[['Review investigation',()=>lab(0,false,attempt+(check?1:0))],['Return to base',close]])}}]).concat([['Leave lab',close]]))}
-window.addEventListener('keydown',e=>{if(paused){if(e.key==='Tab')cycleOverlayFocus(e);if(e.key==='Escape'&&!$('dialog').className.includes('discoveryDialog')){e.preventDefault();close()}return}if(inWorkshop){if(e.key==='Escape'){e.preventDefault();closeWorkshop()}return}if(inMuseum&&e.target?.closest?.('select'))return;if(inMuseum&&!e.altKey&&!e.ctrlKey&&!e.metaKey){const key=e.key.toLowerCase(),dir={arrowleft:[-1,0],a:[-1,0],arrowright:[1,0],d:[1,0],arrowup:[0,-1],w:[0,-1],arrowdown:[0,1],s:[0,1]}[key];if(dir){e.preventDefault();museumMove(...dir)}else if(key==='e'){e.preventDefault();if(!e.repeat)inspectGallery()}else if(key==='escape'){e.preventDefault();closeMuseum()}return}if(paused||e.altKey||e.ctrlKey||e.metaKey)return;const field=e.target?.closest?.('button,input,select,textarea,[contenteditable]');if(field&&(!field.closest('.drillControls')||e.key===' '))return;if(['ArrowDown','ArrowUp','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();if(e.repeat&&[' ','r'].includes(e.key))return;if(e.key===' '){scan();return}if(e.key.toLowerCase()==='r'&&!paused){bankCargo();return}const key=e.key.length===1?e.key.toLowerCase():e.key;
+window.addEventListener('keydown',e=>{if(welcomeOpen)return;if(paused){if(e.key==='Tab')cycleOverlayFocus(e);if(e.key==='Escape'&&!$('dialog').className.includes('discoveryDialog')){e.preventDefault();close()}return}if(inWorkshop){if(e.key==='Escape'){e.preventDefault();closeWorkshop()}return}if(inMuseum&&e.target?.closest?.('select'))return;if(inMuseum&&!e.altKey&&!e.ctrlKey&&!e.metaKey){const key=e.key.toLowerCase(),dir={arrowleft:[-1,0],a:[-1,0],arrowright:[1,0],d:[1,0],arrowup:[0,-1],w:[0,-1],arrowdown:[0,1],s:[0,1]}[key];if(dir){e.preventDefault();museumMove(...dir)}else if(key==='e'){e.preventDefault();if(!e.repeat)inspectGallery()}else if(key==='escape'){e.preventDefault();closeMuseum()}return}if(paused||e.altKey||e.ctrlKey||e.metaKey)return;const field=e.target?.closest?.('button,input,select,textarea,[contenteditable]');if(field&&(!field.closest('.drillControls')||e.key===' '))return;if(['ArrowDown','ArrowUp','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();if(e.repeat&&[' ','r'].includes(e.key))return;if(e.key===' '){scan();return}if(e.key.toLowerCase()==='r'&&!paused){bankCargo();return}const key=e.key.length===1?e.key.toLowerCase():e.key;
 	const dir=moveKeys[key];if(dir&&!e.repeat)startDrillMove(key,...dir)});window.addEventListener('keyup',e=>keys.delete(e.key.length===1?e.key.toLowerCase():e.key));window.addEventListener('blur',()=>keys.clear());
 document.querySelectorAll('[data-dir]').forEach(b=>{
  const [dx,dy]=b.dataset.dir.split(',').map(Number),key=dx<0?'ArrowLeft':dx>0?'ArrowRight':dy>0?'ArrowDown':'ArrowUp';
