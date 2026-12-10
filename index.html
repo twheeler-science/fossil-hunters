@@ -24,7 +24,7 @@
 
 .cargoNotice{position:absolute;right:6px;bottom:100%;max-width:calc(100% - 12px);pointer-events:none;margin:0 0 4px;padding:4px 9px;border:1px solid #75958c;border-radius:6px;background:#18312f;color:#e9f4de;box-shadow:0 2px 6px #0005;font-size:.81rem;line-height:1.3}.cargoNotice:empty{opacity:0}.campOptions[hidden]{display:none}.campEvidence p:empty{display:block;margin:0}
 
-.loadout{margin:10px 0;padding:10px;border:1px solid #566c70;border-radius:8px;background:#182930}.loadout h3{margin:0 0 4px}.loadout p{margin:4px 0 9px}.rigChoices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.rigChoice{text-align:left;width:100%;margin:0;line-height:1.3}.rigChoice strong,.rigChoice span{display:block}.rigChoice span{margin-top:4px;font-size:.83em}.rigChoice[aria-pressed="true"]{border:2px solid #ffd78f;background:#374b4c}.rigChoice:disabled{opacity:.75}.rigPaint{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}.rigPaint select{max-width:100%}.rigStats{color:#ffdea2;font-weight:650}.rigBody{fill:var(--bodyPaint,#9d6336)}.rigTrim{fill:var(--trimPaint,#ebbb61)}.shopRig[data-paint="chroma"] .rigTrim{fill:url(#chromaStripe)}.shopRig[data-paint="aurora"] .rigTrim{fill:url(#auroraStripe)}.shopRig[data-rig="scout"] .scoutSilhouette,.shopRig[data-rig="bore"] .boreSilhouette{display:inline}.scoutSilhouette,.boreSilhouette{display:none}@media(max-width:500px){.rigChoices{grid-template-columns:1fr}.rigPaint{display:grid}}
+.loadout{margin:10px 0;padding:10px;border:1px solid #566c70;border-radius:8px;background:#182930}.loadout h3{margin:0 0 4px}.loadout p{margin:4px 0 9px}.rigChoices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.rigChoice{text-align:left;width:100%;margin:0;line-height:1.3}.rigChoice strong,.rigChoice span{display:block}.rigChoice span{margin-top:4px;font-size:.83em}.rigChoice .rigCardStats{margin:7px 0 0;border-top:1px solid currentColor;padding-top:6px;font-variant-numeric:tabular-nums}.rigChoice .rigCardStats span{margin-top:2px;font-size:1em}.rigChoice[aria-pressed="true"]{border:2px solid #ffd78f;background:#374b4c}.rigChoice:disabled{opacity:.75}.rigPaint{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}.rigPaint select{max-width:100%}.rigStats{color:#ffdea2;font-weight:650}.rigBody{fill:var(--bodyPaint,#9d6336)}.rigTrim{fill:var(--trimPaint,#ebbb61)}.shopRig[data-paint="chroma"] .rigTrim{fill:url(#chromaStripe)}.shopRig[data-paint="aurora"] .rigTrim{fill:url(#auroraStripe)}.shopRig[data-rig="scout"] .scoutSilhouette,.shopRig[data-rig="bore"] .boreSilhouette{display:inline}.scoutSilhouette,.boreSilhouette{display:none}@media(max-width:500px){.rigChoices{grid-template-columns:1fr}.rigPaint{display:grid}}
 
 .paintCollection{border:1px solid #657e80;border-radius:8px;background:#172a32;padding:12px;margin:12px 0}.paintCollection summary{cursor:pointer;color:#ffe2a7}.paintCollection summary span{display:inline-block;margin-left:6px;color:#d4e2e3;font-size:.85rem}.paintCards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.paintCard{display:flex;flex-direction:column;align-items:flex-start;gap:5px;padding:8px;border:1px solid #647a7a;border-radius:7px;background:#1e333b}.paintCard[data-equipped="true"]{outline:2px solid #ffd78f;outline-offset:-2px}.paintSample{width:100%;height:26px;border:1px solid #b7c3be;border-radius:4px;background:linear-gradient(150deg,var(--sampleShade) 0 42%,var(--sampleMain) 43% 89%,var(--sampleShade) 90%)}.paintSample[data-paint=wildcat]{background:linear-gradient(150deg,#173966 0 13%,#285ca7 14% 62%,#70da79 63% 86%,#285ca7 87%)}.paintSample[data-paint=chroma]{background:linear-gradient(115deg,#78e4e1,#c69cff 52%,#ff9abe)}.paintSample[data-paint=aurora]{background:linear-gradient(115deg,#1b3763 10%,#59edc1 28%,#6399ff 53%,#ffc978 82%,#1b3763 100%)}.paintRarity,.paintStatus{font-size:.78rem;font-weight:700}.paintRarity{color:#e3e9e5}.paintCard[data-rarity="uncommon"] .paintRarity{color:#aee4bf}.paintCard[data-rarity="rare"] .paintRarity{color:#b9dcff}.paintCard[data-rarity="chroma"] .paintRarity{color:#f4c7ff}.paintCard p{font-size:.85rem;line-height:1.38;margin:0 0 auto}.paintCard button{width:100%;min-height:36px;margin:1px 0 0}.paintStatus{margin-top:5px;color:#dce4e4}@media(max-width:720px){.paintCards{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(pointer:coarse){.paintCard button{min-height:44px}}
 </style><main><header><div><small>STENO INSTITUTE • FIELD OPERATIONS</small><h1>FOSSIL HUNTERS</h1><small>Deep Earth · Museum development preview</small></div><div><button id="sound" type="button">Sound Effects: on</button> <label>Effects volume <input id="effectsVolume" type="range" min="0" max="100" value="34"></label> <button id="voice">Voice: off</button> <label>Voice volume <input id="volume" type="range" min="0" max="100" value="75"></label> <button id="music" type="button">Music: on</button> <label>Music volume <input id="musicVolume" type="range" min="0" max="100" value="28"></label></div></header><div class="stats"><div>Research credits<b id="bank"></b></div><div>Best depth<b id="best"></b></div></div><div class="layout"><section><div id="mineScene"><section class="drillHud" aria-label="Drill dashboard">
@@ -105,7 +105,8 @@ const hasRig=id=>id==='starter'||(state.master===true&&(id==='scout'||id==='bore
 const hasPaint=id=>id==='factory'||id==='wildcat'||((id==='stripe'||id==='rose')&&state.master===true)||((id==='silver'||id==='amethyst')&&state.completed.includes(1))||((id==='chroma'||id==='aurora')&&state.canyonBonus===true);
 const activeRig=()=>rigSpecs[hasRig(state.rig)?state.rig:'starter'];
 const activePaint=()=>paintSpecs[hasPaint(state.paint)?state.paint:'factory'];
-const maxFuel=()=>100+state.tank*35,cap=()=>5+state.hold*3+activeRig().slots,layer=r=>r<1?-1:r<9?0:r<20?1:r<36?2:3;
+const fuelCapacity=tank=>100+tank*35, cargoCapacity=(hold,rig)=>5+hold*3+rig.slots, scanTiles=(scanner,rig)=>5+Math.min(4,Math.max(0,scanner))*3+rig.scan;
+const maxFuel=()=>fuelCapacity(state.tank),cap=()=>cargoCapacity(state.hold,activeRig()),layer=r=>r<1?-1:r<9?0:r<20?1:r<36?2:3;
 const rigUpgradeKeys=['drill','tank','hold','scanner'];
 function rigLevels(data){
  return Object.fromEntries(rigUpgradeKeys.map(k=>[k,Number.isFinite(data?.[k])?Math.min(4,Math.max(0,Math.floor(data[k]))):0]));
@@ -658,7 +659,7 @@ function playEffect(event){
 renderEffectsButton();
 $('effectsVolume').oninput=()=>{try{localStorage.setItem('fh-effects-volume',$('effectsVolume').value)}catch{}syncEffectsVolume()};
 // Survey estimates use the same movement, cargo, permit and extraction rules as the rig.
-const surveyRange=()=>5+Math.min(4,Math.max(0,state.scanner))*3+activeRig().scan;
+const surveyRange=()=>scanTiles(state.scanner,activeRig());
 const tileFuel=t=>t.open ? .35 : Math.max(.65,t.hard/(1+state.drill*.55))*activeRig().rock;
 const extractionFuel=depth=>depth*.55;
 const fuelText=amount=>String(Number(amount.toFixed(2)));
@@ -840,7 +841,21 @@ function renderRigLoadout(){
    title.textContent=id===active?'Equipped: '+rig.name:button.disabled?'Locked: '+rig.name:'Equip '+rig.name;
    desc.textContent=rig.description+(button.disabled?' Unlock in the Research Lab: document three layers and pass the field check.':'');
    button.setAttribute('aria-label',title.textContent);
-   button.append(title,desc);button.onclick=()=>{
+   desc.id='rig-description-'+id;
+   const readout=document.createElement('span');
+   readout.id='rig-readout-'+id;readout.className='rigCardStats';
+   const levels=rigLevels(id===active?state:button.disabled?null:state.rigUpgrades[id]);
+   const rockDelta=Math.round((rig.rock-1)*100);
+   const details=[
+     (button.disabled?'Starting setup: ':'')+(scanTiles(levels.scanner,rig)*5)+' m scan · '+cargoCapacity(levels.hold,rig)+' cargo',
+     fuelCapacity(levels.tank)+' fuel · Drill level '+(levels.drill+1),
+     rockDelta===0?'Standard fuel in rock':(rockDelta>0?'+':'−')+Math.abs(rockDelta)+'% fuel in rock at the same drill level'
+   ];
+   for(const value of details){
+     const line=document.createElement('span');line.textContent=value;readout.append(line);
+   }
+   button.setAttribute('aria-describedby',desc.id+' '+readout.id);
+   button.append(title,desc,readout);button.onclick=()=>{
      if(!inWorkshop||paused||y!==0||cargo.length||!hasRig(id)||active===id)return;
      state.rigUpgrades[active]=rigLevels(state);state.rig=id;useRigLevels(id);clearSurvey();clearCargoNotice();fuel=maxFuel();save();refresh();
      renderWorkshop();
