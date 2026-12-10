@@ -12,6 +12,7 @@ with sync_playwright() as p:
         errors=[]
         page.on('pageerror',lambda e:errors.append(str(e)))
         page.goto(Path(sys.argv[1]).resolve().as_uri())
+        page.locator('#enterMine').click()
         page.get_by_role('button',name='Enter Rig Workshop').click()
         expect(page.locator('#rig-readout-starter')).to_contain_text('40 m scan · 8 cargo')
         scout=page.locator('#chooseRig-scout')
@@ -32,6 +33,7 @@ with sync_playwright() as p:
             expect(bore).to_contain_text('205 fuel · Drill level 3')
             expect(scout).to_contain_text('100 fuel · Drill level 1')
             page.reload()
+            page.locator('#enterMine').click()
             page.get_by_role('button',name='Enter Rig Workshop').click()
             expect(bore).to_contain_text('205 fuel · Drill level 3')
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
