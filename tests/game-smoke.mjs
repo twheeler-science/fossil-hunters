@@ -6,7 +6,7 @@ const script=html.split('<script>')[1].split('</script>')[0];
 function boot(existing) {
  const el=new Map(), callbacks={}, memory=new Map(existing);
  const canvas=new Proxy({},{get:(_,k)=>['createRadialGradient','createLinearGradient'].includes(k)?()=>({addColorStop(){}}):()=>{}});
- function element(){return {dataset:{},setAttribute(){},style:{},children:[],append(x){this.children.push(x)},replaceChildren(...x){this.children=x},getContext(){return canvas},querySelector(){return null},focus(){}}}
+ function element(){return {dataset:{},setAttribute(){},style:{setProperty(){}},children:[],append(x){this.children.push(x)},replaceChildren(...x){this.children=x},getContext(){return canvas},querySelector(){return null},focus(){}}}
  for(const [,id] of html.matchAll(/id="([^"]+)"/g)) el.set(id,element());
  const math=Object.create(Math);math.random=()=>.5;
  const c=createContext({Math:math,console,document:{getElementById:i=>el.get(i),createElement:element,querySelectorAll:()=>[]},window:{addEventListener(k,v){callbacks[k]=v}},localStorage:{getItem:k=>memory.get(k),setItem:(k,v)=>memory.set(k,v)},performance:{now:()=>0},requestAnimationFrame(){},setTimeout(){return 1},clearTimeout(){}});
