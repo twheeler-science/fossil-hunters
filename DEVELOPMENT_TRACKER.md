@@ -1,5 +1,10 @@
 # Fossil Hunters development tracker
 
+## Steno museum artifact (Dec. 10, development branch)
+
+- The optional museum plaque now includes the public-domain shark-head and teeth engraving published with Steno’s 1667 study, with a source credit, alt text, and one optional observation. The 75 KB image is embedded; the classroom network does not have to reach Wikimedia.
+- The packaged build passed keyboard and touch expansion, offline image decoding, source credit, mobile layout, and return to the mine in Chromium. Code `077e03e`; hosted preview, student game and Classroom remain unchanged.
+
 ## Return fuel threshold display (Dec. 10, development branch)
 
 - HUD, reserve display, and extraction report now show comparable fuel values. The report also says how much fuel was missing. Extraction and rewards use the same rules as before.
