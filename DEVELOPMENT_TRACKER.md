@@ -1,5 +1,10 @@
 # Fossil Hunters development tracker
 
+## Fossil ginkgo field note (Dec. 10, development branch)
+
+- The forest museum wing now offers a collapsed, optional [National Park Service comparison](https://www.nps.gov/pefo/learn/nature/ginkgo-biloba.htm) of a fossil ginkgo with a living leaf. It distinguishes the fictional dig from a real park and game rarity from real evidence. No new question, gameplay gate, external image load, or soundtrack change.
+- Chromium verified that the note stays in the forest wing, opens with touch/keyboard, and fits on desktop and mobile with outside network blocked. Code `99e345e`, test `f96561d`. Queued for the next teacher preview build; hosted preview, main and student game unchanged.
+
 ## First Descent audio revision (Dec. 10, private teacher preview)
 
 - Replaced the original mining loop with “Beneath the Quiet”: 63 BPM, sparse brushed drums, low sustained harmony, and delayed electric-key notes. Scope limited to First Descent. The six other tracks rendered identically to the previous build.
