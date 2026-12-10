@@ -1,9 +1,14 @@
 # Fossil Hunters development tracker
 
+## Workshop rig comparison (Dec. 10, private teacher preview)
+
+- Compare each rig’s actual scan range, cargo slots, fuel capacity and drill level before equipping. Rock fuel is compared at the same drill level, so the intrinsic Scout and Deep Bore tradeoffs are not confused with upgrades. Locked cards show starting specifications; unlocked cards reflect the individual rig’s saved upgrades. No balance, save or spending rules changed.
+- Chromium verified starting and saved values, accessible descriptions, touch equip, upgrade and reload at 390 and 1280 px. Canyon rig performance/migration regression passed, as did the forest museum field note on the exact packed build. Code `836fbd8`, test `929ac01`. Owner-only deployment `appgdep_6b1b12877d808191be3d690de44ec94b` includes the previously queued field note. Production and Classroom unchanged; school-managed Chromebook test pending.
+
 ## Fossil ginkgo field note (Dec. 10, development branch)
 
 - The forest museum wing now offers a collapsed, optional [National Park Service comparison](https://www.nps.gov/pefo/learn/nature/ginkgo-biloba.htm) of a fossil ginkgo with a living leaf. It distinguishes the fictional dig from a real park and game rarity from real evidence. No new question, gameplay gate, external image load, or soundtrack change.
-- Chromium verified that the note stays in the forest wing, opens with touch/keyboard, and fits on desktop and mobile with outside network blocked. Code `99e345e`, test `f96561d`. Queued for the next teacher preview build; hosted preview, main and student game unchanged.
+- Chromium verified that the note stays in the forest wing, opens with touch/keyboard, and fits on desktop and mobile with outside network blocked. Code `99e345e`, test `f96561d`. Included in the next owner-only teacher preview alongside Workshop rig comparison; main and student game unchanged.
 
 ## First Descent audio revision (Dec. 10, private teacher preview)
 
