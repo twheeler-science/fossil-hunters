@@ -1,5 +1,11 @@
 # Fossil Hunters development tracker
 
+## Keyboard access to research and game dialogs (Dec. 10, development branch)
+
+- Research questions and feedback now receive focus as they open. Tab and Shift+Tab stay inside dialogs, the play area behind them is inactive, and Escape safely leaves ordinary dialogs without resetting progress or spending credits. Fossil cards still use Continue and return to the drill.
+- Chromium verified keyboard focus and cancellation at 390 and 1280 px on the integrated audio/portrait build, with all three expedition, paint collection, Specimen Exchange, and Node smoke regressions passing. No managed school Chromebook test.
+- Implementation `721c770`; keyboard test `38371a6`. Prepared for the next private preview; hosted preview, production and Classroom were not changed.
+
 ## Earned paint collection and Wildcat colors (Dec. 9, private teacher preview)
 
 - The Workshop shows paint swatches, rarity labels, how to unlock each paint, and the equipped selection. Factory and Wildcat Blue & Green (royal blue body, green trim) are available at the start. The permit earns Uncommon Survey Stripe, the normal Canyon rock-layer field check earns Rare Strata Silver, and a safe optional deep-pocket return earns Canyon Chroma. There is no random roll, purchase, or change to rig stats.
