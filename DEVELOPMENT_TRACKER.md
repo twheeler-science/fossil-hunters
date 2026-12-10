@@ -1,5 +1,10 @@
 # Fossil Hunters development tracker
 
+## Meaningful canyon routes (Dec. 10, private teacher preview)
+
+- Across the Canyon offers a softer west seam and a guaranteed shallow specimen at 35 m. A fixed ridge blocks east/west crossing from 30–105 m without consuming fuel. Cross above or below it to reach the optional deep pocket; safe pocket return retains the existing +120 RC and Chroma rewards. Page directions, visible ridge and scanner detours agree. No changes to First Descent, unlocks, or existing saves.
+- On the exact packed build, Chromium verified collision, unchanged fuel, detour estimate, shallow field-check access and the safe deep bonus. Separate rig regression preserved both rigs' fuel and saved upgrades. Code `a2fe68e`, test `69f21ce`, deployment `appgdep_6b1b197122d481918c802969162ce41a`. Public/student unchanged; physical iPhone and managed Chromebook not verified.
+
 ## Steno Institute welcome screen (Dec. 10, private teacher preview)
 
 - An accessible welcome screen shows the approved brown-hat portrait when the private media is packed, the mission and a brief first assignment. Returning players see Continue Expedition and keep saved progress. The web browser stays silent on load; an optional button plays an original introduction, which transitions to the existing mine cue on entry.
