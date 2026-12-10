@@ -37,6 +37,11 @@
 
 - Common and uncommon finds show cards and play only a sound effect. A rare find can trigger one recorded find-specific line per expedition; the cap persists when reloading. Mission, research, museum and fuel lines are separately triggered. Chromium verified common and repeat-rare silence, first rare narration, reload persistence, and the discovery card flow. No production change.
 
+## Specimen Exchange (private playtest)
+
+- Museum players can trade duplicates for earned RC without selling the last of a fossil. A 140-RC pack yields a specimen with a shown 15% Rare chance, or a guaranteed Rare after four consecutive ordinary pulls. No cash, accounts, or transactions outside the save.
+- Museum preserves origin: pack specimens have no field location and never advance research evidence or deep permits. Chromium verified duplicate protection, spending/cancellation, predictable rare protection across reload, field evidence isolation and narrow layout. Public release unchanged.
+
 ## v0.3 development record (historical)
 
 
