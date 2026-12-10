@@ -13,7 +13,7 @@ with sync_playwright() as p:
         page.get_by_role('button', name='Enter Fossil Museum').click()
         plaque = page.locator('#museumOrigin')
         key = plaque.locator('summary')
-        verify = plaque.get_by_text('The real scientist.')
+        verify = plaque.get_by_text('The real story: Nicolaus Steno')
         expect(verify).to_be_hidden()
         if touch:
             key.tap()
@@ -21,7 +21,7 @@ with sync_playwright() as p:
             key.focus()
             key.press('Enter')
         expect(verify).to_be_visible()
-        expect(plaque.get_by_text('Our story in Fossil Hunters.')).to_be_visible()
+        expect(plaque.get_by_text('Our story in Fossil Hunters. (Fiction)')).to_be_visible()
         expect(plaque.get_by_role('link')).to_have_attribute('href', 'https://science.nasa.gov/earth/earth-observatory/nicolaus-steno/')
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 2')
         key.click()
