@@ -413,23 +413,24 @@ function closeMuseum(){
   inMuseum=false;keys.clear();$('gallery').hidden=true;$('mineScene').hidden=false;$('siderail').hidden=false;
   $('curator').focus();say('Back at base. Choose your next expedition.');
 }
-// Original, quiet instrumental patterns; there are no soundtrack downloads.
+// Original four-bar arrangements. Music uses its own bus, independent of game effects.
 const themes={
-  base:{beat:.42,type:'sine',m:[62,66,69,0,71,69,66,0,64,67,71,0,69,67,64,0],b:[43,45,47,45]},
-  forest:{beat:.57,type:'triangle',m:[57,0,60,64,67,0,64,60,55,0,59,62,65,0,62,59],b:[45,43,43,45]},
-  mine:{beat:.51,type:'triangle',m:[50,0,53,0,57,0,53,0,48,0,52,0,55,0,52,0],b:[38,38,36,36]},
-  museum:{beat:.62,type:'sine',m:[64,67,71,0,72,71,67,0,62,65,69,0,71,69,65,0],b:[48,48,45,43]},
-  workshop:{beat:.46,type:'triangle',m:[55,0,62,0,59,62,0,67,55,0,62,0,57,60,0,62],b:[43,43,41,38]},
-  research:{beat:.48,type:'sine',m:[67,0,69,72,69,0,64,0,65,0,67,71,67,0,62,0],b:[48,45,47,43]}
+ mine:{name:'First Descent · Dust on the Tape',bpm:76,swing:.16,style:'lofi',tone:'keys',ch:[[57,60,64,67],[53,57,60,64],[55,59,62,65],[52,55,59,62]],bass:[45,41,43,40],mel:[[0,0,72,0,0,69,67,0],[0,0,69,0,72,0,76,0],[0,74,0,71,0,67,0,0],[0,0,71,0,67,0,64,0]],k:[0,3,6],sn:[2,4+2],hat:[1,3,5,7]},
+ canyon:{name:'Across the Canyon · Sandstone Steps',bpm:82,swing:.13,style:'lofi',tone:'pluck',ch:[[50,53,57,60],[55,58,62,65],[53,57,60,64],[57,60,64,67]],bass:[38,43,41,45],mel:[[0,65,0,69,0,72,69,0],[0,62,0,65,0,67,65,0],[0,64,0,69,0,72,0,0],[0,67,0,64,0,69,0,0]],k:[0,4,7],sn:[2,6],hat:[0,3,4,7]},
+ timeline:{name:'Between the Marks · Paper Measure',bpm:70,swing:.21,style:'lofi',tone:'keys',ch:[[55,59,62,66],[52,55,59,62],[57,60,64,67],[50,54,57,60]],bass:[43,40,45,38],mel:[[0,71,0,74,0,0,78,0],[0,0,76,71,0,0,67,0],[0,69,0,72,0,0,76,0],[0,74,0,0,69,0,66,0]],k:[0,5],sn:[2,6],hat:[1,4,7]},
+ forest:{name:'Petrified Forest · Amber Grain',bpm:73,swing:.18,style:'lofi',tone:'pluck',ch:[[48,55,59,64],[45,52,55,60],[53,57,60,64],[55,62,64,69]],bass:[36,45,41,43],mel:[[0,0,72,0,76,74,0,0],[0,0,72,0,69,0,67,0],[0,0,72,0,77,76,0,0],[0,74,0,76,0,69,0,0]],k:[0,3,5],sn:[2,6],hat:[1,3,6,7]},
+ museum:{name:'Museum · Waltz for Small Things',bpm:90,style:'chamber',ch:[[57,60,64],[55,59,62],[53,57,60],[52,56,59]],bass:[45,43,41,40],mel:[[76,0,72,0,69,0],[74,0,71,0,67,0],[72,69,0,65,69,0],[71,0,68,0,64,0]]},
+ workshop:{name:'Garage · Tool Bench Shuffle',bpm:91,swing:.22,style:'garage',tone:'pluck',ch:[[50,55,58],[50,55,60],[51,56,60],[48,53,57]],bass:[43,43,44,41],mel:[[0,0,67,0,0,70,0,0],[0,67,0,0,65,0,0,0],[0,0,68,0,0,72,0,0],[0,65,0,0,60,0,65,0]],k:[0,3,4],sn:[2,6],hat:[1,5,7]},
+ research:{name:'Research Lab · Field Notes',bpm:69,style:'study',tone:'keys',ch:[[53,57,60,64],[50,53,57,60],[55,58,62,65],[48,52,55,59]],bass:[41,38,43,36],mel:[[0,0,69,0,0,72,0,0],[0,0,65,0,0,69,0,0],[0,0,67,0,0,70,0,0],[0,0,64,0,0,67,0,0]]}
 };
-let musicEnabled=true,musicCtx=null,musicBus=null,musicTheme='',musicStep=0,musicAt=0,lastMusicGain=-1;
+let musicEnabled=true,musicCtx=null,musicBus=null,musicTheme='',musicStep=0,musicAt=0,lastMusicGain=-1,musicLayer=null;
 const musicNotes=new Set();
 try{
   musicEnabled=localStorage.getItem('fh-music')!=='off';
   const pref=localStorage.getItem('fh-music-volume');
   if(pref!==null&&Number.isFinite(Number(pref)))$('musicVolume').value=Math.max(0,Math.min(100,Number(pref)));
 }catch{}
-const musicZone=()=>inMuseum?'museum':inWorkshop?'workshop':paused&&/investigation|field check|evidence|research|strata/i.test($('dialog-title')?.textContent||'')?'research':inForest()?'forest':y>0?'mine':'base';
+const musicZone=()=>inMuseum?'museum':inWorkshop?'workshop':paused&&/investigation|field check|evidence|research|strata/i.test($('dialog-title')?.textContent||'')?'research':(['mine','canyon','timeline','forest'][state.expedition]||'mine');
 function renderMusicButton(){
   $('music').textContent='Music: '+(musicEnabled?'on':'off');
   $('music').setAttribute?.('aria-pressed',String(musicEnabled));
@@ -446,16 +447,78 @@ function startMusic(){
     if(musicCtx.state==='suspended')musicCtx.resume().catch(()=>{});
   }catch{/* Music is optional if the browser has no audio output. */}
 }
-function putNote(note,at,duration,amp,type){
-  if(!note)return;
-  const osc=musicCtx.createOscillator(),gain=musicCtx.createGain();
-  osc.type=type;osc.frequency.value=440*Math.pow(2,(note-69)/12);
-  gain.gain.setValueAtTime(.0001,at);
-  gain.gain.exponentialRampToValueAtTime(amp,at+.075);
-  gain.gain.exponentialRampToValueAtTime(.0001,at+duration);
-  osc.connect(gain);gain.connect(musicBus);musicNotes.add(osc);
-  osc.onended=()=>{musicNotes.delete(osc);osc.disconnect();gain.disconnect()};
-  osc.start(at);osc.stop(at+duration+.02);
+function musicHz(note){return 440*2**((note-69)/12)}
+function musicSynth(context,output){
+  const wave={};
+  let noise;
+  function voice(source,at,time,amp,attack,cut){
+    const env=context.createGain();
+    env.gain.setValueAtTime(.0001,at);
+    env.gain.exponentialRampToValueAtTime(Math.max(.0002,amp),at+attack);
+    env.gain.exponentialRampToValueAtTime(.0001,at+time);
+    let filter;
+    if(cut){
+      filter=context.createBiquadFilter();filter.type='lowpass';filter.frequency.value=cut;filter.Q.value=.42;
+      source.connect(filter);filter.connect(env);
+    }else source.connect(env);
+    env.connect(output);musicNotes.add(source);
+    source.onended=()=>{musicNotes.delete(source);source.disconnect();if(filter)filter.disconnect();env.disconnect()};
+    source.start(at);source.stop(at+time+.01);
+  }
+  function tone(note,at,time,amp,type='keys'){
+    if(!note)return;
+    const o=context.createOscillator();o.frequency.setValueAtTime(musicHz(note),at);
+    if(type==='bass')o.type='sine';
+    else{
+      const partials={keys:[0,1,.39,.21,.08,.03],pluck:[0,1,.22,.42,.16,.04],strings:[0,1,.44,.32,.16,.12,.09],piano:[0,1,.50,.29,.15,.08],metal:[0,1,0,.39,0,.31,0,.19]};
+      const h=partials[type]||partials.keys;
+      wave[type]??=context.createPeriodicWave(new Float32Array(h.length),new Float32Array(h));
+      o.setPeriodicWave(wave[type]);
+      if(type==='keys'){
+        o.detune.setValueAtTime(-3,at);o.detune.linearRampToValueAtTime(4,at+time*.42);o.detune.linearRampToValueAtTime(-1,at+time);
+      }
+    }
+    voice(o,at,time,amp,type==='strings'?.15:type==='keys'?.018:.009,type==='keys'?1850:type==='strings'?1360:type==='metal'?2600:0);
+  }
+  function kick(at,level){
+    const o=context.createOscillator();o.type='sine';
+    o.frequency.setValueAtTime(125,at);o.frequency.exponentialRampToValueAtTime(43,at+.085);
+    voice(o,at,.21,.145*level,.007);
+  }
+  function brush(at,level,kind){
+    if(!noise){
+      noise=context.createBuffer(1,Math.ceil(context.sampleRate*.17),context.sampleRate);
+      const f=noise.getChannelData(0);let seed=745237;
+      for(let i=0;i<f.length;i++){seed=(Math.imul(seed,1664525)+1013904223)>>>0;f[i]=(seed/4294967296)*2-1}
+    }
+    const n=context.createBufferSource();n.buffer=noise;
+    voice(n,at,kind==='hat'?.07:.155,(kind==='hat'?.052:.095)*level,.007,kind==='hat'?2900:1240);
+  }
+  return {tone,kick,brush};
+}
+function renderMusicStep(song,number,at,synth){
+  const chamber=song.style==='chamber', per=chamber?6:8;
+  const bar=Math.floor(number/per)%song.ch.length, ix=number%per;
+  const step=30/song.bpm, ch=song.ch[bar];
+  if(chamber){
+    if(ix===0)synth.tone(song.bass[bar],at,step*5.6,.075,'strings');
+    if(ix%2===0)synth.tone(ch[ix/2],at+.017,step*2.5,.072,'piano');
+    synth.tone(song.mel[bar][ix],at,step*2.35,.095,'piano');
+    return;
+  }
+  const groove=song.style==='lofi'||song.style==='garage', garage=song.style==='garage';
+  if(ix===0||ix===(garage?3:5)){
+    const amp=ix===0?.061:.034;
+    ch.forEach((n,j)=>synth.tone(n,at+j*.011,step*(ix===0?4.8:2.7),amp,song.tone));
+  }
+  if(ix===0||ix===4)synth.tone(song.bass[bar]+(garage&&ix===4?7:0),at,step*3.6,garage?.12:.101,'bass');
+  synth.tone(song.mel[bar][ix],at,step*2.2,.062,song.tone);
+  if(groove){
+    if(song.k.includes(ix))synth.kick(at,garage?1.02:ix===0?1:.72);
+    if(song.sn.includes(ix))synth.brush(at+.012,.86,'snare');
+    if(song.hat.includes(ix))synth.brush(at,ix%2===0?.65:.85,'hat');
+    if(garage&&(ix===1||ix===5))synth.tone(ix===1?79:74,at,.16,.078,'metal');
+  }
 }
 function tickMusic(){
   if(!musicCtx||musicCtx.state!=='running')return;
@@ -469,17 +532,24 @@ function tickMusic(){
   }
   if(!active){musicAt=0;return}
   const zone=musicZone();
-  if(zone!==musicTheme){
-    // Let the previous notes finish quietly while the new motif starts.
+  if(zone!==musicTheme||!musicLayer){
+    if(musicLayer){
+      const previous=musicLayer.gain;
+      previous.gain.cancelScheduledValues(now);previous.gain.setTargetAtTime(0,now,.068);
+      setTimeout(()=>previous.disconnect(),400);
+    }
+    const gain=musicCtx.createGain();
+    gain.gain.setValueAtTime(.0001,now);gain.gain.linearRampToValueAtTime(1,now+.24);gain.connect(musicBus);
+    musicLayer={gain,synth:musicSynth(musicCtx,gain)};
     musicTheme=zone;musicStep=0;musicAt=now+.07;
+    $('music').title=themes[zone].name;
   }
   if(musicAt<now-.3)musicAt=now+.04;
-  const song=themes[zone];
+  const song=themes[zone], unit=30/song.bpm;
   if(musicAt<=now+.11){
-    const ix=musicStep%song.m.length;
-    putNote(song.m[ix],musicAt,song.beat*1.7,.043,song.type);
-    if(ix%4===0)putNote(song.b[Math.floor(ix/4)],musicAt,song.beat*3.4,.044,'sine');
-    musicAt+=song.beat;musicStep++;
+    const swing=musicStep%2?unit*(song.swing||0):0;
+    renderMusicStep(song,musicStep,musicAt+swing,musicLayer.synth);
+    musicAt+=unit;musicStep++;
   }
 }
 renderMusicButton();
