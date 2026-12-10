@@ -16,11 +16,14 @@
 #scanRoutes{background:#182a34;border:1px solid #58757c;padding:6px 8px;color:#f4e8ce;font-size:.88rem;line-height:1.4}#scanRoutes div{margin-top:3px}
 
 .drillDock{position:sticky;bottom:0;z-index:3;background:#101b22;border:1px solid #58757c;border-radius:0 0 9px 9px;padding:5px 6px max(5px,env(safe-area-inset-bottom));box-shadow:0 -3px 12px #0005}.drillDock .drillKeys{margin-top:3px}.drillDock .drillControls{justify-content:center}.drillDock .drillKeys{text-align:center}@media(max-width:480px){.drillDock .drillControls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}.drillDock .drillControls button{width:100%;min-width:0;padding-inline:3px;white-space:nowrap}.drillDock .drillControls #scan,.drillDock .drillControls #return{grid-column:span 2}}@media(max-height:380px){.drillDock{position:static}}
+.campEvidence{margin:10px 0;padding:9px;border:1px solid #547278;border-radius:7px}.campEvidence summary{cursor:pointer;color:#ffdfa0;font-weight:700}.campOptions{display:grid;gap:5px}.campOptions button{text-align:left}.campEvidence p{margin:8px 0}.campEvidence p:empty{display:none}
+
+.cargoNotice{position:absolute;right:6px;bottom:100%;max-width:calc(100% - 12px);pointer-events:none;margin:0 0 4px;padding:4px 9px;border:1px solid #75958c;border-radius:6px;background:#18312f;color:#e9f4de;box-shadow:0 2px 6px #0005;font-size:.81rem;line-height:1.3}.cargoNotice:empty{opacity:0}.campOptions[hidden]{display:none}.campEvidence p:empty{display:block;margin:0}
 </style><main><header><div><small>STENO INSTITUTE • FIELD OPERATIONS</small><h1>FOSSIL HUNTERS</h1><small>Deep Earth · Museum development preview</small></div><div><button id="sound" type="button">Sound Effects: on</button> <label>Effects volume <input id="effectsVolume" type="range" min="0" max="100" value="34"></label> <button id="voice">Voice: off</button> <label>Voice volume <input id="volume" type="range" min="0" max="100" value="75"></label> <button id="music" type="button">Music: on</button> <label>Music volume <input id="musicVolume" type="range" min="0" max="100" value="28"></label></div></header><div class="stats"><div>Research credits<b id="bank"></b></div><div>Best depth<b id="best"></b></div></div><div class="layout"><section><div id="mineScene"><section class="drillHud" aria-label="Drill dashboard">
 <div class="hudGauge"><span class="hudLabel">Depth</span><b id="depth"></b><span class="hudHint" id="hudLayer"></span></div>
 <div class="hudGauge" id="fuelGauge"><span class="hudLabel">Fuel</span><b id="fuel"></b><span class="hudMeter" aria-hidden="true"><i class="hudFill" id="fuelbar"></i><i class="hudReserveMark" id="hudReserveMark" hidden></i></span><span class="hudHint" id="hudFuelNote"></span></div>
 <div class="hudGauge" id="cargoGauge"><span class="hudLabel">Cargo</span><b id="cargo"></b><span class="hudMeter" aria-hidden="true"><i class="hudFill" id="hudCargoBar"></i></span><span class="hudHint" id="hudCargoNote"></span></div>
-<p class="firstDrillJob" id="firstDrillJob" hidden><strong>First job:</strong> Drill down, find a fossil, then return to base. Try Scan to compare two routes.</p></section><div class="panel" id="mentor"><div style="display:flex;align-items:center;gap:12px"><svg width="64" height="64" viewBox="0 0 32 32" role="img" aria-label="Mr. Wheeler wearing a brown explorer hat" style="image-rendering:pixelated"><path fill="#79502e" d="M8 3h16v7h5v4H3v-4h5z"/><path fill="#e5b28a" d="M9 14h14v11H9z"/><path fill="#49352b" d="M9 20h4v2h6v-2h4v7H9z"/><path fill="#376d7d" d="M12 16h2v2h-2zm6 0h2v2h-2zM5 27h22v5H5z"/><path fill="#b78d52" d="M5 27h5v5H5zm17 0h5v5h-5z"/></svg><div><b class="gold">Mr. Wheeler · Steno Institute</b><p id="log" aria-live="polite"></p><p id="caption" aria-label="Mr. Wheeler captions" aria-live="polite"></p></div></div></div><section id="scanRoutes" aria-label="Scanner route choices" hidden></section><canvas id="world" tabindex="-1" width="600" height="480" aria-label="Side view of mining site"></canvas><div class="drillDock" id="drillDock"><div class="controls drillControls" aria-label="Drill controls"><button data-dir="-1,0">◀ Left</button><button data-dir="0,1">▼ Drill</button><button data-dir="1,0">Right ▶</button><button data-dir="0,-1">▲ Up</button><button id="scan">Scan</button><button id="return">Return to base</button></div><p class="muted drillKeys">Arrows or WASD: Move and drill. Space: Scan. R: Return. 1 tile = 5 simulated m.</p></div></div><section id="workshop" class="workshop" hidden tabindex="-1" aria-labelledby="workshopTitle">
+<p class="firstDrillJob" id="firstDrillJob" hidden><strong>First job:</strong> Drill down, find a fossil, then return to base. Try Scan to compare two routes.</p></section><div class="panel" id="mentor"><div style="display:flex;align-items:center;gap:12px"><svg width="64" height="64" viewBox="0 0 32 32" role="img" aria-label="Mr. Wheeler wearing a brown explorer hat" style="image-rendering:pixelated"><path fill="#79502e" d="M8 3h16v7h5v4H3v-4h5z"/><path fill="#e5b28a" d="M9 14h14v11H9z"/><path fill="#49352b" d="M9 20h4v2h6v-2h4v7H9z"/><path fill="#376d7d" d="M12 16h2v2h-2zm6 0h2v2h-2zM5 27h22v5H5z"/><path fill="#b78d52" d="M5 27h5v5H5zm17 0h5v5h-5z"/></svg><div><b class="gold">Mr. Wheeler · Steno Institute</b><p id="log" aria-live="polite"></p><p id="caption" aria-label="Mr. Wheeler captions" aria-live="polite"></p></div></div></div><section id="scanRoutes" aria-label="Scanner route choices" hidden></section><canvas id="world" tabindex="-1" width="600" height="480" aria-label="Side view of mining site"></canvas><div class="drillDock" id="drillDock"><div class="controls drillControls" aria-label="Drill controls"><button data-dir="-1,0">◀ Left</button><button data-dir="0,1">▼ Drill</button><button data-dir="1,0">Right ▶</button><button data-dir="0,-1">▲ Up</button><button id="scan">Scan</button><button id="return">Return to base</button></div><p id="cargoNotice" class="cargoNotice" role="status" aria-atomic="true"></p><p class="muted drillKeys">Arrows or WASD: Move and drill. Space: Scan. R: Return. 1 tile = 5 simulated m.</p></div></div><section id="workshop" class="workshop" hidden tabindex="-1" aria-labelledby="workshopTitle">
 <div class="galleryHead"><div><small class="gold">STENO INSTITUTE · SERVICE GARAGE</small><h2 id="workshopTitle">Rig Workshop</h2></div><button id="leaveWorkshop" type="button">Back to base</button></div>
 <svg class="shopRig" id="shopRig" viewBox="0 0 640 212" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
 <defs><linearGradient id="garageWall" x2="0" y2="1"><stop stop-color="#34454c"/><stop offset="1" stop-color="#172125"/></linearGradient><pattern id="hazard" width="24" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path fill="#c59852" d="M0 0h12v16H0z"/><path fill="#242f34" d="M12 0h12v16H12z"/></pattern></defs>
@@ -43,11 +46,11 @@
 <p id="galleryMilestone" class="gold"></p><div id="galleryFloor" class="galleryFloor" aria-label="Museum floor plan"></div>
 <div class="controls"><button id="galleryLeft">Move left</button><button id="galleryUp">Move up</button><button id="galleryDown">Move down</button><button id="galleryRight">Move right</button><button id="inspectCase">Inspect case</button></div>
 <p id="galleryPosition" class="muted" aria-live="polite"></p><div class="exhibitLabel" aria-live="polite"><b id="exhibitTitle">Exhibit label</b><p id="exhibitText">Inspect a case to read about the specimen and its evidence.</p></div><section class="specimenExchange" aria-labelledby="exchangeTitle"><h3 id="exchangeTitle">Specimen Exchange</h3><p>Keep the first of each specimen for the museum. Sell extras for research credits (RC).</p><div class="tradeControls"><label for="tradeSelect">Duplicates</label> <select id="tradeSelect"></select><button id="sellDuplicate">Sell duplicate</button></div><p class="tradeMeta" id="rangeNote">One specimen per pack. 15% Rare, 85% Common or Uncommon. If four packs in a row aren’t Rare, the next one is guaranteed Rare.</p><div class="packPrompt"><button id="openPack">Open specimen pack · 140 RC</button><span id="exchangeBalance"></span></div><p id="exchangeStatus" class="exchangeStatus" aria-live="polite"></p></section>
-</section></section><aside id="siderail"><div class="panel"><h2>Mission board</h2><label for="expedition">Expedition</label> <select id="expedition"></select><p id="expeditionBrief"></p><p id="mission"></p><button id="lab">Research lab</button><p id="contract"></p><button id="claim">Claim survey contract</button><p id="permit"></p><p id="reserve" class="muted"></p></div><div class="panel"><h2>Workshop</h2><button id="enterWorkshop" type="button">Enter Rig Workshop</button><p class="muted">Install upgrades at base camp.</p></div><div class="panel"><h2>Personal museum</h2><button id="curator">Enter Fossil Museum</button><p id="collection"></p></div><button id="newsite">New survey site</button> <button id="reset">Reset save</button></aside></div></main><div class="overlay" id="overlay" hidden><div class="dialog" id="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title"></div></div><script>
+</section></section><aside id="siderail"><div class="panel"><h2>Mission board</h2><label for="expedition">Expedition</label> <select id="expedition"></select><p id="expeditionBrief"></p><p id="canyonOptional" class="muted" hidden></p><p id="mission"></p><button id="lab">Research lab</button><details id="campEvidence" class="campEvidence" hidden><summary>Quick field question (optional)</summary><p>These finds came from rock layers in the game’s undisturbed model. Select them from the older layer to the younger layer.</p><div class="campOptions" id="campOptions"></div><p id="campEvidenceFeedback" role="status"></p></details><p id="contract"></p><button id="claim">Claim survey contract</button><p id="permit"></p><p id="reserve" class="muted"></p></div><div class="panel"><h2>Workshop</h2><button id="enterWorkshop" type="button">Enter Rig Workshop</button><p class="muted">Install upgrades at base camp.</p></div><div class="panel"><h2>Personal museum</h2><button id="curator">Enter Fossil Museum</button><p id="collection"></p></div><button id="newsite">New survey site</button> <button id="reset">Reset save</button></aside></div></main><div class="overlay" id="overlay" hidden><div class="dialog" id="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title"></div></div><script>
 'use strict';
 const $=id=>document.getElementById(id),cv=$('world'),ctx=cv.getContext('2d'),W=20,H=100,T=30;
 const catalog=[['Fern impression','🌿','Common',0,65],['Plant stem','🌱','Uncommon',0,100],['Ammonite','🐚','Common',1,85],['Belemnite','◆','Rare',1,160],['Trilobite','◉','Common',2,110],['Brachiopod','◈','Uncommon',2,145],['Crinoid fragment','✳','Rare',3,200],['Stromatolite','◎','Rare',3,240]];
-let state={bank:0,best:0,drill:0,tank:0,hold:0,scanner:0,museum:{},layers:[],master:false,runs:0,contracts:0,safeRuns:0,expedition:0,completed:[],evidence:[],rareNarration:[],exchange:{},regularPacks:0};try{let s=JSON.parse(localStorage.getItem('fh-deep-v03'));if(s&&typeof s.bank==='number')state={...state,...s}}catch(e){}
+let state={bank:0,best:0,drill:0,tank:0,hold:0,scanner:0,museum:{},layers:[],master:false,runs:0,contracts:0,safeRuns:0,expedition:0,completed:[],evidence:[],rareNarration:[],exchange:{},regularPacks:0,canyonBonus:false};try{let s=JSON.parse(localStorage.getItem('fh-deep-v03'));if(s&&typeof s.bank==='number')state={...state,...s}}catch(e){}
 let grid=[],x=10,y=0,fuel=0,cargo=[],particles=[],scanUntil=0,last=0,keys=new Set(),sound=true,audio,paused=false,feedback='',site=0;
 const maxFuel=()=>100+state.tank*35,cap=()=>5+state.hold*3,layer=r=>r<1?-1:r<9?0:r<20?1:r<36?2:3;
 function save(){try{localStorage.setItem('fh-deep-v03',JSON.stringify(state))}catch(e){}}
@@ -72,6 +75,7 @@ function canyonOutcrops(){
    '<div class="outcropBed '+pattern+(id==='W2'?' target':'')+'"><svg class="outcropIcon" viewBox="0 0 32 32" aria-hidden="true">'+fossilGlyphs[icon]+'</svg><div><span class="outcropId">'+id+(id==='W2'?' · Target':'')+'</span><b>'+rock+'</b><small>'+fossil+'</small></div></div>').join('')+'</div>').join('')+
    '</div><small class="outcropCaption">Fictional outcrops for practice. Compare the rock and the fossil, not the layers’ height on the screen.</small></figure>';
 }
+const canyonPocket={x:16,y:27,fossil:5,bonus:120};
 const expeditions=[
   {title:"01 · First Descent",brief:"Recover specimens from three distinct strata, then reconstruct their relative ages."},
   {title:"02 · Across the Canyon",brief:"Safely bank a new field specimen, then use rock and fossil clues to match layers across two sites.",check:[
@@ -532,7 +536,7 @@ function findSurveySignals(){
  for(let r=Math.max(1,y-range);r<Math.min(H,y+range+1);r++){
   for(let c=Math.max(0,x-range);c<Math.min(W,x+range+1);c++){
    const tile=grid[r][c],d=Math.hypot(c-x,r-y);
-   if(d<=range&&!tile.open&&tile.f>=0)found.push({c,r,d});
+   if(d<=range&&!tile.open&&tile.f>=0)found.push({c,r,d,deepSurvey:!!tile.deepSurvey});
   }
  }
  found.sort((a,b)=>a.d-b.d||a.r-b.r||a.c-b.c);
@@ -540,6 +544,7 @@ function findSurveySignals(){
   const near=found.find(t=>t.c===8&&t.r===2),far=found.find(t=>t.c===13&&t.r===4);
   if(near&&far)return {pair:[near,far],count:found.length};
  }
+ const deep=found.find(t=>t.deepSurvey);if(deep){const other=found.find(t=>!t.deepSurvey);return {pair:other?[other,deep]:[deep],count:found.length};}
  return {pair:found.length>1?[found[0],found.at(-1)]:found,count:found.length};
 }
 function showSurvey({pair,count}){
@@ -550,13 +555,13 @@ function showSurvey({pair,count}){
  status.textContent=count?' · Directions count tiles.':' · No signals here. Move and scan again.';surveyPanel.append(status);
  surveySignals.forEach((signal,i)=>{
   const row=document.createElement('div');
-  const label=document.createElement('b');label.textContent=surveySignals.length===1?'1 · Signal: ':i?'2 · Farther signal: ':'1 · Nearby signal: ';
+  const label=document.createElement('b');label.textContent=signal.deepSurvey?(i+1)+' · Optional deep pocket: ':surveySignals.length===1?'1 · Signal: ':i?'2 · Farther signal: ':'1 · Nearby signal: ';
   signal.label=i+1;signal.detail=document.createElement('span');row.append(label,signal.detail);surveyPanel.append(row);
  });
  renderSurvey();
 }
-function generate(){clearSurvey();site++;grid=Array.from({length:H},(_,r)=>Array.from({length:W},(_,c)=>{let l=layer(r);if(r===0)return{open:true};let ids=catalog.map((v,i)=>v[3]===l?i:-1).filter(i=>i>=0);let f=Math.random()<.12?ids[Math.random()<.76?0:Math.min(1,ids.length-1)]:-1;return{open:false,hard:1+l+(Math.random()<.16?2:0),f}}));for(let r of [4,12,23,40])grid[r][10].f=layer(r)*2;if(state.expedition===0&&state.runs===0){grid[2][8].f=0;grid[4][13].f=1}}
-function start(announce=true){x=10;y=0;fuel=maxFuel();cargo=[];warnedFuel=warnedDepth=radioCalled=false;generate();refresh();if(announce)say('Every fossil has a story. Return before fuel runs low.')}
+function generate(){clearSurvey();site++;grid=Array.from({length:H},(_,r)=>Array.from({length:W},(_,c)=>{let l=layer(r);if(r===0)return{open:true};let ids=catalog.map((v,i)=>v[3]===l?i:-1).filter(i=>i>=0);let f=Math.random()<.12?ids[Math.random()<.76?0:Math.min(1,ids.length-1)]:-1;return{open:false,hard:1+l+(Math.random()<.16?2:0),f}}));for(let r of [4,12,23,40])grid[r][10].f=layer(r)*2;if(state.expedition===0&&state.runs===0){grid[2][8].f=0;grid[4][13].f=1}if(state.expedition===1&&state.canyonBonus!==true){const pocket=grid[canyonPocket.y][canyonPocket.x];pocket.f=canyonPocket.fossil;pocket.deepSurvey=true;}}
+function start(announce=true){clearCargoNotice();x=10;y=0;fuel=maxFuel();cargo=[];warnedFuel=warnedDepth=radioCalled=false;generate();refresh();if(announce)say('Every fossil has a story. Return before fuel runs low.')}
 function renderDrillHud(){
  $('firstDrillJob').hidden=state.expedition!==0||state.layers.length>0||state.master;
 
@@ -574,9 +579,40 @@ function renderDrillHud(){
  $('cargoGauge').dataset.warning=String(cargo.length>=capacity);
  $('hudCargoNote').textContent=cargo.length>=capacity?'Hold full':capacity-cargo.length+' slots free';
 }
-function refresh(){const picker=$('expedition');const unlocked=expeditions.map((e,i)=>canLaunch(i)?'1':'0').join('');
+function renderCampEvidence(){
+ const panel=$('campEvidence'),options=$('campOptions'),feedback=$('campEvidenceFeedback');
+ if(y!==0||cargo.length>0||inMuseum||inWorkshop||state.campEvidenceDone){
+   if(state.campEvidenceDone&&panel.open&&y===0&&cargo.length===0&&!inMuseum&&!inWorkshop)return;
+   if(!panel.hidden){panel.open=false;panel.hidden=true;delete panel.dataset.pair}return;
+ }
+ const ids=catalog.map((_,i)=>i).filter(i=>fieldCount(i)>0).sort((a,b)=>catalog[a][3]-catalog[b][3]||a-b);
+ if(ids.length<2||catalog[ids[0]][3]===catalog[ids.at(-1)][3]){panel.hidden=true;return;}
+ const higher=ids[0],lower=ids.at(-1),pair=higher+':'+lower;
+ panel.hidden=false;
+ if(panel.dataset.pair===pair)return;
+ panel.dataset.pair=pair;options.hidden=false;feedback.textContent='';
+ let pickedOlder=false;
+ options.replaceChildren(...[higher,lower].map(i=>{
+   const b=document.createElement('button');
+   b.type='button';b.textContent=catalog[i][0]+' · Stratum '+String.fromCharCode(65+catalog[i][3]);
+   b.onclick=()=>{
+     if(y!==0||cargo.length||inMuseum||inWorkshop||paused||state.campEvidenceDone)return;
+     if(!pickedOlder&&i!==lower){feedback.textContent='Start with the lower layer. In this model, Stratum A is at the top.';return;}
+     if(!pickedOlder){pickedOlder=true;b.disabled=true;options.children[0].focus();feedback.textContent='Now select the find from the younger, higher layer.';return;}
+     state.campEvidenceDone=true;save();
+     feedback.textContent='The lower rock layer formed first. Your two finds show which layers you compared.';
+     options.hidden=true;panel.querySelector('summary').focus();
+   };
+   return b;
+ }));
+ panel.ontoggle=()=>{if(state.campEvidenceDone&&!panel.open)panel.hidden=true;};
+}
+function refresh(){renderCampEvidence();const picker=$('expedition');const unlocked=expeditions.map((e,i)=>canLaunch(i)?'1':'0').join('');
 if(picker.dataset.unlocked!==unlocked){picker.replaceChildren(...expeditions.map((e,i)=>{const option=document.createElement('option');option.value=i;option.textContent=e.title+(canLaunch(i)?'':' (locked)');option.disabled=!canLaunch(i);return option}));picker.dataset.unlocked=unlocked}
-picker.value=state.expedition;picker.disabled=y!==0||cargo.length>0;$('expeditionBrief').textContent=selected().brief;$('reserve').textContent=y===0?'Return fuel: 0':'Return fuel: '+Math.ceil(reserve())+(fuel<reserve()?' · Extraction needed':'');
+picker.value=state.expedition;picker.disabled=y!==0||cargo.length>0;$('expeditionBrief').textContent=selected().brief;
+const side=$('canyonOptional');side.hidden=state.expedition!==1;
+const optionalCopy=side.hidden?'':state.canyonBonus===true?'Optional deep survey complete.':'Optional: Bank a shallow find to do the field check, or scan near 110 m for a deep pocket. A safe return with its specimen earns +120 RC. Scanner II sees it from the central shaft; with the basic scanner, move east and scan again.';
+if(side.textContent!==optionalCopy)side.textContent=optionalCopy;$('reserve').textContent=y===0?'Return fuel: 0':'Return fuel: '+Math.ceil(reserve())+(fuel<reserve()?' · Extraction needed':'');
 $('contract').textContent='Survey contract: complete '+(state.contracts+1)*2+' safe expeditions with specimens ('+state.safeRuns+' completed). Reward: 120 RC.';$('claim').disabled=y!==0||state.safeRuns<(state.contracts+1)*2;$('permit').textContent=state.master?'Deep survey permit granted. Advanced upgrades available.':'Research unlocks deeper access and advanced equipment.';renderDrillHud();renderSurvey();$('bank').textContent=state.bank+' RC';$('best').textContent=state.best+' m';$('mission').textContent=state.master?'✓ Mastery verified · Field Assistant':state.layers.length+'/3 strata documented';if(state.expedition>0)$('mission').textContent=state.completed.includes(state.expedition)?'✓ Expedition complete' :expeditionEvidence()?'Specimen banked. Field check ready.':'Bank at least one specimen on a safe return.';
 $('lab').textContent=state.expedition===0?'Research lab':state.expedition===1?'Rock-Layer Mystery':'Field check';$('lab').disabled=y!==0||(state.expedition===0?state.layers.length<3||state.master:!expeditionEvidence()||state.completed.includes(state.expedition));$('collection').textContent=countUnique()+' / '+catalog.length+' specimen types · '+state.runs+' expeditions';$('curator').disabled=y!==0||cargo.length>0;$('enterWorkshop').disabled=y!==0||cargo.length>0;}
 const upgrades=[
@@ -621,8 +657,12 @@ function renderWorkshop(focusKey){
  }
  if(focusKey){const next=$('upgrade-'+focusKey);(next.disabled?$('leaveWorkshop'):next).focus();}
 }
-function move(dx,dy){if(paused||inMuseum||inWorkshop)return;let nx=x+dx,ny=y+dy;if(nx<0||nx>=W||ny<0||ny>=H)return;if(ny>=20&&!state.master&&ny>23){say("Research permit required below 115 m. Document three strata and visit the lab.");return}let t=grid[ny][nx],cost=tileFuel(t);if(fuel<cost){say('Fuel depleted. Emergency return is available; recovered specimens are safe.');return}if(!t.open&&t.f>=0&&cargo.length>=cap()){say('Cargo full. Return to base to catalog specimens.');return}fuel-=cost;x=nx;y=ny;if(!warnedFuel&&fuel<reserve()+10){warnedFuel=true;say('Return reserve is running low.','fuel')}else if(firstDive&&y>0){firstDive=false;say('Your first descent has begun.','welcome')}else if(!warnedDepth&&y>=20){warnedDepth=true;say('Check your return reserve before going deeper.','depth')}if(!t.open){t.open=true;for(let i=0;i<9;i++)particles.push({x:x*T+15,y:y*T+15,vx:(Math.random()-.5)*80,vy:(Math.random()-.5)*80,life:.5});if(t.f>=0){cargo.push({id:t.f,l:layer(y)});reportDiscovery(t.f,layer(y))}else playEffect('drill')}state.best=Math.max(state.best,y*5);refresh()}
-function bankCargo(){if(paused||inMuseum||inWorkshop)return;if(y===0&&!cargo.length){if(fuel<maxFuel()){fuel=maxFuel();clearSurvey();refresh();say('Refueled at base.')}else say('Already at base.');return}const recovered=cargo.length>0,rescue=fuel<reserve();clearSurvey();fuel=Math.max(0,fuel-reserve());let reward=0;for(let f of cargo){state.museum[f.id]=(state.museum[f.id]||0)+1;reward+=catalog[f.id][4];if(!state.layers.includes(f.l)&&f.l<3)state.layers.push(f.l)}if(cargo.length||y>0)state.runs++;let exhibit=recovered&&!rescue?Object.keys(state.museum).length*8:0;if(recovered&&!rescue){state.safeRuns++;if(state.expedition>0&&!expeditionEvidence())state.evidence.push(state.expedition)}reward=Math.floor(reward*(rescue?.5:1))+exhibit;state.bank+=reward;cargo=[];x=10;y=0;warnedFuel=warnedDepth=radioCalled=false;fuel=maxFuel();save();refresh();say((rescue?'Emergency extraction: half specimen credits lost; fossils preserved. ':'Returned safely. ')+'+'+reward+' RC including '+exhibit+' museum income.',rescue?'rescue':null);playEffect(rescue?'rescue':'dock')}
+function move(dx,dy){if(paused||inMuseum||inWorkshop)return;let nx=x+dx,ny=y+dy;if(nx<0||nx>=W||ny<0||ny>=H)return;if(ny>=20&&!state.master&&ny>23){say("Research permit required below 115 m. Document three strata and visit the lab.");return}let t=grid[ny][nx],cost=tileFuel(t);if(fuel<cost){say('Fuel depleted. Emergency return is available; recovered specimens are safe.');return}if(!t.open&&t.f>=0&&cargo.length>=cap()){say('Cargo full. Return to base to catalog specimens.');return}fuel-=cost;x=nx;y=ny;if(!warnedFuel&&fuel<reserve()+10){warnedFuel=true;say('Return reserve is running low.','fuel')}else if(firstDive&&y>0){firstDive=false;say('Your first descent has begun.','welcome')}else if(!warnedDepth&&y>=20){warnedDepth=true;say('Check your return reserve before going deeper.','depth')}if(!t.open){t.open=true;for(let i=0;i<9;i++)particles.push({x:x*T+15,y:y*T+15,vx:(Math.random()-.5)*80,vy:(Math.random()-.5)*80,life:.5});if(t.f>=0){cargo.push({id:t.f,l:layer(y),deepSurvey:!!t.deepSurvey});reportDiscovery(t.f,layer(y),!!t.deepSurvey)}else playEffect('drill')}state.best=Math.max(state.best,y*5);refresh()}
+function bankCargo(){if(paused||inMuseum||inWorkshop)return;clearCargoNotice();if(y===0&&!cargo.length){if(fuel<maxFuel()){fuel=maxFuel();clearSurvey();refresh();say('Refueled at base.')}else say('Already at base.');return}const recovered=cargo.length>0,rescue=fuel<reserve();clearSurvey();fuel=Math.max(0,fuel-reserve());let reward=0;for(let f of cargo){state.museum[f.id]=(state.museum[f.id]||0)+1;reward+=catalog[f.id][4];if(!state.layers.includes(f.l)&&f.l<3)state.layers.push(f.l)}if(cargo.length||y>0)state.runs++;let exhibit=recovered&&!rescue?Object.keys(state.museum).length*8:0;if(recovered&&!rescue){state.safeRuns++;if(state.expedition>0&&!expeditionEvidence())state.evidence.push(state.expedition)}reward=Math.floor(reward*(rescue?.5:1))+exhibit;
+const canyonBonus=!rescue&&state.expedition===1&&state.canyonBonus!==true&&cargo.some(f=>f.deepSurvey)?canyonPocket.bonus:0;
+const pocketLostBonus=rescue&&cargo.some(f=>f.deepSurvey);
+if(canyonBonus){state.canyonBonus=true;reward+=canyonBonus;}
+state.bank+=reward;cargo=[];x=10;y=0;warnedFuel=warnedDepth=radioCalled=false;fuel=maxFuel();save();refresh();say((rescue?'Emergency extraction: half specimen credits lost; fossils preserved. ':'Returned safely. ')+'+'+reward+' RC including '+exhibit+' museum income.'+(canyonBonus?' Optional deep survey: +'+canyonBonus+' RC.':pocketLostBonus?' Deep survey bonus requires a safe return. Start a new survey site to retry.':''),rescue?'rescue':null);playEffect(rescue?'rescue':'dock')}
 function scan(){if(paused||inMuseum||inWorkshop)return;if(fuel<2){say('Scanning costs 2 fuel. Return to base to refuel.');return}fuel-=2;scanUntil=performance.now()+3500;showSurvey(findSurveySignals());refresh();const mine=$('mineScene');if(cv.getBoundingClientRect && mine.scrollIntoView){const view=cv.getBoundingClientRect(),dock=$('drillDock').getBoundingClientRect();if(mine.getBoundingClientRect().top>4 && dock.top-view.top<view.height*.58)mine.scrollIntoView({block:'start',behavior:'instant'});}say('Scanner active: compare the fuel needed to dig and return.',radioCalled?null:'radio');radioCalled=true;playEffect('scan')}
 const strataPaint=[
   ['#a88359','#76593e','#d6b986','#876846','#705845'],
@@ -672,17 +712,33 @@ function paintFossil(c,id,x,y,size=22){
   }
   c.restore();
 }
-function reportDiscovery(id,siteLayer){
-  const [name,,rarity]=catalog[id],rare=rarity==='Rare';
-  const eligible=rare&&!state.rareNarration.includes(state.expedition);
-  const prev=lastVoice;
-  say('Discovered '+name+'! '+rarity+' specimen · Stratum '+String.fromCharCode(65+siteLayer),eligible?'rare':null);
-  const hasNewCaption=eligible&&lastCue==='rare'&&lastVoice!==prev;
-  if(hasNewCaption&&voiceEnabled){state.rareNarration.push(state.expedition);save()}
-  playEffect(rare?'rare':'find');
-  showDiscovery(id,y*5,hasNewCaption?$('caption').textContent:'');
+let cargoNoticeTimer;
+function clearCargoNotice(){clearTimeout(cargoNoticeTimer);$('cargoNotice').textContent=''}
+function flashCargoNotice(text){
+ clearCargoNotice();$('cargoNotice').textContent=text;cargoNoticeTimer=setTimeout(clearCargoNotice,4000);
 }
-function showDiscovery(id,depth,spokenCaption=''){
+function reportDiscovery(id,siteLayer,deepSurvey=false){
+ const [name,,rarity]=catalog[id],rare=rarity==='Rare';
+ // New find is already in cargo; do not let a museum pack count as a previous field find.
+ const earlier=cargo.slice(0,-1);
+ const firstOfType=!fieldCount(id)&&!earlier.some(f=>f.id===id);
+ const fieldLead=state.expedition===0
+   ?siteLayer>=0&&siteLayer<3&&!state.layers.includes(siteLayer)&&!earlier.some(f=>f.l===siteLayer)
+   :!expeditionEvidence()&&earlier.length===0;
+ playEffect(rare?'rare':'find');
+ if(!firstOfType&&!fieldLead&&!deepSurvey){
+   flashCargoNotice('Added to cargo: '+name+' · '+cargo.length+'/'+cap());
+   return;
+ }
+ clearCargoNotice();
+ const eligible=rare&&!state.rareNarration.includes(state.expedition);
+ const prev=lastVoice;
+ say('Discovered '+name+'! '+rarity+' specimen · Stratum '+String.fromCharCode(65+siteLayer),eligible?'rare':null);
+ const narrated=eligible&&lastCue==='rare'&&lastVoice!==prev;
+ if(narrated&&voiceEnabled){state.rareNarration.push(state.expedition);save()}
+ showDiscovery(id,y*5,narrated?$('caption').textContent:'',deepSurvey);
+}
+function showDiscovery(id,depth,spokenCaption='',deepSurvey=false){
   const [name,,rarity,stratum]=catalog[id];
   paused=true;keys.clear();$('overlay').hidden=false;
   const box=$('dialog');box.className='dialog discoveryDialog';box.innerHTML='';
@@ -706,6 +762,7 @@ function showDiscovery(id,depth,spokenCaption=''){
   add('p','Game rarity: '+rarity,'rarityTag '+rarity.toLowerCase());
   add('p',exhibitFacts[id]);
   add('p','Found in Stratum '+String.fromCharCode(65+stratum)+' at '+depth+' simulated meters. Bank it at base to add it to the museum.','discoveryMeta');
+  if(deepSurvey)add('p','Deep survey specimen. Return safely to claim the 120 RC bonus.','discoveryMeta');
   const caption=add('p',spokenCaption,'dialogCaption gold');
   caption.setAttribute?.('aria-live','polite');
   const resume=add('button','Continue');
