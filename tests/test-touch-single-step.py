@@ -10,6 +10,7 @@ with sync_playwright() as p:
     errors=[]
     q.on('pageerror',lambda e:errors.append(str(e)))
     q.goto(url)
+    q.locator('#enterMine').tap()
     c=q.context.new_cdp_session(q)
     down=q.get_by_role('button',name='▼ Drill',exact=True)
     up=q.get_by_role('button',name='▲ Up',exact=True)
