@@ -5,7 +5,7 @@ const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
 const script=html.split('<script>')[1].split('</script>')[0];
 function boot(existing) {
  const el=new Map(), callbacks={}, memory=new Map(existing);
- const canvas=new Proxy({},{get:(_,k)=>k==='createRadialGradient'?()=>({addColorStop(){}}):()=>{}});
+ const canvas=new Proxy({},{get:(_,k)=>['createRadialGradient','createLinearGradient'].includes(k)?()=>({addColorStop(){}}):()=>{}});
  function element(){return {dataset:{},style:{},children:[],append(x){this.children.push(x)},replaceChildren(...x){this.children=x},getContext(){return canvas},querySelector(){return null},focus(){}}}
  for(const [,id] of html.matchAll(/id="([^"]+)"/g)) el.set(id,element());
  const math=Object.create(Math);math.random=()=>.5;
@@ -14,12 +14,13 @@ function boot(existing) {
  return {eval:js=>runInContext(js,c),el,memory,callbacks};
 }
 const a=boot(),go=a.eval;
+function drill(){go('move(0,1)');if(go('paused')){const b=a.el.get('dialog').children.findLast(e=>e.textContent==='Continue');assert.ok(b,'a fossil must pause with Continue');b.onclick()}}
 assert.equal(go('switchExpedition(1)'),false);
-for(let i=0;i<3;i++)go('move(0,1)');
+for(let i=0;i<3;i++)drill();
 go('bankCargo()');
 assert.equal(go('state.bank'),0);
 assert.equal(go('state.safeRuns'),0);
-for(let i=0;i<23;i++)go('move(0,1)');
+for(let i=0;i<23;i++)drill();
 assert.equal(go('y'),23);
 go('move(0,1)');assert.equal(go('y'),23);
 go('bankCargo()');assert.equal(go('state.layers.length'),3);assert.equal(go('state.safeRuns'),1);
@@ -31,9 +32,9 @@ assert.equal(go('state.master'),true);
 assert.equal(go('switchExpedition(2)'),false);
 assert.equal(go('switchExpedition(1)'),true);
 go('move(0,1)');assert.equal(go('switchExpedition(0)'),false);
-for(let i=0;i<3;i++)go('move(0,1)');
+for(let i=0;i<3;i++)drill();
 go('fuel=0;bankCargo()');assert.equal(go('expeditionEvidence()'),false);
-go("$('newsite').onclick()");for(let i=0;i<4;i++)go('move(0,1)');
+go("$('newsite').onclick()");for(let i=0;i<4;i++)drill();
 go('bankCargo()');assert.equal(go('expeditionEvidence()'),true);
 const b=boot(a.memory);
 assert.equal(b.eval('expeditionEvidence()'),true);
@@ -45,7 +46,7 @@ assert.equal(go('switchExpedition(2)'),true);
 const c=boot(a.memory);
 assert.equal(c.eval('state.expedition'),2);
 assert.equal(c.eval('canLaunch(2)'),true);
-go("$('newsite').onclick()");for(let i=0;i<4;i++)go('move(0,1)');
+go("$('newsite').onclick()");for(let i=0;i<4;i++)drill();
 go('bankCargo()');go('expeditionLab()');choose(2);choose(0);choose(0);
 assert.equal(go('state.completed.includes(2)'),true);
 const ev={key:' ',target:{closest:()=>true},preventDefault(){throw Error('focused controls should keep space')}};
