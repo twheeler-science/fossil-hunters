@@ -1,5 +1,11 @@
 # Fossil Hunters development tracker
 
+## Fossil rarity (Dec. 10, teacher preview and staged Friday candidate)
+
+- Five in-game specimen tiers: Common, Uncommon, Rare, Ultra Rare and Legendary. Expedition-specific field-guide clues; Ultra Rare cone and Legendary stromatolite are field finds only. Chroma remains paint-only. Existing save keys and specimen IDs are unchanged.
+- Code `bef0b64`. Node compiled all scripts and checked 240 generated maps; Chromium verified the field guide and single drill step, plus seeded Legendary discovery, safe return and the banked museum label. Same approved portrait and 26 recordings. No managed Chromebook test for this update.
+- Private teacher deployment `appgdep_6b1b3b891edc8191b672ba8170ad5796`. Rarity build staged for the approved 7 a.m. Eastern Friday release at the existing student URL. Production and Classroom unchanged at staging time.
+
 ## Retro canyon palettes (Dec. 10, private teacher preview)
 
 - West uses turquoise rails and warm-yellow square lamps; East uses coral chevrons and bright purple rails. Matching named camp cards carry the same palette. The ridge stays striped and gauges, strata, rig paint, sound, and play rules are unchanged.
