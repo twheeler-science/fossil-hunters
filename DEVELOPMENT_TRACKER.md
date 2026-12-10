@@ -1,5 +1,10 @@
 # Fossil Hunters development tracker
 
+## Rig selection and separate upgrades (Dec. 10, private preview v19)
+
+- The Workshop marks the equipped rig, gives each unlocked alternative a named Equip control, and explains the Research Lab requirement for locked rigs. Swapping at base is free; drill, tank, cargo and scanner upgrades are now saved per rig. Old shared levels are preserved on previously available rigs; rigs newly unlocked after migration start at base levels.
+- The integrated package passed Chromium rig tradeoffs and save/reload at phone and desktop widths, three expeditions, legacy save compatibility, and extraction-report tests. Local Site preview showed the new controls. Code `5500d44`, browser regression `5eaafd7`. Dec. 10 owner-only deployment v19 also includes emergency extraction, keyboard and save-migration fixes. Public game and Classroom unchanged. Managed school Chromebook verification remains pending.
+
 ## Emergency extraction report (Dec. 10, development branch)
 
 - An emergency return now explains available versus required fuel, intact fossils kept, credits earned and reduced, and the missed deep survey reward when applicable. It ends with a fuel-reserve tip. Safe returns remain nonblocking; no change to rewards or fossil handling.
