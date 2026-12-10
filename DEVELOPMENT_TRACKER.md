@@ -1,5 +1,10 @@
 # Fossil Hunters development tracker
 
+## Single-step touch drilling (Dec. 10, private teacher preview)
+
+- Reproduced a single touch held for 850 ms moving 20 m before release. Touch movement is now one tile on press, never held repeat; keyboard and fine-pointer mouse still support repeat. No changes to mining cost or progression.
+- Exact packed build passed a sustained touch, touch cancellation, rapid taps, Up, mouse and keyboard regression in Chromium. Physical iPhone Safari and school-managed Chromebook remain unverified. Code `bf43c0f`, test `acd507c`, owner-only deployment `appgdep_6b1b17fbe7dc8191b03195be96b4655b`. Public build and Classroom unchanged.
+
 ## Drill input responsiveness (Dec. 10, private teacher preview)
 
 - Reproduced a quick Up press being lost between animation frames. Initial direction input moves one tile immediately; a hold repeats after an initial delay. Pointer release, cancellation and lost capture stop repeats. Up at 0 m now reports that the rig is already at the surface. No change to fuel, excavation or return rules.
