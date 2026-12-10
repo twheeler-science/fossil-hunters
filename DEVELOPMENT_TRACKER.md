@@ -23,6 +23,11 @@
 - Distinct short sounds for drilling, finds, rare finds, scanning, docking, rescues, museum movement and exhibit inspection, and research success. Voice, Music, and Sound Effects have independent toggles and volume controls. Sound Effects mute and volume persist.
 - Real Chromium sound-effects browser test passed six UI events, independent toggles, mute routing, stored volume, and narrow layout. Music/voice and gallery browser regression passed. Production unchanged.
 
+## Mine and museum visual pass (private preview)
+
+- Illustrated base camp skyline, four cached rock textures, visible strata labels, shaded excavated tunnels, rover sprite with headlamp, and individually drawn fossils. Museum cases use matching fossil illustrations, glass reflections, and a framed floor plan. No gameplay rules changed.
+- Inspected Chromium screenshots at surface/depth and in the museum. Verified deeper digging, specimen artwork, full expedition regressions, and narrow layout. The visual pass is in private preview only; production remains unchanged.
+
 ## v0.3 development record (historical)
 
 
