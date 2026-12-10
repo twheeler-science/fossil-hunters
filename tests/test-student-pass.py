@@ -13,9 +13,16 @@ with sync_playwright() as p:
         page.goto(Path(sys.argv[1]).resolve().as_uri())
         button=lambda n:page.get_by_role('button',name=n,exact=True)
         panel=page.locator('#scanRoutes')
-        if not all(page.locator('#'+id).bounding_box()['y'] < h for id in ('firstDrillJob','scan','return','mentor','world')):
-            print([(id,page.locator('#'+id).bounding_box()) for id in ('firstDrillJob','scan','return','mentor','world')])
-            raise AssertionError(f'Missing above-fold controls at {w}x{h}')
+        pos=page.evaluate("""() => {
+            const rect=id=>document.getElementById(id).getBoundingClientRect();
+            return {dock:rect('drillDock').toJSON(), hud:rect('fuel').toJSON(),
+                    canvas:rect('world').toJSON(), job:rect('firstDrillJob').toJSON(),
+                    height:innerHeight,
+                    afterCanvas:document.getElementById('world').nextElementSibling.id==='drillDock'};
+        }""")
+        assert pos['afterCanvas'] and pos['dock']['bottom']<=pos['height']+1, pos
+        assert pos['hud']['bottom'] < pos['dock']['top'] and pos['job']['bottom'] < pos['canvas']['top'], pos
+        assert page.evaluate("getComputedStyle(document.querySelector('#drillDock')).position")=='sticky'
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
         if len(sys.argv)>2: page.screenshot(path=f'{sys.argv[2]}/start-{w}.png')
         button('Scan').click()
@@ -44,8 +51,10 @@ with sync_playwright() as p:
         expect(page.locator('#fuel')).to_have_text('100 / 100')
         page.evaluate('state.bank=120;refresh()')
         button('Enter Rig Workshop').click()
+        expect(page.locator('#drillDock')).to_be_hidden()
         button('Scanner: upgrade for 120 RC').click()
         button('Back to base').click()
+        expect(page.locator('#drillDock')).to_be_visible()
         button('Scan').click()
         expect(panel).to_contain_text('40 m')
         if w<500:
@@ -64,4 +73,4 @@ with sync_playwright() as p:
             expect(page.locator('#mission')).to_contain_text('Expedition complete')
         assert not errors,errors
         page.close()
-    print('Passed Chromium 1280×720 and 390×844: controls, routes, fuel/return, scanner upgrade, keyboard, and touch ruler.')
+    print('Passed Chromium 1280×720 and 390×844: bottom dock, gauges, routes, fuel/return, scanner upgrade, keyboard, and touch ruler.')
