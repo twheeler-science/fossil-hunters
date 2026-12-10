@@ -1,0 +1,38 @@
+"""Distinct trailhead choices affect position, terrain and actionable fuel estimates."""
+from pathlib import Path
+import os,sys
+from playwright.sync_api import sync_playwright,expect
+with sync_playwright() as p:
+    b=p.chromium.launch(executable_path=os.getenv('CHROMIUM_PATH','/tmp/chromium'),args=['--no-sandbox'])
+    for width in (390,1280):
+        page=b.new_page(viewport={'width':width,'height':720},has_touch=width==390)
+        page.add_init_script("""Math.random=()=>.99;localStorage.setItem('fh-deep-v03',JSON.stringify({bank:100,master:true,expedition:1}));""")
+        page.goto(Path(sys.argv[1]).resolve().as_uri())
+        def tap(loc): (loc.tap if width==390 else loc.click)()
+        tap(page.locator('#enterMine'))
+        board=page.locator('#trailheads')
+        expect(board).to_be_visible()
+        west=page.locator('#westTrail'); east=page.locator('#eastTrail')
+        expect(west).to_contain_text('6.7 fuel round trip')
+        expect(east).to_contain_text('Hard rock')
+        assert page.evaluate('grid[1][7].open && !grid[1][16].open')
+        tap(east)
+        expect(east).to_have_attribute('aria-pressed','true')
+        assert page.evaluate('x===16 && fuel===100 && state.bank===100')
+        tap(west)
+        expect(west).to_have_attribute('aria-pressed','true')
+        expect(east).to_have_attribute('aria-pressed','false')
+        assert page.evaluate('x===7 && fuel===100 && state.bank===100')
+        for _ in range(7):tap(page.get_by_role('button',name='▼ Drill',exact=True))
+        expect(board).to_be_hidden()
+        expect(page.locator('#depth')).to_have_text('35 m')
+        expect(page.locator('#fuel')).to_contain_text('97.2')
+        tap(page.get_by_role('button',name='Continue',exact=True))
+        tap(page.get_by_role('button',name='Return to base',exact=True))
+        expect(board).to_be_visible()
+        expect(page.get_by_role('button',name='Rock-Layer Mystery')).to_be_enabled()
+        page.screenshot(path='fh-trailheads-build/trailheads-'+str(width)+'.png')
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
+        page.close()
+    b.close()
+print('PASS: visible trailheads, free line-up, predicted fuel, lit tunnel, and 35 m field-check route on phone and desktop')
