@@ -1,5 +1,10 @@
 # Fossil Hunters development tracker
 
+## Bottom drill controls (Dec. 9, private teacher preview)
+
+- Following Tim’s playtest feedback, the drill, Scan, and Return controls now sit below the mine in a bar that stays within reach while scrolling. Depth, fuel, cargo and first-job guidance remain above the mine. Opening the scanner brings the mine into view if the control bar would otherwise cover it on a short display.
+- Verified desktop and touch layouts (1280×720 and 390×844), keyboard drill and return, scanner routes, and the full three-expedition Chromium run. Private deployment `appgdep_6b1a1f8eefbc8191a4eba567181d9db4` succeeded. Student game and Classroom unchanged.
+
 ## Student playtest improvements (Dec. 9, private teacher preview)
 
 - The first job now sits with the sticky gauges and drill controls; Mr. Wheeler’s captions are above the mine. Keyboard movement and Return still work after pressing a drill control.
