@@ -18,6 +18,11 @@
 - Recorded voice starts enabled on a new profile and starts on the first drill interaction; a chosen mute persists locally. Music has original instrumental loops for base camp, the mine, research, and the museum. Independent mute and volume persist; music lowers while a voice clip plays. No soundtrack assets are downloaded.
 - Headless Chromium verified all four music states, default voice on first drill, volume, mute/reload, voice-over-music, and gallery behavior at 1366 and 414 px. Public v0.3 was not changed.
 
+## Sound effects and independent audio controls (private preview)
+
+- Distinct short sounds for drilling, finds, rare finds, scanning, docking, rescues, museum movement and exhibit inspection, and research success. Voice, Music, and Sound Effects have independent toggles and volume controls. Sound Effects mute and volume persist.
+- Real Chromium sound-effects browser test passed six UI events, independent toggles, mute routing, stored volume, and narrow layout. Music/voice and gallery browser regression passed. Production unchanged.
+
 ## v0.3 development record (historical)
 
 
