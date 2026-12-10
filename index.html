@@ -56,6 +56,23 @@
 const $=id=>document.getElementById(id),cv=$('world'),ctx=cv.getContext('2d'),W=20,H=100,T=30;
 const catalog=[['Fern impression','🌿','Common',0,65],['Plant stem','🌱','Uncommon',0,100],['Ammonite','🐚','Common',1,85],['Belemnite','◆','Rare',1,160],['Trilobite','◉','Common',2,110],['Brachiopod','◈','Uncommon',2,145],['Crinoid fragment','✳','Rare',3,200],['Stromatolite','◎','Rare',3,240]];
 let state={bank:0,best:0,drill:0,tank:0,hold:0,scanner:0,museum:{},layers:[],master:false,runs:0,contracts:0,safeRuns:0,expedition:0,completed:[],evidence:[],rareNarration:[],exchange:{},regularPacks:0,canyonBonus:false,rig:"starter",paint:"factory"};try{let s=JSON.parse(localStorage.getItem('fh-deep-v03'));if(s&&typeof s.bank==='number')state={...state,...s}}catch(e){}
+// Import an older save once; preserve the original for rollback.
+try {
+  if (!localStorage.getItem('fh-v03-migrated')) {
+    const current=localStorage.getItem('fh-deep-v03');
+    const legacy=JSON.parse(localStorage.getItem('fh-deep-v02')||'null');
+    if (!current && legacy && Number.isFinite(legacy.bank)) {
+      for (const stat of ['bank','best','drill','tank','hold','scanner','runs']) {
+        if (Number.isFinite(legacy[stat]) && legacy[stat]>=0) state[stat]=legacy[stat];
+      }
+      if (legacy.museum && typeof legacy.museum==='object' && !Array.isArray(legacy.museum)) state.museum=legacy.museum;
+      if (Array.isArray(legacy.layers)) state.layers=legacy.layers.filter(n=>Number.isInteger(n)&&n>=0&&n<3);
+      state.master=legacy.master===true;
+      localStorage.setItem('fh-deep-v03',JSON.stringify(state));
+    }
+    localStorage.setItem('fh-v03-migrated','1');
+  }
+} catch {}
 let grid=[],x=10,y=0,fuel=0,cargo=[],particles=[],scanUntil=0,last=0,keys=new Set(),sound=true,audio,paused=false,feedback='',site=0;
 const rigSpecs={
  starter:{name:'Trail Rig',description:'The balanced starter. No bonuses or penalties.',rock:1,scan:0,slots:0,color:'#e7b556',shade:'#9d6336'},
