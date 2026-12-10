@@ -1,5 +1,10 @@
 # Fossil Hunters development tracker
 
+## Return fuel threshold display (Dec. 10, development branch)
+
+- HUD, reserve display, and extraction report now show comparable fuel values. The report also says how much fuel was missing. Extraction and rewards use the same rules as before.
+- Chromium on the packaged build at phone and desktop widths verified 12.60 fuel requires extraction at 115 m (0.05 short), and 12.70 returns safely. Rig comparison also passed. Code `0e8a559`. Hosted preview v19 and student game unchanged.
+
 ## Rig selection and separate upgrades (Dec. 10, private preview v19)
 
 - The Workshop marks the equipped rig, gives each unlocked alternative a named Equip control, and explains the Research Lab requirement for locked rigs. Swapping at base is free; drill, tank, cargo and scanner upgrades are now saved per rig. Old shared levels are preserved on previously available rigs; rigs newly unlocked after migration start at base levels.
