@@ -39,7 +39,7 @@ go("$('newsite').onclick()");for(let i=0;i<4;i++)drill();
 go('bankCargo()');assert.equal(go('expeditionEvidence()'),true);
 const b=boot(a.memory);
 assert.equal(b.eval('expeditionEvidence()'),true);
-go('expeditionLab()');choose(0);assert.equal(go('state.completed.includes(1)'),false);choose(0);choose(1);choose(0);choose(0);
+go('expeditionLab()');choose(0);assert.equal(go('state.completed.includes(1)'),false);choose(0);choose(1);choose(2);choose(2);choose(0);
 assert.equal(go('state.completed.includes(1)'),true);
 const credits=go('state.bank');
 go('expeditionLab()');assert.equal(go('state.bank'),credits);
