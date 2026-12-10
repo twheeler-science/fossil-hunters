@@ -59,6 +59,19 @@ with sync_playwright() as p:
         page.reload()
         expect(modal).to_be_hidden()
         assert page.evaluate('state.bank') == old['bank']+earn
+        # At 115 m the actual return threshold is 12.65 fuel.
+        for remaining, rescue in ((12.60, True), (12.70, False)):
+            page.evaluate(f'y=23;fuel={remaining};refresh()')
+            expect(page.locator('#fuel')).to_have_text(f'{remaining:g} / 100')
+            expect(page.locator('#reserve')).to_contain_text('12.65')
+            control('Return to base').click()
+            if rescue:
+                expect(modal).to_contain_text('A safe return needed 12.65')
+                expect(modal).to_contain_text('You were 0.05 fuel short')
+                control('Continue at base').click()
+            else:
+                expect(modal).to_be_hidden()
+                expect(page.locator('#log')).to_contain_text('Returned safely')
         assert not errors, errors
         page.close()
     browser.close()
