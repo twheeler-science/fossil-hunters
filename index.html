@@ -5,7 +5,7 @@
 .discoveryDialog{width:min(470px,100%);border-color:#c4a467;background:#172930}.discoveryEyebrow{color:#eac98b;font-size:.76rem;letter-spacing:.13em;font-weight:700;text-transform:uppercase;margin:0 0 5px}.discoveryDialog h2{font-size:1.55rem;margin:0 0 8px}.specimenFigure{margin:0 auto 8px;max-width:410px}
 .fossilPlate{display:block;height:clamp(116px,28vh,210px);width:100%;object-fit:contain;background:#101e24;border:1px solid #927a54;border-radius:8px}
 .specimenFigure figcaption{margin:5px 0 0;font-size:.72rem;line-height:1.35;color:#c3d5d9}
-.specimenFigure figcaption a{color:#d7e9f0;text-underline-offset:2px}.rarityTag{display:inline-block;font-size:.87rem;font-weight:700;padding:4px 7px;border:1px solid currentColor;border-radius:6px}.rarityTag.common{color:#d5e5e7}.rarityTag.uncommon{color:#9ee1bf}.rarityTag.rare{color:#ffcc80}.discoveryMeta{font-size:.91rem;color:#c2d7d8}.discoveryDialog button{text-align:center;border-color:#e2ba76}
+.specimenFigure figcaption a{color:#d7e9f0;text-underline-offset:2px}.rarityTag{display:inline-block;font-size:.87rem;font-weight:700;padding:4px 7px;border:1px solid currentColor;border-radius:6px}.rarityTag.common{color:#d5e5e7}.rarityTag.uncommon{color:#9ee1bf}.rarityTag.rare{color:#ffcc80}.rarityTag.ultra-rare{color:#e5c4ff}.rarityTag.legendary{color:#fff5a7;background:#45351b;border-width:2px}.digGuide{padding:.6rem;border:1px solid #607f83;border-radius:8px;margin:.8rem 0}.digGuide summary{cursor:pointer;color:#ffe2a7}.discoveryMeta{font-size:.91rem;color:#c2d7d8}.discoveryDialog button{text-align:center;border-color:#e2ba76}
 .specimenExchange{margin-top:12px;border:1px solid #b39360;border-radius:8px;padding:12px;background:#20363a}.tradeControls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.tradeControls select{max-width:100%;font:inherit;padding:8px;color:#f5ecd8;background:#22343a;border:1px solid #7f938c;border-radius:5px}.tradeMeta{color:#c6d5ce;font-size:.9rem}.packPrompt{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.exchangeStatus{min-height:1.2em;color:#f7d795}
 .originPlaque{margin:13px 0;padding:0 13px;border:1px solid #9b7b4e;border-left:4px solid #cfa663;border-radius:7px;background:#272c28;color:#f5ecd8}.originPlaque summary{cursor:pointer;padding:10px 0;color:#ffe0a0;font-weight:700;min-height:44px}.originPlaque summary:focus-visible{outline:2px solid #ffe0a0;outline-offset:3px}.originBody{border-top:1px solid #785f42;padding:4px 0 10px;max-width:66ch;line-height:1.5}.originBody p{margin:10px 0}.originBody a{color:#b8e1ef}.originBody strong{color:#ffe0a0}
 .stenoArtifact{max-width:380px;margin:14px 0;padding:10px;background:#202825;border:1px solid #785f42;border-radius:8px}.stenoArtifact img{display:block;width:100%;height:auto;max-height:410px;object-fit:contain;background:#eee5ce;border-radius:4px}.stenoArtifact figcaption{margin-top:8px;color:#ded5c0;font-size:.85rem}
@@ -94,10 +94,19 @@
 </details><div id="galleryFloor" class="galleryFloor" aria-label="Museum floor plan"></div>
 <div class="controls"><button id="galleryLeft">Move left</button><button id="galleryUp">Move up</button><button id="galleryDown">Move down</button><button id="galleryRight">Move right</button><button id="inspectCase">Inspect case</button></div>
 <p id="galleryPosition" class="muted" aria-live="polite"></p><div class="exhibitLabel" aria-live="polite"><b id="exhibitTitle">Exhibit label</b><p id="exhibitText">Inspect a case to read about the specimen and its evidence.</p></div><section class="specimenExchange" aria-labelledby="exchangeTitle"><h3 id="exchangeTitle">Specimen Exchange</h3><p>Keep the first of each specimen for the museum. Sell extras for research credits (RC).</p><div class="tradeControls"><label for="tradeSelect">Duplicates</label> <select id="tradeSelect"></select><button id="sellDuplicate">Sell duplicate</button></div><p class="tradeMeta" id="rangeNote">One specimen per pack. 15% Rare, 85% Common or Uncommon. If four packs in a row aren’t Rare, the next one is guaranteed Rare.</p><div class="packPrompt"><button id="openPack">Open specimen pack · 140 RC</button><span id="exchangeBalance"></span></div><p id="exchangeStatus" class="exchangeStatus" aria-live="polite"></p></section>
-</section></section><aside id="siderail"><div class="panel"><h2>Mission board</h2><label for="expedition">Expedition</label> <select id="expedition"></select><p id="expeditionBrief"></p><p id="canyonRoutes" class="muted" hidden><b>West seam:</b> Choose the west trailhead at camp to follow the lit survey tunnel to a shallow fossil at 35 m. <b>East pocket:</b> The ridge blocks crossing from 30 to 105 m. Cross at 25 m or shallower, or at 110 m or deeper. Scan before committing fuel.</p><p id="canyonOptional" class="muted" hidden></p><p id="mission"></p><button id="lab">Research lab</button><details id="campEvidence" class="campEvidence" hidden><summary>Quick field question (optional)</summary><p>These finds came from rock layers in the game’s undisturbed model. Select them from the older layer to the younger layer.</p><div class="campOptions" id="campOptions"></div><p id="campEvidenceFeedback" role="status"></p></details><p id="contract"></p><button id="claim">Claim survey contract</button><p id="permit"></p><p id="reserve" class="muted"></p></div><div class="panel"><h2>Workshop</h2><button id="enterWorkshop" type="button">Enter Rig Workshop</button><p class="muted" id="rigActive">Trail Rig equipped.</p><p class="muted">Switch rigs and upgrade gear in the Workshop.</p></div><div class="panel"><h2>Personal museum</h2><button id="curator">Enter Fossil Museum</button><p id="collection"></p></div><button id="newsite">New survey site</button> <button id="reset">Reset save</button></aside></div></main><div class="overlay" id="overlay" hidden><div class="dialog" id="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title"></div></div><script>
+</section></section><aside id="siderail"><div class="panel"><h2>Mission board</h2><label for="expedition">Expedition</label> <select id="expedition"></select><p id="expeditionBrief"></p><details class="digGuide"><summary>Field guide · where to look</summary><p id="digNote"></p><p>Common · Uncommon · Rare · Ultra Rare · Legendary. These are game tiers, not ratings of real fossils. Ultra Rare and Legendary finds come from fieldwork, not packs.</p></details><p id="canyonRoutes" class="muted" hidden><b>West seam:</b> Choose the west trailhead at camp to follow the lit survey tunnel to a shallow fossil at 35 m. <b>East pocket:</b> The ridge blocks crossing from 30 to 105 m. Cross at 25 m or shallower, or at 110 m or deeper. Scan before committing fuel.</p><p id="canyonOptional" class="muted" hidden></p><p id="mission"></p><button id="lab">Research lab</button><details id="campEvidence" class="campEvidence" hidden><summary>Quick field question (optional)</summary><p>These finds came from rock layers in the game’s undisturbed model. Select them from the older layer to the younger layer.</p><div class="campOptions" id="campOptions"></div><p id="campEvidenceFeedback" role="status"></p></details><p id="contract"></p><button id="claim">Claim survey contract</button><p id="permit"></p><p id="reserve" class="muted"></p></div><div class="panel"><h2>Workshop</h2><button id="enterWorkshop" type="button">Enter Rig Workshop</button><p class="muted" id="rigActive">Trail Rig equipped.</p><p class="muted">Switch rigs and upgrade gear in the Workshop.</p></div><div class="panel"><h2>Personal museum</h2><button id="curator">Enter Fossil Museum</button><p id="collection"></p></div><button id="newsite">New survey site</button> <button id="reset">Reset save</button></aside></div></main><div class="overlay" id="overlay" hidden><div class="dialog" id="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title"></div></div><script>
 'use strict';
 const $=id=>document.getElementById(id),cv=$('world'),ctx=cv.getContext('2d'),W=20,H=100,T=30;
-const catalog=[['Fern impression','🌿','Common',0,65],['Plant stem','🌱','Uncommon',0,100],['Ammonite','🐚','Common',1,85],['Belemnite','◆','Rare',1,160],['Trilobite','◉','Common',2,110],['Brachiopod','◈','Uncommon',2,145],['Crinoid fragment','✳','Rare',3,200],['Stromatolite','◎','Rare',3,240],['Petrified wood','▰','Common',0,70],['Ginkgo leaf impression','❧','Uncommon',0,125],['Petrified conifer cone','◆','Rare',1,185]];
+const catalog=[['Fern impression','🌿','Common',0,65],['Plant stem','🌱','Uncommon',0,100],['Ammonite','🐚','Common',1,85],['Belemnite','◆','Rare',1,160],['Trilobite','◉','Common',2,110],['Brachiopod','◈','Uncommon',2,145],['Crinoid fragment','✳','Rare',3,200],['Stromatolite','◎','Legendary',3,240],['Petrified wood','▰','Common',0,70],['Ginkgo leaf impression','❧','Uncommon',0,125],['Petrified conifer cone','◆','Ultra Rare',1,185]];
+const fossilTier=['Common','Uncommon','Rare','Ultra Rare','Legendary'];
+const tierClass=tier=>tier.toLowerCase().replaceAll(' ','-');
+const legendaryPocket={x:12,y:37,id:7};
+const digNotes=[
+ 'Look for leaf patterns and plant stems in Stratum A. B and C have different shell or skeleton shapes. A common find still helps document a layer.',
+ 'The west tunnel is the easier survey. For the east pocket, use the lower crossing near 110 m and scan east into Stratum C. The Brachiopod there is a field target even though its species is Uncommon.',
+ 'Scan just below the boundary between C and D, a little east of the camp column, around 185 m. Upgrade your drill and tank before attempting the trip.',
+ 'Look for petrified wood at the surface and leaf impressions below. For the Ultra Rare cone, scan to either side of the main forest beds at about 35–45 m.'
+];
 const FOREST=3, FOREST_IDS=[8,9,10], ORIGINAL_IDS=[0,1,2,3,4,5,6,7], FOREST_BONUS=100;
 let state={forestBonus:false,bank:0,best:0,drill:0,tank:0,hold:0,scanner:0,museum:{},layers:[],master:false,runs:0,contracts:0,safeRuns:0,expedition:0,completed:[],evidence:[],rareNarration:[],exchange:{},regularPacks:0,canyonBonus:false,rig:"starter",paint:"factory"};try{let s=JSON.parse(localStorage.getItem('fh-deep-v03'));if(s&&typeof s.bank==='number')state={...state,...s}}catch(e){}
 // Import an older save once; preserve the original for rollback.
@@ -348,7 +357,7 @@ const fieldCount=i=>state.museum[i]||0,exchangeCount=i=>state.exchange[i]||0,
   payout=i=>Math.floor(catalog[i][4]*.4);
 function describeExhibit(i){
   const field=fieldCount(i),exchange=exchangeCount(i),v=catalog[i];
-  return exhibitFacts[i]+(field?' Field finds: '+field+(FOREST_IDS.includes(i)?' from the Petrified Forest.':' from game stratum '+String.fromCharCode(65+v[3])+'.'):'')
+  return 'Game rarity: '+v[2]+'. '+exhibitFacts[i]+(field?' Field finds: '+field+(FOREST_IDS.includes(i)?' from the Petrified Forest.':' from game stratum '+String.fromCharCode(65+v[3])+'.'):'')
     +(exchange?' Exchange finds: '+exchange+'; no field location.':'');
 }
 function renderExchange(){
@@ -402,7 +411,7 @@ function sellDuplicate(){
 function buyPack(){
   if(!inMuseum||!paused||state.bank<PACK_PRICE)return;
   const guaranteed=state.regularPacks===RARE_AFTER, rare=guaranteed||Math.random()<PRIZE_RATE;
-  const candidates=ORIGINAL_IDS.map(i=>[(catalog[i][2]==='Rare'),i]).filter(([isRare])=>isRare===rare);
+  const candidates=ORIGINAL_IDS.filter(i=>fossilTier.indexOf(catalog[i][2])<=2).map(i=>[(catalog[i][2]==='Rare'),i]).filter(([isRare])=>isRare===rare);
   const id=candidates[Math.floor(Math.random()*candidates.length)][1];
   state.bank-=PACK_PRICE;state.exchange[id]=exchangeCount(id)+1;
   state.regularPacks=rare?0:state.regularPacks+1;save();close();
@@ -798,7 +807,7 @@ function showSurvey({pair,count}){
  status.textContent=count?' · Directions count tiles.':' · No signals here. Move and scan again.';surveyPanel.append(status);
  surveySignals.forEach((signal,i)=>{
   const row=document.createElement('div');
-  const label=document.createElement('b');label.textContent=signal.forestCone?'Rare cone signal: ':signal.deepSurvey?(i+1)+' · Optional deep pocket: ':surveySignals.length===1?'1 · Signal: ':i?'2 · Farther signal: ':'1 · Nearby signal: ';
+  const label=document.createElement('b');label.textContent=signal.forestCone?'Ultra Rare cone signal: ':signal.deepSurvey?(i+1)+' · Optional deep pocket: ':surveySignals.length===1?'1 · Signal: ':i?'2 · Farther signal: ':'1 · Nearby signal: ';
   signal.label=i+1;signal.detail=document.createElement('span');row.append(label,signal.detail);surveyPanel.append(row);
  });
  renderSurvey();
@@ -819,7 +828,8 @@ function generateForest(){
   result[coneY][coneX].f=10;
   return result;
 }
-function generate(){clearSurvey();site++;if(inForest()){grid=generateForest();return}grid=Array.from({length:H},(_,r)=>Array.from({length:W},(_,c)=>{let l=layer(r);if(r===0)return{open:true};let ids=catalog.slice(0,8).map((v,i)=>v[3]===l?i:-1).filter(i=>i>=0);let f=Math.random()<.12?ids[Math.random()<.76?0:Math.min(1,ids.length-1)]:-1;return{open:false,hard:1+l+(Math.random()<.16?2:0),f}}));for(let r of [4,12,23,40])grid[r][10].f=layer(r)*2;if(state.expedition===0&&state.runs===0){grid[2][8].f=0;grid[4][13].f=1}if(state.expedition===1){
+function generate(){clearSurvey();site++;if(inForest()){grid=generateForest();return}grid=Array.from({length:H},(_,r)=>Array.from({length:W},(_,c)=>{let l=layer(r);if(r===0)return{open:true};let ids=catalog.slice(0,8).map((v,i)=>v[3]===l&&i!==legendaryPocket.id?i:-1).filter(i=>i>=0);let f=Math.random()<.12?ids[Math.random()<.76?0:Math.min(1,ids.length-1)]:-1;return{open:false,hard:1+l+(Math.random()<.16?2:0),f}}));for(let r of [4,12,23,40])grid[r][10].f=layer(r)*2;if(state.expedition===0&&state.runs===0){grid[2][8].f=0;grid[4][13].f=1}if(state.expedition===2&&!fieldCount(legendaryPocket.id))grid[legendaryPocket.y][legendaryPocket.x].f=legendaryPocket.id;
+if(state.expedition===1){
  for(let r=canyonRidge.top;r<=canyonRidge.bottom;r++)grid[r][canyonRidge.x]={open:false,blocked:true,hard:1,f:-1};
  for(let r=1;r<=canyonWest.y;r++)grid[r][canyonWest.x]={open:r<canyonWest.y,hard:.7,f:r===canyonWest.y?canyonWest.fossil:-1,surveyTunnel:true};
  for(let r=6;r<=canyonRidge.bottom;r++)grid[r][canyonPocket.x].hard=Math.max(4,grid[r][canyonPocket.x].hard);
@@ -892,11 +902,12 @@ function lineUpTrail(col){
 $('westTrail').onclick=()=>lineUpTrail(canyonWest.x);
 $('eastTrail').onclick=()=>lineUpTrail(canyonPocket.x);
 function refresh(){renderCampEvidence();renderTrailheads();const picker=$('expedition');const unlocked=expeditions.map((e,i)=>canLaunch(i)?'1':'0').join('');
+if($('digNote').textContent!==digNotes[state.expedition])$('digNote').textContent=digNotes[state.expedition];
 if(picker.dataset.unlocked!==unlocked){picker.replaceChildren(...expeditions.map((e,i)=>{const option=document.createElement('option');option.value=i;option.textContent=e.title+(canLaunch(i)?'':(i===FOREST?' (earn the deep survey permit)':' (locked)'));option.disabled=!canLaunch(i);return option}));picker.dataset.unlocked=unlocked}
 picker.value=state.expedition;picker.disabled=y!==0||cargo.length>0;$('expeditionBrief').textContent=selected().brief;
 $('canyonRoutes').hidden=state.expedition!==1;
 const side=$('canyonOptional');side.hidden=state.expedition!==1&&!inForest();
-const optionalCopy=side.hidden?'':inForest()?(state.forestBonus===true?'Rare cone survey complete. Try a new survey site to explore a different layout.':!expeditionEvidence()?'Look for exposed wood on the surface. This is a fictional field site; leave fossils where you find them in real parks.':'Optional: Scan off to the sides around 30–45 m. A safe return with a petrified cone earns a one-time +100 RC.'):state.canyonBonus===true?'Optional deep survey complete.':'Optional: Bank a shallow find to do the field check, or scan near 110 m for a deep pocket. A safe return with its specimen earns +120 RC. Scout or Scanner II can spot it from the central shaft. Otherwise, move east and scan again.';
+const optionalCopy=side.hidden?'':inForest()?(state.forestBonus===true?'Ultra Rare cone survey complete. Try a new survey site to explore a different layout.':!expeditionEvidence()?'Look for exposed wood on the surface. This is a fictional field site; leave fossils where you find them in real parks.':'Optional: Scan off to the sides around 30–45 m. A safe return with a petrified cone earns a one-time +100 RC.'):state.canyonBonus===true?'Optional deep survey complete.':'Optional: Bank a shallow find to do the field check, or scan near 110 m for a deep pocket. A safe return with its specimen earns +120 RC. Scout or Scanner II can spot it from the central shaft. Otherwise, move east and scan again.';
 if(side.textContent!==optionalCopy)side.textContent=optionalCopy;$('reserve').textContent=y===0?'Return fuel: 0':'Return fuel: '+fuelText(reserve())+(fuel<reserve()?' · Extraction needed':'');
 $('contract').textContent='Survey contract: complete '+(state.contracts+1)*2+' safe expeditions with specimens ('+state.safeRuns+' completed). Reward: 120 RC.';$('claim').disabled=y!==0||state.safeRuns<(state.contracts+1)*2;$('permit').textContent=state.master?'Deep survey permit granted. Advanced upgrades available.':'Research unlocks deeper access and advanced equipment.';renderDrillHud();renderSurvey();$('bank').textContent=state.bank+' RC';$('best').textContent=state.best+' m';$('mission').textContent=state.master?'✓ Mastery verified · Field Assistant':state.layers.length+'/3 strata documented';if(state.expedition>0)$('mission').textContent=state.completed.includes(state.expedition)?'✓ Expedition complete' :expeditionEvidence()?'Specimen banked. Field check ready.':'Bank at least one specimen on a safe return.';
 $('lab').textContent=state.expedition===0?'Research lab':state.expedition===1?'Rock-Layer Mystery':'Field check';$('lab').disabled=y!==0||(state.expedition===0?state.layers.length<3||state.master:!expeditionEvidence()||state.completed.includes(state.expedition));$('collection').textContent=countUnique()+' / '+catalog.length+' specimen types · '+state.runs+' expeditions';$('curator').disabled=y!==0||cargo.length>0;$('enterWorkshop').disabled=y!==0||cargo.length>0;}
@@ -1120,7 +1131,7 @@ function flashCargoNotice(text){
  clearCargoNotice();$('cargoNotice').textContent=text;cargoNoticeTimer=setTimeout(clearCargoNotice,4000);
 }
 function reportDiscovery(id,siteLayer,deepSurvey=false){
- const [name,,rarity]=catalog[id],rare=rarity==='Rare';
+ const [name,,rarity]=catalog[id],rare=fossilTier.indexOf(rarity)>=2;
  // New find is already in cargo; do not let a museum pack count as a previous field find.
  const earlier=cargo.slice(0,-1);
  const firstOfType=!fieldCount(id)&&!earlier.some(f=>f.id===id);
@@ -1161,7 +1172,7 @@ function showDiscovery(id,depth,spokenCaption='',deepSurvey=false){
   function add(tag,text,cls){
     const el=document.createElement(tag);el.textContent=text;if(cls)el.className=cls;box.append(el);return el;
   }
-  add('p','Fossil discovered','discoveryEyebrow');
+  add('p',rarity==='Legendary'?'Once-in-a-lifetime find!':'Fossil discovered','discoveryEyebrow');
   const heading=add('h2',name);heading.id='dialog-title';
   const [src,alt,credit,source,license,licenseUrl]=specimenPhotos[id];
   const plate=document.createElement('figure');plate.className='specimenFigure';
@@ -1186,7 +1197,7 @@ function showDiscovery(id,depth,spokenCaption='',deepSurvey=false){
   if(licenseUrl)photoLink(license,licenseUrl);else creditLine.append(license);
   creditLine.append(' · resized');
   plate.append(art,creditLine);box.append(plate);
-  add('p','Game rarity: '+rarity,'rarityTag '+rarity.toLowerCase());
+  add('p','Game rarity: '+rarity,'rarityTag '+tierClass(rarity));
   add('p',exhibitFacts[id]);
   add('p',(inForest()?(depth===0?'Found at the surface in the Petrified Forest.':'Found in the Petrified Forest at '+depth+' simulated meters.'):'Found in Stratum '+String.fromCharCode(65+stratum)+' at '+depth+' simulated meters.')+' Bank it at base to add it to the museum.','discoveryMeta');
   if(deepSurvey)add('p','Deep survey specimen. Return safely to claim the 120 RC bonus.','discoveryMeta');
