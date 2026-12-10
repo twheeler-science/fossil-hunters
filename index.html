@@ -29,7 +29,7 @@
 <div class="hudGauge" id="cargoGauge"><span class="hudLabel">Cargo</span><b id="cargo"></b><span class="hudMeter" aria-hidden="true"><i class="hudFill" id="hudCargoBar"></i></span><span class="hudHint" id="hudCargoNote"></span></div>
 <p class="firstDrillJob" id="firstDrillJob" hidden><strong>First job:</strong> Drill down, find a fossil, then return to base. Try Scan to compare two routes.</p></section><div class="panel" id="mentor"><div style="display:flex;align-items:center;gap:12px"><svg width="64" height="64" viewBox="0 0 32 32" role="img" aria-label="Mr. Wheeler wearing a brown explorer hat" style="image-rendering:pixelated"><path fill="#79502e" d="M8 3h16v7h5v4H3v-4h5z"/><path fill="#e5b28a" d="M9 14h14v11H9z"/><path fill="#49352b" d="M9 20h4v2h6v-2h4v7H9z"/><path fill="#376d7d" d="M12 16h2v2h-2zm6 0h2v2h-2zM5 27h22v5H5z"/><path fill="#b78d52" d="M5 27h5v5H5zm17 0h5v5h-5z"/></svg><div><b class="gold">Mr. Wheeler · Steno Institute</b><p id="log" aria-live="polite"></p><p id="caption" aria-label="Mr. Wheeler captions" aria-live="polite"></p></div></div></div><section id="scanRoutes" aria-label="Scanner route choices" hidden></section><canvas id="world" tabindex="-1" width="600" height="480" aria-label="Side view of mining site"></canvas><div class="drillDock" id="drillDock"><div class="controls drillControls" aria-label="Drill controls"><button data-dir="-1,0">◀ Left</button><button data-dir="0,1">▼ Drill</button><button data-dir="1,0">Right ▶</button><button data-dir="0,-1">▲ Up</button><button id="scan">Scan</button><button id="return">Return to base</button></div><p id="cargoNotice" class="cargoNotice" role="status" aria-atomic="true"></p><p class="muted drillKeys">Arrows or WASD: Move and drill. Space: Scan. R: Return. 1 tile = 5 simulated m.</p></div></div><section id="workshop" class="workshop" hidden tabindex="-1" aria-labelledby="workshopTitle">
 <div class="galleryHead"><div><small class="gold">STENO INSTITUTE · SERVICE GARAGE</small><h2 id="workshopTitle">Rig Workshop</h2></div><button id="leaveWorkshop" type="button">Back to base</button></div>
-<section class="loadout" aria-labelledby="rigLoadoutTitle"><h3 id="rigLoadoutTitle">Choose a rig</h3><p class="muted">Switch at base for free. All rigs share your workshop upgrades.</p><div id="rigChoices" class="rigChoices" role="group" aria-label="Rig choices"></div><p id="rigStats" class="rigStats"></p></section><svg class="shopRig" id="shopRig" viewBox="0 0 640 212" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<section class="loadout" aria-labelledby="rigLoadoutTitle"><h3 id="rigLoadoutTitle">Choose a rig</h3><p class="muted">Equip a rig below. Switching is free at base. Each rig keeps its own upgrades.</p><div id="rigChoices" class="rigChoices" role="group" aria-label="Rig choices"></div><p id="rigStats" class="rigStats"></p></section><svg class="shopRig" id="shopRig" viewBox="0 0 640 212" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
 <defs><linearGradient id="chromaStripe"><stop stop-color="#78e4e1"/><stop offset=".5" stop-color="#c69cff"/><stop offset="1" stop-color="#ff9abe"/></linearGradient><linearGradient id="garageWall" x2="0" y2="1"><stop stop-color="#34454c"/><stop offset="1" stop-color="#172125"/></linearGradient><pattern id="hazard" width="24" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path fill="#c59852" d="M0 0h12v16H0z"/><path fill="#242f34" d="M12 0h12v16H12z"/></pattern></defs>
 <path fill="url(#garageWall)" d="M0 0h640v212H0z"/><path fill="#263238" stroke="#52646b" stroke-width="5" d="M153 21h334v149H153z"/><path stroke="#405258" stroke-width="2" d="M157 52h326m-326 21h326m-326 21h326m-326 21h326m-326 21h326"/>
 <path fill="#314348" d="M0 159h640v53H0z"/><path fill="#101a1e" d="M166 171h310l45 27H120z"/><path fill="#566467" d="M184 179h273l15 8H166z"/><path fill="url(#hazard)" d="M130 197h387v8H130z"/><path fill="#273438" stroke="#52646b" stroke-width="3" d="M48 38h71v128H48zm471 0h72v128h-72z"/><path fill="#c2e3d3" d="M65 50h36v8H65zm470 0h39v8h-39zM198 27h246v5H198z"/><path stroke="#677b7c" stroke-width="3" d="M60 79h46m-46 28h46m-46 28h46m426-56h46m-46 28h46m-46 28h46"/>
@@ -38,7 +38,7 @@
 <g class="scoutSilhouette" stroke="#bceee1" stroke-width="4" fill="none"><path d="M303 70V49m-10-4h20"/><circle cx="303" cy="39" r="4"/></g><path class="boreSilhouette" fill="#d98769" stroke="#202e2d" stroke-width="3" d="M413 116l35 13-35 13z"/><g class="fitted rigDrill"><path fill="#d78c3c" d="M402 119h16l12 6v7l-12 6h-16z"/></g><g class="fitted rigTank"><rect x="218" y="85" width="37" height="17" rx="7" fill="#6ea0a9" stroke="#172a33" stroke-width="2"/><path stroke="#26393d" stroke-width="3" d="M226 85v17m21-17v17"/></g><g class="fitted rigRack"><path fill="none" stroke="#c69a52" stroke-width="3" d="M214 104V78h45v26m-47-17h49"/></g><g class="fitted rigScanner"><path stroke="#69cdcf" stroke-width="3" d="M333 70V56l10-8m-14 11h10"/><circle cx="344" cy="48" r="4" fill="#9bf7e9"/></g>
 </svg>
 <details class="paintCollection" id="paintCollection"><summary><strong>Paint collection</strong> <span id="paintProgress"></span></summary><p class="muted">Earn paint by completing fieldwork. It works on any rig and never changes how the rig performs.</p><div id="paintCards" class="paintCards"></div></details>
-<p class="garageTag" id="workshopBank"></p><div id="shop" class="garageUpgrades"></div>
+<p class="garageTag" id="workshopBank"></p><h3 id="upgradeRigName">Trail Rig upgrades</h3><div id="shop" class="garageUpgrades"></div>
 <p id="workshopStatus" class="garageStatus" role="status"></p></section><section id="gallery" class="gallery" hidden tabindex="-1" aria-labelledby="galleryTitle">
 <div class="galleryHead"><div><small class="gold">STENO INSTITUTE · COLLECTIONS WING</small><h2 id="galleryTitle">Fossil Museum</h2></div><button id="leaveMuseum">Back to base</button></div>
 <details class="originPlaque" id="museumOrigin"><summary>Why the name Steno Institute?</summary><div class="originBody">
@@ -51,7 +51,7 @@
 <p id="galleryMilestone" class="gold"></p><div id="galleryFloor" class="galleryFloor" aria-label="Museum floor plan"></div>
 <div class="controls"><button id="galleryLeft">Move left</button><button id="galleryUp">Move up</button><button id="galleryDown">Move down</button><button id="galleryRight">Move right</button><button id="inspectCase">Inspect case</button></div>
 <p id="galleryPosition" class="muted" aria-live="polite"></p><div class="exhibitLabel" aria-live="polite"><b id="exhibitTitle">Exhibit label</b><p id="exhibitText">Inspect a case to read about the specimen and its evidence.</p></div><section class="specimenExchange" aria-labelledby="exchangeTitle"><h3 id="exchangeTitle">Specimen Exchange</h3><p>Keep the first of each specimen for the museum. Sell extras for research credits (RC).</p><div class="tradeControls"><label for="tradeSelect">Duplicates</label> <select id="tradeSelect"></select><button id="sellDuplicate">Sell duplicate</button></div><p class="tradeMeta" id="rangeNote">One specimen per pack. 15% Rare, 85% Common or Uncommon. If four packs in a row aren’t Rare, the next one is guaranteed Rare.</p><div class="packPrompt"><button id="openPack">Open specimen pack · 140 RC</button><span id="exchangeBalance"></span></div><p id="exchangeStatus" class="exchangeStatus" aria-live="polite"></p></section>
-</section></section><aside id="siderail"><div class="panel"><h2>Mission board</h2><label for="expedition">Expedition</label> <select id="expedition"></select><p id="expeditionBrief"></p><p id="canyonOptional" class="muted" hidden></p><p id="mission"></p><button id="lab">Research lab</button><details id="campEvidence" class="campEvidence" hidden><summary>Quick field question (optional)</summary><p>These finds came from rock layers in the game’s undisturbed model. Select them from the older layer to the younger layer.</p><div class="campOptions" id="campOptions"></div><p id="campEvidenceFeedback" role="status"></p></details><p id="contract"></p><button id="claim">Claim survey contract</button><p id="permit"></p><p id="reserve" class="muted"></p></div><div class="panel"><h2>Workshop</h2><button id="enterWorkshop" type="button">Enter Rig Workshop</button><p class="muted" id="rigActive">Trail Rig equipped.</p></div><div class="panel"><h2>Personal museum</h2><button id="curator">Enter Fossil Museum</button><p id="collection"></p></div><button id="newsite">New survey site</button> <button id="reset">Reset save</button></aside></div></main><div class="overlay" id="overlay" hidden><div class="dialog" id="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title"></div></div><script>
+</section></section><aside id="siderail"><div class="panel"><h2>Mission board</h2><label for="expedition">Expedition</label> <select id="expedition"></select><p id="expeditionBrief"></p><p id="canyonOptional" class="muted" hidden></p><p id="mission"></p><button id="lab">Research lab</button><details id="campEvidence" class="campEvidence" hidden><summary>Quick field question (optional)</summary><p>These finds came from rock layers in the game’s undisturbed model. Select them from the older layer to the younger layer.</p><div class="campOptions" id="campOptions"></div><p id="campEvidenceFeedback" role="status"></p></details><p id="contract"></p><button id="claim">Claim survey contract</button><p id="permit"></p><p id="reserve" class="muted"></p></div><div class="panel"><h2>Workshop</h2><button id="enterWorkshop" type="button">Enter Rig Workshop</button><p class="muted" id="rigActive">Trail Rig equipped.</p><p class="muted">Switch rigs and upgrade gear in the Workshop.</p></div><div class="panel"><h2>Personal museum</h2><button id="curator">Enter Fossil Museum</button><p id="collection"></p></div><button id="newsite">New survey site</button> <button id="reset">Reset save</button></aside></div></main><div class="overlay" id="overlay" hidden><div class="dialog" id="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title"></div></div><script>
 'use strict';
 const $=id=>document.getElementById(id),cv=$('world'),ctx=cv.getContext('2d'),W=20,H=100,T=30;
 const catalog=[['Fern impression','🌿','Common',0,65],['Plant stem','🌱','Uncommon',0,100],['Ammonite','🐚','Common',1,85],['Belemnite','◆','Rare',1,160],['Trilobite','◉','Common',2,110],['Brachiopod','◈','Uncommon',2,145],['Crinoid fragment','✳','Rare',3,200],['Stromatolite','◎','Rare',3,240]];
@@ -91,7 +91,24 @@ const hasPaint=id=>id==='factory'||id==='wildcat'||(id==='stripe'&&state.master=
 const activeRig=()=>rigSpecs[hasRig(state.rig)?state.rig:'starter'];
 const activePaint=()=>paintSpecs[hasPaint(state.paint)?state.paint:'factory'];
 const maxFuel=()=>100+state.tank*35,cap=()=>5+state.hold*3+activeRig().slots,layer=r=>r<1?-1:r<9?0:r<20?1:r<36?2:3;
-function save(){try{localStorage.setItem('fh-deep-v03',JSON.stringify(state))}catch(e){}}
+const rigUpgradeKeys=['drill','tank','hold','scanner'];
+function rigLevels(data){
+ return Object.fromEntries(rigUpgradeKeys.map(k=>[k,Number.isFinite(data?.[k])?Math.min(4,Math.max(0,Math.floor(data[k]))):0]));
+}
+function useRigLevels(id){
+ Object.assign(state,rigLevels(state.rigUpgrades[id]));
+}
+function save(){
+ state.rigUpgrades[state.rig]=rigLevels(state);
+ try{localStorage.setItem('fh-deep-v03',JSON.stringify(state))}catch(e){}
+}
+const previouslyShared=rigLevels(state),savedRigLevels=state.rigUpgrades;
+state.rigUpgrades=Object.fromEntries(Object.keys(rigSpecs).map(id=>[
+ id,rigLevels(savedRigLevels && typeof savedRigLevels==='object' ? savedRigLevels[id] : hasRig(id)?previouslyShared:null)
+]));
+if(!hasRig(state.rig))state.rig='starter';
+useRigLevels(state.rig);
+save();
 const outcropData=[
   ['West outcrop',[
     ['W1','Striped sandstone','sand','No fossil noted','none'],
@@ -672,7 +689,7 @@ function closeWorkshop(){
  $('workshop').hidden=true;$('mineScene').hidden=false;$('siderail').hidden=false;
  refresh();$('enterWorkshop').focus();
 }
-function renderRigLoadout(focusRig){
+function renderRigLoadout(){
  const stats=$('rigStats'),box=$('rigChoices'),art=$('shopRig');
  const active=hasRig(state.rig)?state.rig:'starter',paintId=hasPaint(state.paint)?state.paint:'factory';
  const r=rigSpecs[active],p=paintSpecs[paintId];
@@ -683,17 +700,19 @@ function renderRigLoadout(focusRig){
    const button=document.createElement('button'),title=document.createElement('strong'),desc=document.createElement('span');
    button.id='chooseRig-'+id;button.type='button';button.className='rigChoice';
    button.disabled=!hasRig(id);button.setAttribute('aria-pressed',String(id===active));
-   title.textContent=rig.name;desc.textContent=rig.description+(button.disabled?' Earn the deep survey permit to unlock.':'');
+   title.textContent=id===active?'Equipped: '+rig.name:button.disabled?'Locked: '+rig.name:'Equip '+rig.name;
+   desc.textContent=rig.description+(button.disabled?' Unlock in the Research Lab: document three layers and pass the field check.':'');
+   button.setAttribute('aria-label',title.textContent);
    button.append(title,desc);button.onclick=()=>{
      if(!inWorkshop||paused||y!==0||cargo.length||!hasRig(id)||active===id)return;
-     state.rig=id;clearSurvey();clearCargoNotice();fuel=maxFuel();save();refresh();
-     $('workshopStatus').textContent=rig.name+' equipped. Your upgrades carried over.';
-     renderRigLoadout(id);
+     state.rigUpgrades[active]=rigLevels(state);state.rig=id;useRigLevels(id);clearSurvey();clearCargoNotice();fuel=maxFuel();save();refresh();
+     renderWorkshop();
+     $('workshopStatus').textContent=rig.name+' equipped. Showing upgrades for this rig.';
+     $('chooseRig-'+id).focus();
    };
    return button;
  }));
  renderPaintCollection(paintId,r);
- if(focusRig)$('chooseRig-'+focusRig).focus();
 }
 function renderPaintCollection(paintId,rig){
  const section=$('paintCards');
@@ -725,6 +744,7 @@ function renderPaintCollection(paintId,rig){
 }
 function renderWorkshop(focusKey){
  renderRigLoadout();
+ $('upgradeRigName').textContent=activeRig().name+' upgrades';
  $('workshopBank').textContent='Available: '+state.bank+' research credits (RC)';
  $('shop').innerHTML='';
  for(const [key,name,base,desc] of upgrades){
