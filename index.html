@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fossil Hunters | Deep Earth</title><style>
 *{box-sizing:border-box}body{margin:0;background:#101d26;color:#f5ecd8;font:15px Lexend,system-ui,sans-serif}main{max-width:1200px;margin:auto;padding:16px}header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}h1{margin:0;color:#f7cb75;font-size:28px}small{color:#a9bec5}button{font:inherit;color:#f5ecd8;background:#29434b;border:1px solid #52727a;border-radius:8px;padding:10px;cursor:pointer}button:hover{background:#42636a}button:disabled{opacity:.4;cursor:default}button:focus-visible{outline:3px solid gold}.layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(250px,1fr);gap:12px}.panel{background:#1b3039;border:1px solid #36515b;border-radius:12px;padding:12px;margin-bottom:10px}.stats{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0}.stats div{flex:1;min-width:85px;background:#1b3039;padding:10px;border-radius:8px}.stats b{display:block;font-size:23px;color:#f7cb75}canvas{width:100%;display:block;background:#243d48;border-radius:8px;image-rendering:pixelated;touch-action:none}.controls{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:10px}.bar{height:9px;background:#0d1b22;border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:#79c8a0}.gold{color:#f7cb75}.muted{color:#afc1c7}h2{font-size:18px;margin:0 0 8px}p{line-height:1.5;margin:8px 0}.item{padding:9px 0;border-bottom:1px solid #36515b;display:flex;justify-content:space-between;gap:8px;align-items:center}.museum{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.case{background:#12242e;border:1px solid #46616b;border-radius:8px;padding:8px;text-align:center}.case span{display:block;font-size:30px}.overlay{position:fixed;inset:0;background:#08151bdc;display:grid;place-items:center;padding:16px;z-index:5}.overlay[hidden]{display:none}.dialog{width:min(500px,100%);max-height:90vh;overflow:auto;background:#203740;border:1px solid #73929b;padding:20px;border-radius:14px}.dialog button{display:block;width:100%;margin:7px 0;text-align:left}@media(max-width:700px){.layout{grid-template-columns:1fr}}
-.gallery{border:2px solid #8d7143;border-radius:12px;background:linear-gradient(#26393e 0 29%,#283e42 29% 35%,#604a37 35% 38%,#342f2b 38% 100%);padding:14px;min-height:420px}.galleryHead{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap}.galleryFloor{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:12px 0}.plinth{min-height:118px;text-align:center;position:relative;border:2px solid #6f7064;border-radius:19px 19px 4px 4px;background:linear-gradient(#15252e,#29434b 77%,#5e4534 78%,#47382f);overflow-wrap:anywhere}.plinth[data-present="false"]{opacity:.76}.plinth[aria-current="location"]{outline:2px solid #f7cb75;opacity:1}.caseIcon{display:block;min-height:38px;font-size:25px}.caseName{display:block;font-size:.92rem}.viewerPin{display:block;color:#ffdd9f;font-weight:700;min-height:1.2em;font-size:.76rem}.exhibitLabel{background:#17272d;border:1px solid #b99258;border-radius:8px;padding:12px;min-height:115px}.gallery:focus-visible{outline:3px solid gold;outline-offset:3px}@media(max-width:490px){.gallery{padding:8px}.galleryFloor{gap:4px}.plinth{padding:5px;min-height:105px}.caseName{font-size:.78rem}.viewerPin{font-size:.66rem}}
+.gallery{border:2px solid #8d7143;border-radius:12px;background:linear-gradient(#26393e 0 29%,#283e42 29% 35%,#604a37 35% 38%,#342f2b 38% 100%);padding:14px;min-height:420px}.galleryHead{background:linear-gradient(90deg,#443329,#685137 40%,#443329);padding:9px 10px;border-top:3px double #c2a06b;border-bottom:2px solid #997746;border-radius:5px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap}.galleryFloor{margin:10px 0;background:repeating-linear-gradient(105deg,#4d3c31 0,#4d3c31 2px,#625041 2px,#625041 22px,#594437 22px,#594437 42px);box-shadow:inset 0 0 32px #100f0c;border:1px solid #9a7b50;border-radius:5px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:12px 9px}.plinth{min-height:118px;text-align:center;position:relative;border:2px solid #6f7064;border-radius:19px 19px 4px 4px;background:linear-gradient(122deg,#ffffff00 27%,#bde3db20 28%,#bde3db1a 32%,#ffffff00 33%),linear-gradient(#132530,#35585f 76%,#836445 77%,#433126);box-shadow:inset 0 2px 0 #84a7aa55,0 4px 7px #14110c8c;overflow-wrap:anywhere}.plinth[data-present="false"]{opacity:.76}.plinth[aria-current="location"]{outline:2px solid #f7cb75;opacity:1}.caseIcon{display:grid;place-items:center;min-height:41px;font-size:25px}.caseIcon canvas{width:43px;height:36px;background:radial-gradient(#755944,#483e38 68%,transparent 70%);border-radius:0;image-rendering:auto}.caseName{display:block;font-size:.92rem}.viewerPin{display:block;color:#ffdd9f;font-weight:700;min-height:1.2em;font-size:.76rem}.exhibitLabel{background:#17272d;border:1px solid #b99258;border-radius:8px;padding:12px;min-height:115px}.gallery:focus-visible{outline:3px solid gold;outline-offset:3px}@media(max-width:490px){.gallery{padding:8px}.galleryFloor{gap:4px}.plinth{padding:5px;min-height:105px}.caseName{font-size:.78rem}.viewerPin{font-size:.66rem}}
 .layout:has(aside[hidden]){grid-template-columns:minmax(0,1fr)}
 </style><main><header><div><small>STENO INSTITUTE • FIELD OPERATIONS</small><h1>FOSSIL HUNTERS</h1><small>Deep Earth · Museum development preview</small></div><div><button id="sound" type="button">Sound Effects: on</button> <label>Effects volume <input id="effectsVolume" type="range" min="0" max="100" value="34"></label> <button id="voice">Voice: off</button> <label>Voice volume <input id="volume" type="range" min="0" max="100" value="75"></label> <button id="music" type="button">Music: on</button> <label>Music volume <input id="musicVolume" type="range" min="0" max="100" value="28"></label></div></header><div class="stats"><div>Depth<b id="depth"></b></div><div>Fuel<b id="fuel"></b><div class="bar"><i id="fuelbar"></i></div></div><div>Cargo<b id="cargo"></b></div><div>Research credits<b id="bank"></b></div><div>Best depth<b id="best"></b></div></div><div class="layout"><section><div id="mineScene"><canvas id="world" width="600" height="480" aria-label="Side view of mining site"></canvas><div class="controls"><button data-dir="-1,0">◀ Left</button><button data-dir="0,1">▼ Drill</button><button data-dir="1,0">Right ▶</button><button data-dir="0,-1">▲ Up</button><button id="scan">Scan</button><button id="return">Return to base</button></div><p class="muted">Hold arrows or WASD to move and drill. Space scans. R returns. Each tile is 5 simulated meters.</p></div><section id="gallery" class="gallery" hidden tabindex="-1" aria-labelledby="galleryTitle">
 <div class="galleryHead"><div><small class="gold">STENO INSTITUTE · COLLECTIONS WING</small><h2 id="galleryTitle">Fossil Museum</h2></div><button id="leaveMuseum">Back to base</button></div>
@@ -145,7 +145,7 @@ function openMuseum(){
     const button=document.createElement('button'),count=state.museum[i]||0;
     button.className='plinth';button.dataset.present=String(count>0);
     button.setAttribute('aria-label','Case '+(i+1)+': '+(count?v[0]:'empty'));
-    const icon=document.createElement('span');icon.className='caseIcon';icon.setAttribute('aria-hidden','true');icon.textContent=count?v[1]:'◇';
+    const icon=document.createElement('span');icon.className='caseIcon';icon.setAttribute('aria-hidden','true');if(count){const art=document.createElement('canvas');art.width=54;art.height=46;paintFossil(art.getContext('2d'),i,27,22,32);icon.append(art)}else icon.textContent='◇';
     const name=document.createElement('span');name.className='caseName';name.textContent=count?v[0]:'Empty case';
     const pin=document.createElement('span');pin.className='viewerPin';
     button.append(icon,name,pin);
@@ -317,7 +317,118 @@ $('lab').textContent=state.expedition===0?'Research lab':'Field check';$('lab').
 function move(dx,dy){if(paused||inMuseum)return;let nx=x+dx,ny=y+dy;if(nx<0||nx>=W||ny<0||ny>=H)return;if(ny>=20&&!state.master&&ny>23){say("Research permit required below 115 m. Document three strata and visit the lab.");return}let t=grid[ny][nx],cost=t.open?.35:Math.max(.65,t.hard/(1+state.drill*.55));if(fuel<cost){say('Fuel depleted. Emergency return is available; recovered specimens are safe.');return}if(!t.open&&t.f>=0&&cargo.length>=cap()){say('Cargo full. Return to base to catalog specimens.');return}fuel-=cost;x=nx;y=ny;if(!warnedFuel&&fuel<reserve()+10){warnedFuel=true;say('Return reserve is running low.','fuel')}else if(firstDive&&y>0){firstDive=false;say('Your first descent has begun.','welcome')}else if(!warnedDepth&&y>=20){warnedDepth=true;say('Check your return reserve before going deeper.','depth')}if(!t.open){t.open=true;for(let i=0;i<9;i++)particles.push({x:x*T+15,y:y*T+15,vx:(Math.random()-.5)*80,vy:(Math.random()-.5)*80,life:.5});if(t.f>=0){cargo.push({id:t.f,l:layer(y)});say('Discovered '+catalog[t.f][0]+'! '+catalog[t.f][2]+' specimen · Stratum '+String.fromCharCode(65+layer(y)),catalog[t.f][2]==='Rare'?'rare':'find');playEffect(catalog[t.f][2]==='Rare'?'rare':'find')}else playEffect('drill')}state.best=Math.max(state.best,y*5);refresh()}
 function bankCargo(){if(paused||inMuseum)return;if(y===0&&!cargo.length){say('Already at base.');return}const recovered=cargo.length>0,rescue=fuel<reserve();fuel=Math.max(0,fuel-reserve());let reward=0;for(let f of cargo){state.museum[f.id]=(state.museum[f.id]||0)+1;reward+=catalog[f.id][4];if(!state.layers.includes(f.l)&&f.l<3)state.layers.push(f.l)}if(cargo.length||y>0)state.runs++;let exhibit=recovered&&!rescue?Object.keys(state.museum).length*8:0;if(recovered&&!rescue){state.safeRuns++;if(state.expedition>0&&!expeditionEvidence())state.evidence.push(state.expedition)}reward=Math.floor(reward*(rescue?.5:1))+exhibit;state.bank+=reward;cargo=[];x=10;y=0;warnedFuel=warnedDepth=radioCalled=false;fuel=maxFuel();save();refresh();say((rescue?'Emergency extraction: half specimen credits lost; fossils preserved. ':'Returned safely. ')+'+'+reward+' RC including '+exhibit+' museum income.',rescue?'rescue':null);playEffect(rescue?'rescue':'dock')}
 function scan(){if(paused||inMuseum||fuel<2)return;fuel-=2;scanUntil=performance.now()+3500;refresh();say('Scanner active: fossil-bearing blocks glow briefly.',radioCalled?null:'radio');radioCalled=true;playEffect('scan')}
-function draw(now){let cam=Math.max(0,Math.min(H*T-480,y*T-210));ctx.fillStyle='#172b35';ctx.fillRect(0,0,600,480);let top=Math.floor(cam/T),bottom=Math.min(H,top+18);for(let r=top;r<bottom;r++)for(let c=0;c<W;c++){let t=grid[r][c],l=layer(r),px=c*T,py=r*T-cam;if(r===0){ctx.fillStyle='#8cb5c1';ctx.fillRect(px,py,T,T);ctx.fillStyle='#8da65b';ctx.fillRect(px,py+24,T,6);continue}ctx.fillStyle=t.open?'#243039':['#b68c59','#986b50','#79615e','#515a66'][l];ctx.fillRect(px,py,T,T);if(!t.open){ctx.fillStyle='#0002';ctx.fillRect(px,py+27,T,3);ctx.fillStyle='#fff2';ctx.fillRect(px+(r*7+c*11)%21,py+7,7,2);if(t.hard>l+1){ctx.fillStyle='#0003';ctx.fillRect(px+4,py+4,20,20)}if(t.f>=0&&(now<scanUntil&&Math.hypot(c-x,r-y)<5+state.scanner*3||Math.hypot(c-x,r-y)<2.3)){ctx.fillStyle='#f6d58b';ctx.beginPath();ctx.arc(px+15,py+15,7,0,7);ctx.fill();ctx.strokeStyle='#6d5139';ctx.beginPath();ctx.arc(px+15,py+15,4,0,5.5);ctx.stroke()}}if(c===0&&[1,9,20,36].includes(r)){ctx.fillStyle='#14252e';ctx.fillRect(px,py,80,20);ctx.fillStyle='#fff';ctx.font='12px sans-serif';ctx.fillText('STRATUM '+String.fromCharCode(65+l),4,py+14)}}let px=x*T,py=y*T-cam;let glow=ctx.createRadialGradient(px+15,py+15,5,px+15,py+15,85);glow.addColorStop(0,'#ffe9a53a');glow.addColorStop(1,'#ffe9a500');ctx.fillStyle=glow;ctx.fillRect(px-70,py-70,170,170);ctx.fillStyle='#17232b';ctx.fillRect(px+1,py+5,5,20);ctx.fillRect(px+24,py+5,5,20);ctx.fillStyle=state.drill?'#70c3c7':'#e6b34e';ctx.fillRect(px+5,py+3,20,20);ctx.fillStyle='#81c2dc';ctx.fillRect(px+9,py+6,12,7);ctx.fillStyle='#d7dce0';ctx.beginPath();ctx.moveTo(px+7,py+23);ctx.lineTo(px+23,py+23);ctx.lineTo(px+15,py+32);ctx.fill();for(let p of particles){p.x+=p.vx*.016;p.y+=p.vy*.016;p.life-=.016;ctx.fillStyle='#f1c38b';ctx.fillRect(p.x,p.y-cam,3,3)}particles=particles.filter(p=>p.life>0);ctx.fillStyle='#12242ddd';ctx.fillRect(440,8,150,26);ctx.fillStyle='#fff';ctx.font='13px sans-serif';ctx.fillText('DEPTH '+y*5+' m',452,26)}
+const strataPaint=[
+  ['#a88359','#76593e','#d6b986','#876846','#705845'],
+  ['#98654d','#643e35','#c48667','#a67859','#633d36'],
+  ['#7d746b','#4d494a','#aa9a82','#675e58','#514b49'],
+  ['#5c6f79','#38434f','#899ca1','#526068','#394553']
+];
+const textureCache=new Map();
+function rockTile(level,variant,hard){
+  const key=level+':'+variant+':'+Number(hard);
+  if(textureCache.has(key))return textureCache.get(key);
+  const tile=document.createElement('canvas');tile.width=T;tile.height=T;
+  const c=tile.getContext('2d'),[stone,dark,light,seam]=strataPaint[level];
+  let n=2401+variant*151+level*701;
+  const rand=()=>{n=(Math.imul(1664525,n)+1013904223)>>>0;return n/4294967296};
+  c.fillStyle=stone;c.fillRect(0,0,T,T);
+  for(let i=0;i<15;i++){
+    const x=rand()*31-2,y=rand()*30;
+    c.fillStyle=i%3===0?light:i%3===1?dark:seam;c.globalAlpha=.12+rand()*.22;
+    if(level===0||level===1)c.fillRect(x,y,3+rand()*15,1+rand()*2);
+    else{c.beginPath();c.moveTo(x,y);c.lineTo(x+4+rand()*9,y-2);c.lineTo(x+8+rand()*8,y+3);c.lineTo(x+3,y+5);c.fill()}
+  }
+  c.globalAlpha=.18;c.fillStyle=light;c.fillRect(variant%7,0,18+(variant%6),1);c.fillStyle=dark;c.fillRect(0,29,T,1);
+  if(hard){c.globalAlpha=.46;c.strokeStyle=dark;c.beginPath();c.moveTo(4,8);c.lineTo(12,3);c.lineTo(19,8);c.lineTo(25,6);c.lineTo(25,20);c.lineTo(14,26);c.lineTo(5,19);c.closePath();c.stroke()}
+  c.globalAlpha=1;textureCache.set(key,tile);return tile;
+}
+function paintFossil(c,id,x,y,size=22){
+  c.save();c.translate(x,y);c.scale(size/28,size/28);c.lineJoin='round';c.lineCap='round';
+  c.strokeStyle='#ffdfa0';c.fillStyle='#fff2b1';c.lineWidth=1.65;
+  if(id<2){ // leaf impression and stem
+    c.beginPath();c.moveTo(-5,9);c.quadraticCurveTo(2,1,5,-10);
+    for(let k=0;k<4;k++){const yy=5-k*4,xx=-3+k*2;c.moveTo(xx,yy);c.quadraticCurveTo(xx-7,yy-2,xx-8,yy-5);c.moveTo(xx,yy);c.quadraticCurveTo(xx+6,yy+1,xx+8,yy-2)}
+    c.stroke();
+  }else if(id===2){ // ammonite
+    c.beginPath();for(let i=0;i<60;i++){const a=i*.2,r=1+i*.14;c.lineTo(Math.cos(a)*r,Math.sin(a)*r)}c.stroke();
+    c.beginPath();c.arc(0,0,10,0,Math.PI*2);c.stroke();
+  }else if(id===3){ // belemnite
+    c.beginPath();c.moveTo(-2,-10);c.quadraticCurveTo(4,-11,6,-6);c.lineTo(1,10);c.lineTo(-6,3);c.closePath();c.stroke();
+    for(let i=0;i<4;i++){c.beginPath();c.moveTo(-5+i,-3+i*2);c.lineTo(5-i,-1+i*2);c.stroke()}
+  }else if(id===4||id===5){ // trilobite / brachiopod
+    c.beginPath();c.ellipse(0,0,id===4?7:10,id===4?11:8,0,0,Math.PI*2);c.stroke();
+    for(let i=-4;i<=4;i+=2){c.beginPath();if(id===4){c.moveTo(-5,i);c.quadraticCurveTo(0,i+2,5,i)}else{c.moveTo(0,-6);c.lineTo(i*2.1,5)}c.stroke()}
+  }else if(id===6){ // crinoid stem fragment
+    for(let i=-2;i<=2;i++){c.beginPath();c.ellipse(i*2,i*3,5,2,.4,0,Math.PI*2);c.stroke()}
+  }else{ // stromatolite
+    for(let i=0;i<4;i++){c.beginPath();c.moveTo(-10,7-i*3);c.quadraticCurveTo(0,-2-i*3,10,7-i*3);c.stroke()}
+  }
+  c.restore();
+}
+function paintSky(ground){
+  if(ground<=0)return;
+  const sky=ctx.createLinearGradient(0,0,0,ground);sky.addColorStop(0,'#173746');sky.addColorStop(1,'#72919a');ctx.fillStyle=sky;ctx.fillRect(0,0,600,ground+1);
+  ctx.fillStyle='#f2c986';ctx.beginPath();ctx.arc(508,27,13,0,Math.PI*2);ctx.fill();
+  for(let j=0;j<3;j++){
+    ctx.fillStyle=['#527282','#425d6b','#3c5154'][j];ctx.beginPath();ctx.moveTo(0,ground);
+    for(let c=0;c<=620;c+=20){const ridge=9+j*7+Math.abs(Math.sin(c*.012+j*2))*27+Math.sin(c*.071+j)*5;ctx.lineTo(c,ground-ridge)}
+    ctx.lineTo(600,ground);ctx.fill();
+  }
+  if(ground>36){ctx.fillStyle='#282c2d';ctx.fillRect(264,ground-20,50,20);ctx.fillStyle='#d3ac70';ctx.fillRect(261,ground-23,56,3);ctx.fillStyle='#f1cf91';ctx.fillRect(270,ground-15,9,7);ctx.fillRect(292,ground-15,9,7);ctx.fillStyle='#62717a';ctx.fillRect(286,ground-36,2,12);ctx.fillRect(280,ground-34,13,1);ctx.fillStyle='#ffbc80';ctx.fillRect(286,ground-37,2,2);}
+}
+function paintRover(px,py,now){
+  const pack=state.drill?'#60cccf':'#e7b556';
+  ctx.fillStyle='#0005';ctx.fillRect(px+2,py+25,27,4);
+  ctx.fillStyle='#101d24';ctx.fillRect(px+1,py+19,28,9);
+  ctx.fillStyle='#52636a';ctx.fillRect(px+3,py+20,24,5);
+  for(let i=0;i<5;i++){ctx.fillStyle=(Math.floor(now/75)+i)%3?'#27343a':'#b5a487';ctx.fillRect(px+4+i*4,py+21,2,4)}
+  ctx.fillStyle='#552f27';ctx.fillRect(px+3,py+12,23,9);
+  ctx.fillStyle=pack;ctx.fillRect(px+4,py+11,22,8);ctx.fillRect(px+8,py+5,14,10);
+  ctx.fillStyle='#f5e1a1';ctx.fillRect(px+8,py+5,14,2);ctx.fillRect(px+5,py+12,20,1);
+  ctx.fillStyle='#273f50';ctx.fillRect(px+10,py+8,9,6);
+  ctx.fillStyle='#8ccee3';ctx.fillRect(px+11,py+8,7,3);
+  ctx.fillStyle='#ffdd8b';ctx.fillRect(px+24,py+13,4,3);
+  ctx.fillStyle='#dbe3e2';ctx.beginPath();ctx.moveTo(px+11,py+26);ctx.lineTo(px+23,py+26);ctx.lineTo(px+16,py+34);ctx.fill();
+  ctx.fillStyle='#87999d';ctx.fillRect(px+12,py+27,8,1);
+}
+function draw(now){
+  const cam=Math.max(-72,Math.min(H*T-480,y*T-210));
+  ctx.fillStyle='#112229';ctx.fillRect(0,0,600,480);paintSky(-cam);
+  const first=Math.max(0,Math.floor(cam/T)),bottom=Math.min(H,first+19);
+  for(let r=first;r<bottom;r++)for(let c=0;c<W;c++){
+    const t=grid[r][c],l=layer(r),px=c*T,py=r*T-cam;
+    if(r===0){ctx.fillStyle='#626557';ctx.fillRect(px,py,T,T);ctx.fillStyle='#9c976b';ctx.fillRect(px,py,T,4);ctx.fillStyle='#414a43';ctx.fillRect(px,py+25,T,5);continue}
+    if(t.open){
+      const [,,light,,wall]=strataPaint[l];ctx.fillStyle='#212b2d';ctx.fillRect(px,py,T,T);
+      ctx.globalAlpha=.37;ctx.fillStyle=wall;ctx.fillRect(px,py,T,T);
+      ctx.globalAlpha=.15;ctx.fillStyle=light;ctx.fillRect(px+(c*11+r*9)%20,py+12,9,2);ctx.globalAlpha=1;
+      ctx.fillStyle='#0f1718';
+      if(!grid[r][c-1]?.open)ctx.fillRect(px,py,3,T);
+      if(!grid[r][c+1]?.open)ctx.fillRect(px+27,py,3,T);
+      if(!grid[r+1]?.[c]?.open)ctx.fillRect(px,py+27,T,3);
+    }else{
+      ctx.drawImage(rockTile(l,(r*7+c*13)%12,t.hard>l+1),px,py);
+      if(t.f>=0&&(now<scanUntil&&Math.hypot(c-x,r-y)<5+state.scanner*3||Math.hypot(c-x,r-y)<2.3)){
+        ctx.fillStyle='#413634';ctx.fillRect(px+4,py+4,22,22);
+        paintFossil(ctx,t.f,px+15,py+15,24);
+      }
+    }
+  }
+  for(const row of [1,9,20,36]){
+    const yy=row*T-cam;
+    if(yy<-20||yy>480)continue;
+    ctx.fillStyle='#ffe4ae38';ctx.fillRect(0,yy,600,1);
+    ctx.fillStyle='#14252e';ctx.fillRect(0,yy+3,82,18);ctx.fillStyle='#ffe4ae';ctx.font='bold 11px system-ui';
+    ctx.fillText('STRATUM '+String.fromCharCode(65+layer(row)),5,yy+16);
+  }
+  const px=x*T,py=y*T-cam;
+  const glow=ctx.createRadialGradient(px+22,py+15,3,px+22,py+15,78);
+  glow.addColorStop(0,'#ffe4a056');glow.addColorStop(1,'#ffc87000');ctx.fillStyle=glow;ctx.fillRect(px-56,py-63,156,156);
+  paintRover(px,py,now);
+  particles=particles.filter(p=>p.life>0);
+  for(const p of particles){p.x+=p.vx*.016;p.y+=p.vy*.016;p.life-=.016;ctx.globalAlpha=Math.max(0,p.life*1.6);ctx.fillStyle='#ffe2ad';ctx.fillRect(p.x,p.y-cam,3,3)}ctx.globalAlpha=1;
+  ctx.fillStyle='#182c33e6';ctx.fillRect(452,9,138,25);ctx.fillStyle='#e6cf9d';ctx.font='bold 12px system-ui';ctx.fillText(y===0?'BASE CAMP':'DEPTH '+y*5+' m',464,26);
+}
 function frame(now){tickMusic();if(now-last>110){let dirs=[['ArrowDown','s',0,1],['ArrowLeft','a',-1,0],['ArrowRight','d',1,0],['ArrowUp','w',0,-1]];for(let [a,b,dx,dy] of dirs)if(keys.has(a)||keys.has(b)){move(dx,dy);last=now;break}}draw(now);requestAnimationFrame(frame)}
 function dialog(title,body,options){paused=true;keys.clear();$('overlay').hidden=false;let d=$('dialog');d.innerHTML='<h2 id="dialog-title">'+title+'</h2><p>'+body+'</p>';const caption=document.createElement('p');caption.className='dialogCaption gold';caption.textContent=performance.now()-lastVoice<2900?$('caption').textContent:'';for(let [label,fn] of options){let b=document.createElement('button');b.textContent=label;b.onclick=fn;d.append(b)}d.append(caption)}
 function close(){paused=false;$('overlay').hidden=true}
