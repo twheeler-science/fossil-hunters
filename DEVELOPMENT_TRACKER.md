@@ -1,6 +1,13 @@
-# Fossil Hunters v0.3 teacher development tracker
+# Fossil Hunters development tracker
 
-**Status: playable standalone teacher preview delivered privately. Hosted teacher link and student release are not ready.** Only the development branch changes. The production site and student releases are out of scope until approved.
+## Released Dec. 9, 2026
+
+- v0.3 replaced v0.2 at https://twheeler-science.github.io/fossil-hunters/ with teacher approval for this public build, including portrait and original voice. Production commit `29aa4aa`. Verified hosted release label, drilling, portrait, and voice/caption controls in Chromium. Exact package passed all three expedition playthroughs and the v0.2 save migration/reset test. Managed school Chromebook is not independently tested.
+- The only Classroom post with the direct link is Science Game Lab. The download-only item was removed. The private teacher Site is a separate preview, not the student link.
+- Future changes remain on this development branch until explicitly approved. Next priorities are evidence diagrams, accessibility, feedback, and mining/museum balance.
+
+## v0.3 development record (historical)
+
 
 ## Implemented on the development branch
 
