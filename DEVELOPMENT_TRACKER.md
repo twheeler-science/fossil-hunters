@@ -71,6 +71,11 @@
 - The mine has a sticky digital depth/stratum, fuel and cargo HUD above the canvas. Fuel and cargo have readable counters and meters. Fuel marks the amount needed to return; contextual labels warn when to return or when reserve is insufficient, and flag a full hold. It does not change the underlying economy.
 - Chromium verified sticky positioning, actual drilling and specimen collection, warning states, return reset, 320 px and 390 px layouts, and the existing workshop and all three expedition flows. Public build unchanged.
 
+## Rock-Layer Mystery (private playtest)
+
+- Expedition 2 keeps the Savvas-aligned shell X example for practice, then uses two fictional labeled outcrops as independent transfer. Players need both rock type and fossil evidence, not matching color, height, or either clue alone. The figures use contrasting patterns as well as text; they do not claim an absolute age.
+- A field find must be banked before entry. Desktop and 390 px Chromium checks covered both plausible near-misses, evidence reasoning, retries, the single reward, Expedition 3 unlock and reload. All three expeditions passed the full browser regression. Student production unchanged; the Expedition 3 diagram remains a separate future enhancement.
+
 ## In progress / release gates
 
 1. Private media: the approved brown-hat concept and original 211.35-second voice memo were recovered into authorized workspace storage. A portrait crop and 26 clips were packaged into a private, local QA fixture using temporary captions. All 26 clips decoded in headless desktop Chromium; an actual recording played via the welcome button, 32% volume applied, mute paused without erasing the caption, and clip 26’s separate transcript panel worked. All 26 clips have edited captions and cue assignments. The current private build removes the recordings browser. Final packaged build passed the three-expedition Chromium playthrough and real-media controls. Some spoken-word nuances and a managed Chromebook remain to verify. Do not add real likeness/recordings to this public repository; a branch is not an access boundary.
