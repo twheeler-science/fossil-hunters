@@ -19,7 +19,9 @@ with sync_playwright() as p:
     assert page.evaluate('fxCount===0')
     drill.click();fx('drill')
     btn('Scan').click();fx('scan')
-    for _ in range(3):drill.click()
+    for _ in range(3):
+        drill.click()
+        if page.locator('.discoveryDialog').is_visible(): btn('Continue').click()
     fx('find')
     btn('Return to base').click();fx('dock')
     btn('Enter Fossil Museum').click()
