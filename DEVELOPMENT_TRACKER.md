@@ -1,5 +1,10 @@
 # Fossil Hunters development tracker
 
+## Earned paint collection and Wildcat colors (Dec. 9, private teacher preview)
+
+- The Workshop shows paint swatches, rarity labels, how to unlock each paint, and the equipped selection. Factory and Wildcat Blue & Green (royal blue body, green trim) are available at the start. The permit earns Uncommon Survey Stripe, the normal Canyon rock-layer field check earns Rare Strata Silver, and a safe optional deep-pocket return earns Canyon Chroma. There is no random roll, purchase, or change to rig stats.
+- Chromium verified on-screen Wildcat equip, mobile progress and Rare unlock, free application, Chroma earned on both rig types, save/reload, and all three expeditions. Private deployment `appgdep_6b1a295ebc0081918b66a3580a876f7b` succeeded. Public game and Classroom unchanged.
+
 ## Scout vs. Deep Bore prototype (Dec. 9, private teacher preview)
 
 - Trail Rig is unchanged. Earning the deep survey permit unlocks Scout (+15 m scan range, +12% fuel cost in rock) and Deep Bore (25% less fuel in rock, one fewer cargo slot). Swap for free in the workshop at base; existing upgrades carry over. No Hauler added in this prototype.
