@@ -33,6 +33,10 @@
 - Each fossil find opens a pause card with the fossil’s illustration, a short fact, game rarity, and simulated stratum/depth. Continue returns at the same location; fuel and movement are frozen while reading. Game rarity and simulated placement do not claim real-world rarity or age. Specimens still enter the museum only after being banked. Fossil fact references: [NPS fossil overview](https://www.nps.gov/subjects/fossils/about-fossils.htm), [Katmai fossils](https://www.nps.gov/katm/learn/nature/fossils.htm), [Grand Canyon fossils](https://www.nps.gov/grca/learn/nature/fossils.htm), and [brachiopods](https://www.nps.gov/articles/000/fossil-brachiopods.htm).
 - Chromium verified the card, art, accessible focus, depth/fuel freeze, Continue, and museum banking at desktop and 390 px. Gallery, effects, soundtrack and Node tests passed. Production remains unchanged.
 
+## Rare-only discovery narration (private preview)
+
+- Common and uncommon finds show cards and play only a sound effect. A rare find can trigger one recorded find-specific line per expedition; the cap persists when reloading. Mission, research, museum and fuel lines are separately triggered. Chromium verified common and repeat-rare silence, first rare narration, reload persistence, and the discovery card flow. No production change.
+
 ## v0.3 development record (historical)
 
 
