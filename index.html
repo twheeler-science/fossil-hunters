@@ -38,6 +38,11 @@
 .welcomeActions{display:flex;gap:8px;flex-wrap:wrap}.welcomeActions button{min-height:44px;padding:9px 16px;margin:0}.welcomeActions #enterMine{background:#edc478;color:#20170d;border:1px solid #ffe3a4;font-weight:800}
 .welcomeActions button:focus-visible{outline:3px solid #a2e4de;outline-offset:3px}.welcomeMeta{font-size:.78rem;margin:12px 0 0;color:#c4d7d5}
 @media(max-width:430px){.welcomeActions button{flex:1}.welcomeNote img{width:52px;height:52px}}
+.trailheads{margin:6px 0;display:grid;grid-template-columns:1fr 1fr;gap:6px}.trailheads[hidden]{display:none}
+.trailhead{display:flex;flex-direction:column;align-items:flex-start;text-align:left;min-height:52px;margin:0;padding:6px 10px;line-height:1.22;border-width:1px;border-left-width:4px}
+.trailhead small{font-size:.79rem;margin-top:3px}.trailhead.west{color:#e0f5df;border-color:#91d8a0;background:#253d36}.trailhead.east{color:#fff0d9;border-color:#e8a865;background:#493528}
+.trailhead[aria-pressed=true]{outline:2px solid #f5e7b5;outline-offset:-3px}
+.trailheadsHint{grid-column:1/-1;margin:0;font-size:.78rem}
 </style><section class="welcome" id="welcomeScreen" aria-labelledby="welcomeTitle">
 <svg class="welcomeLandscape" aria-hidden="true" viewBox="0 0 960 640" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="welcomeSky" x2="1" y2="1"><stop stop-color="#152e3a"/><stop offset="1" stop-color="#0c141c"/></linearGradient></defs><path fill="url(#welcomeSky)" d="M0 0h960v640H0z"/><circle fill="#f0bd67" cx="775" cy="125" r="39" opacity=".7"/><path fill="#233c43" d="M0 274l152-83 135 39 126-98 119 110 144-10 113-76 171 70v414H0z"/><path fill="#41504a" d="M0 328l181-64 151 48 149-36 146 46 151-63 182 38v343H0z"/><path fill="#695740" d="M0 390l184-43 144 36 161-24 159 27 139-49 173 26v277H0z"/><path fill="#483f37" d="M0 472l162-30 170 40 219-42 112 23 155-36 142 28v185H0z"/><path fill="#27333a" d="M0 566l218-41 157 28 202-28 163 32 220-49v132H0z"/><path d="M0 418l180-39 149 35 164-32 151 31 137-42 179 18M0 498l163-30 173 42 214-40 114 23 155-37 141 28" stroke="#c19a68" stroke-width="3" opacity=".35" fill="none"/></svg>
 <div class="welcomeCard"><p class="welcomeKicker">Steno Institute · Field Operations</p>
@@ -50,7 +55,12 @@
 <div class="hudGauge"><span class="hudLabel">Depth</span><b id="depth"></b><span class="hudHint" id="hudLayer"></span></div>
 <div class="hudGauge" id="fuelGauge"><span class="hudLabel">Fuel</span><b id="fuel"></b><span class="hudMeter" aria-hidden="true"><i class="hudFill" id="fuelbar"></i><i class="hudReserveMark" id="hudReserveMark" hidden></i></span><span class="hudHint" id="hudFuelNote"></span></div>
 <div class="hudGauge" id="cargoGauge"><span class="hudLabel">Cargo</span><b id="cargo"></b><span class="hudMeter" aria-hidden="true"><i class="hudFill" id="hudCargoBar"></i></span><span class="hudHint" id="hudCargoNote"></span></div>
-<p class="firstDrillJob" id="firstDrillJob" hidden><strong>First job:</strong> Drill down, find a fossil, then return to base. Try Scan to compare two routes.</p></section><div class="panel" id="mentor"><div style="display:flex;align-items:center;gap:12px"><svg width="64" height="64" viewBox="0 0 32 32" role="img" aria-label="Mr. Wheeler wearing a brown explorer hat" style="image-rendering:pixelated"><path fill="#79502e" d="M8 3h16v7h5v4H3v-4h5z"/><path fill="#e5b28a" d="M9 14h14v11H9z"/><path fill="#49352b" d="M9 20h4v2h6v-2h4v7H9z"/><path fill="#376d7d" d="M12 16h2v2h-2zm6 0h2v2h-2zM5 27h22v5H5z"/><path fill="#b78d52" d="M5 27h5v5H5zm17 0h5v5h-5z"/></svg><div><b class="gold">Mr. Wheeler · Steno Institute</b><p id="log" aria-live="polite"></p><p id="caption" aria-label="Mr. Wheeler captions" aria-live="polite"></p></div></div></div><section id="scanRoutes" aria-label="Scanner route choices" hidden></section><canvas id="world" tabindex="-1" width="600" height="480" aria-label="Side view of mining site"></canvas><div class="drillDock" id="drillDock"><div class="controls drillControls" aria-label="Drill controls"><button data-dir="-1,0">◀ Left</button><button data-dir="0,1">▼ Drill</button><button data-dir="1,0">Right ▶</button><button data-dir="0,-1">▲ Up</button><button id="scan">Scan</button><button id="return">Return to base</button></div><p id="cargoNotice" class="cargoNotice" role="status" aria-atomic="true"></p><p class="muted drillKeys">Arrows or WASD: Move and drill. Space: Scan. R: Return. 1 tile = 5 simulated m.</p></div></div><section id="workshop" class="workshop" hidden tabindex="-1" aria-labelledby="workshopTitle">
+<p class="firstDrillJob" id="firstDrillJob" hidden><strong>First job:</strong> Drill down, find a fossil, then return to base. Try Scan to compare two routes.</p></section><div class="panel" id="mentor"><div style="display:flex;align-items:center;gap:12px"><svg width="64" height="64" viewBox="0 0 32 32" role="img" aria-label="Mr. Wheeler wearing a brown explorer hat" style="image-rendering:pixelated"><path fill="#79502e" d="M8 3h16v7h5v4H3v-4h5z"/><path fill="#e5b28a" d="M9 14h14v11H9z"/><path fill="#49352b" d="M9 20h4v2h6v-2h4v7H9z"/><path fill="#376d7d" d="M12 16h2v2h-2zm6 0h2v2h-2zM5 27h22v5H5z"/><path fill="#b78d52" d="M5 27h5v5H5zm17 0h5v5h-5z"/></svg><div><b class="gold">Mr. Wheeler · Steno Institute</b><p id="log" aria-live="polite"></p><p id="caption" aria-label="Mr. Wheeler captions" aria-live="polite"></p></div></div></div><section id="scanRoutes" aria-label="Scanner route choices" hidden></section>
+<section id="trailheads" class="trailheads" aria-label="Choose a canyon trailhead" hidden>
+<button type="button" id="westTrail" class="trailhead west" aria-pressed="false"><b>← West · Survey Tunnel</b><small id="westForecast">Open tunnel · quick fossil</small></button>
+<button type="button" id="eastTrail" class="trailhead east" aria-pressed="false"><b>East · Hard Rock Shaft →</b><small id="eastForecast">Uncut rock · bonus expedition</small></button>
+<p id="trailheadHint" class="muted trailheadsHint">Choose a trailhead before drilling. The east shaft may need a better rig or a detour.</p>
+</section><canvas id="world" tabindex="-1" width="600" height="480" aria-label="Side view of mining site"></canvas><div class="drillDock" id="drillDock"><div class="controls drillControls" aria-label="Drill controls"><button data-dir="-1,0">◀ Left</button><button data-dir="0,1">▼ Drill</button><button data-dir="1,0">Right ▶</button><button data-dir="0,-1">▲ Up</button><button id="scan">Scan</button><button id="return">Return to base</button></div><p id="cargoNotice" class="cargoNotice" role="status" aria-atomic="true"></p><p class="muted drillKeys">Arrows or WASD: Move and drill. Space: Scan. R: Return. 1 tile = 5 simulated m.</p></div></div><section id="workshop" class="workshop" hidden tabindex="-1" aria-labelledby="workshopTitle">
 <div class="galleryHead"><div><small class="gold">STENO INSTITUTE · SERVICE GARAGE</small><h2 id="workshopTitle">Rig Workshop</h2></div><button id="leaveWorkshop" type="button">Back to base</button></div>
 <section class="loadout" aria-labelledby="rigLoadoutTitle"><h3 id="rigLoadoutTitle">Choose a rig</h3><p class="muted">Equip a rig below. Switching is free at base. Each rig keeps its own upgrades.</p><div id="rigChoices" class="rigChoices" role="group" aria-label="Rig choices"></div><p id="rigStats" class="rigStats"></p></section><svg class="shopRig" id="shopRig" viewBox="0 0 640 212" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
 <defs><linearGradient id="chromaStripe"><stop stop-color="#78e4e1"/><stop offset=".5" stop-color="#c69cff"/><stop offset="1" stop-color="#ff9abe"/></linearGradient><linearGradient id="auroraStripe"><stop stop-color="#59edc1"/><stop offset=".52" stop-color="#6399ff"/><stop offset="1" stop-color="#ffc978"/></linearGradient><linearGradient id="garageWall" x2="0" y2="1"><stop stop-color="#34454c"/><stop offset="1" stop-color="#172125"/></linearGradient><pattern id="hazard" width="24" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path fill="#c59852" d="M0 0h12v16H0z"/><path fill="#242f34" d="M12 0h12v16H12z"/></pattern></defs>
@@ -81,7 +91,7 @@
 </details><div id="galleryFloor" class="galleryFloor" aria-label="Museum floor plan"></div>
 <div class="controls"><button id="galleryLeft">Move left</button><button id="galleryUp">Move up</button><button id="galleryDown">Move down</button><button id="galleryRight">Move right</button><button id="inspectCase">Inspect case</button></div>
 <p id="galleryPosition" class="muted" aria-live="polite"></p><div class="exhibitLabel" aria-live="polite"><b id="exhibitTitle">Exhibit label</b><p id="exhibitText">Inspect a case to read about the specimen and its evidence.</p></div><section class="specimenExchange" aria-labelledby="exchangeTitle"><h3 id="exchangeTitle">Specimen Exchange</h3><p>Keep the first of each specimen for the museum. Sell extras for research credits (RC).</p><div class="tradeControls"><label for="tradeSelect">Duplicates</label> <select id="tradeSelect"></select><button id="sellDuplicate">Sell duplicate</button></div><p class="tradeMeta" id="rangeNote">One specimen per pack. 15% Rare, 85% Common or Uncommon. If four packs in a row aren’t Rare, the next one is guaranteed Rare.</p><div class="packPrompt"><button id="openPack">Open specimen pack · 140 RC</button><span id="exchangeBalance"></span></div><p id="exchangeStatus" class="exchangeStatus" aria-live="polite"></p></section>
-</section></section><aside id="siderail"><div class="panel"><h2>Mission board</h2><label for="expedition">Expedition</label> <select id="expedition"></select><p id="expeditionBrief"></p><p id="canyonRoutes" class="muted" hidden><b>West seam:</b> From camp, go 3 tiles left and drill down to 35 m for a shallow fossil. <b>East pocket:</b> The ridge blocks crossing from 30 to 105 m. Cross at 25 m or shallower, or at 110 m or deeper. Scan before committing fuel.</p><p id="canyonOptional" class="muted" hidden></p><p id="mission"></p><button id="lab">Research lab</button><details id="campEvidence" class="campEvidence" hidden><summary>Quick field question (optional)</summary><p>These finds came from rock layers in the game’s undisturbed model. Select them from the older layer to the younger layer.</p><div class="campOptions" id="campOptions"></div><p id="campEvidenceFeedback" role="status"></p></details><p id="contract"></p><button id="claim">Claim survey contract</button><p id="permit"></p><p id="reserve" class="muted"></p></div><div class="panel"><h2>Workshop</h2><button id="enterWorkshop" type="button">Enter Rig Workshop</button><p class="muted" id="rigActive">Trail Rig equipped.</p><p class="muted">Switch rigs and upgrade gear in the Workshop.</p></div><div class="panel"><h2>Personal museum</h2><button id="curator">Enter Fossil Museum</button><p id="collection"></p></div><button id="newsite">New survey site</button> <button id="reset">Reset save</button></aside></div></main><div class="overlay" id="overlay" hidden><div class="dialog" id="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title"></div></div><script>
+</section></section><aside id="siderail"><div class="panel"><h2>Mission board</h2><label for="expedition">Expedition</label> <select id="expedition"></select><p id="expeditionBrief"></p><p id="canyonRoutes" class="muted" hidden><b>West seam:</b> Choose the west trailhead at camp to follow the lit survey tunnel to a shallow fossil at 35 m. <b>East pocket:</b> The ridge blocks crossing from 30 to 105 m. Cross at 25 m or shallower, or at 110 m or deeper. Scan before committing fuel.</p><p id="canyonOptional" class="muted" hidden></p><p id="mission"></p><button id="lab">Research lab</button><details id="campEvidence" class="campEvidence" hidden><summary>Quick field question (optional)</summary><p>These finds came from rock layers in the game’s undisturbed model. Select them from the older layer to the younger layer.</p><div class="campOptions" id="campOptions"></div><p id="campEvidenceFeedback" role="status"></p></details><p id="contract"></p><button id="claim">Claim survey contract</button><p id="permit"></p><p id="reserve" class="muted"></p></div><div class="panel"><h2>Workshop</h2><button id="enterWorkshop" type="button">Enter Rig Workshop</button><p class="muted" id="rigActive">Trail Rig equipped.</p><p class="muted">Switch rigs and upgrade gear in the Workshop.</p></div><div class="panel"><h2>Personal museum</h2><button id="curator">Enter Fossil Museum</button><p id="collection"></p></div><button id="newsite">New survey site</button> <button id="reset">Reset save</button></aside></div></main><div class="overlay" id="overlay" hidden><div class="dialog" id="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title"></div></div><script>
 'use strict';
 const $=id=>document.getElementById(id),cv=$('world'),ctx=cv.getContext('2d'),W=20,H=100,T=30;
 const catalog=[['Fern impression','🌿','Common',0,65],['Plant stem','🌱','Uncommon',0,100],['Ammonite','🐚','Common',1,85],['Belemnite','◆','Rare',1,160],['Trilobite','◉','Common',2,110],['Brachiopod','◈','Uncommon',2,145],['Crinoid fragment','✳','Rare',3,200],['Stromatolite','◎','Rare',3,240],['Petrified wood','▰','Common',0,70],['Ginkgo leaf impression','❧','Uncommon',0,125],['Petrified conifer cone','◆','Rare',1,185]];
@@ -808,7 +818,7 @@ function generateForest(){
 }
 function generate(){clearSurvey();site++;if(inForest()){grid=generateForest();return}grid=Array.from({length:H},(_,r)=>Array.from({length:W},(_,c)=>{let l=layer(r);if(r===0)return{open:true};let ids=catalog.slice(0,8).map((v,i)=>v[3]===l?i:-1).filter(i=>i>=0);let f=Math.random()<.12?ids[Math.random()<.76?0:Math.min(1,ids.length-1)]:-1;return{open:false,hard:1+l+(Math.random()<.16?2:0),f}}));for(let r of [4,12,23,40])grid[r][10].f=layer(r)*2;if(state.expedition===0&&state.runs===0){grid[2][8].f=0;grid[4][13].f=1}if(state.expedition===1){
  for(let r=canyonRidge.top;r<=canyonRidge.bottom;r++)grid[r][canyonRidge.x]={open:false,blocked:true,hard:1,f:-1};
- for(let r=1;r<=canyonWest.y;r++)grid[r][canyonWest.x]={open:false,hard:.7,f:r===canyonWest.y?canyonWest.fossil:-1};
+ for(let r=1;r<=canyonWest.y;r++)grid[r][canyonWest.x]={open:r<canyonWest.y,hard:.7,f:r===canyonWest.y?canyonWest.fossil:-1,surveyTunnel:true};
  for(let r=6;r<=canyonRidge.bottom;r++)grid[r][canyonPocket.x].hard=Math.max(4,grid[r][canyonPocket.x].hard);
  if(!state.canyonBonus){const pocket=grid[canyonPocket.y][canyonPocket.x];pocket.f=canyonPocket.fossil;pocket.deepSurvey=true;}
 }}
@@ -859,7 +869,26 @@ function renderCampEvidence(){
  }));
  panel.ontoggle=()=>{if(state.campEvidenceDone&&!panel.open)panel.hidden=true;};
 }
-function refresh(){renderCampEvidence();const picker=$('expedition');const unlocked=expeditions.map((e,i)=>canLaunch(i)?'1':'0').join('');
+function renderTrailheads(){
+ const board=$('trailheads'),show=state.expedition===1&&y===0&&cargo.length===0;
+ board.hidden=!show;if(!show)return;
+ const format=(spec)=>fuelText(Math.ceil((spec.total-1e-8)*10)/10);
+ const west=surveyEstimate(canyonWest.x,0,canyonWest.x,canyonWest.y,true);
+ const east=surveyEstimate(canyonPocket.x,0,canyonPocket.x,canyonPocket.y,true);
+ $('westForecast').textContent='Open tunnel · 35 m · '+format(west)+' fuel round trip';
+ $('eastForecast').textContent=state.canyonBonus?'Bonus already banked · 135 m':east.blocked?'135 m · limited by cargo on direct path':'Hard rock · 135 m · '+format(east)+' fuel direct'+(east.total>fuel?' (over budget)':'');
+ $('westTrail').setAttribute('aria-pressed',String(x===canyonWest.x));
+ $('eastTrail').setAttribute('aria-pressed',String(x===canyonPocket.x));
+}
+function lineUpTrail(col){
+ if(welcomeOpen||paused||inMuseum||inWorkshop||state.expedition!==1||y!==0||cargo.length)return;
+ keys.clear();x=col;clearSurvey();refresh();
+ say(col===canyonWest.x?'West Survey Tunnel: follow the lit passage to a fossil at 35 m.':'East Hard Rock Shaft: scan first. If the direct route costs too much, use the lower crossing from camp.');
+ $('world').focus({preventScroll:true});
+}
+$('westTrail').onclick=()=>lineUpTrail(canyonWest.x);
+$('eastTrail').onclick=()=>lineUpTrail(canyonPocket.x);
+function refresh(){renderCampEvidence();renderTrailheads();const picker=$('expedition');const unlocked=expeditions.map((e,i)=>canLaunch(i)?'1':'0').join('');
 if(picker.dataset.unlocked!==unlocked){picker.replaceChildren(...expeditions.map((e,i)=>{const option=document.createElement('option');option.value=i;option.textContent=e.title+(canLaunch(i)?'':(i===FOREST?' (earn the deep survey permit)':' (locked)'));option.disabled=!canLaunch(i);return option}));picker.dataset.unlocked=unlocked}
 picker.value=state.expedition;picker.disabled=y!==0||cargo.length>0;$('expeditionBrief').textContent=selected().brief;
 $('canyonRoutes').hidden=state.expedition!==1;
@@ -1212,6 +1241,10 @@ function draw(now){
   for(let r=first;r<bottom;r++)for(let c=firstCol;c<lastCol;c++){
     const t=grid[r][c],l=layer(r),px=c*T,py=r*T-cam;
     if(r===0){ctx.fillStyle=inForest()?'#8a5a42':'#626557';ctx.fillRect(px,py,T,T);ctx.fillStyle=inForest()?'#d7a872':'#9c976b';ctx.fillRect(px,py,T,4);ctx.fillStyle=inForest()?'#674638':'#414a43';ctx.fillRect(px,py+25,T,5);
+      if(state.expedition===1&&(c===canyonWest.x||c===canyonPocket.x)){
+        const west=c===canyonWest.x;ctx.fillStyle=west?'#b7e5ad':'#f0b275';ctx.fillRect(px+1,py-12,28,12);
+        ctx.fillStyle='#152725';ctx.font='bold 8px system-ui';ctx.fillText(west?'WEST':'EAST',px+4,py-3);
+      }
       if(inForest()&&t.exposed&&!t.open){ctx.fillStyle='#5f3829';ctx.beginPath();ctx.ellipse(px+15,py+14,13,9,.28,0,Math.PI*2);ctx.fill();paintFossil(ctx,8,px+15,py+14,34)}continue}
     if(t.open){
       const [,,light,,wall]=strataPaint[l];ctx.fillStyle='#212b2d';ctx.fillRect(px,py,T,T);
@@ -1221,6 +1254,10 @@ function draw(now){
       if(!grid[r][c-1]?.open)ctx.fillRect(px,py,3,T);
       if(!grid[r][c+1]?.open)ctx.fillRect(px+27,py,3,T);
       if(!grid[r+1]?.[c]?.open)ctx.fillRect(px,py+27,T,3);
+      if(t.surveyTunnel){
+        ctx.strokeStyle='#9ac896';ctx.lineWidth=2;ctx.strokeRect(px+2,py+1,26,28);
+        ctx.fillStyle='#e8dc97';ctx.fillRect(px+4,py+4,4,4);ctx.fillRect(px+22,py+4,4,4);
+      }
     }else{
       ctx.drawImage(rockTile(l,(r*7+c*13)%12,t.hard>l+1),px,py);
       if(t.blocked){
