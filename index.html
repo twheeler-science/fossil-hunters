@@ -781,6 +781,20 @@ function renderPaintCollection(paintId,rig){
    return card;
  }));
 }
+function explainUpgradePermit(name,nextLevel,cost){
+ if(!inWorkshop||paused||state.master)return;
+ const count=new Set(state.layers.filter(l=>Number.isInteger(l)&&l>=0&&l<3)).size;
+ const ready=count===3;
+ const next=ready?'You’ve documented all three. Open the Research Lab, finish the guided questions, and pass the independent field check.':'Bring a fossil back from each of three different layers (A, B, and C). Then finish the Research Lab questions and pass the independent field check.';
+ dialog(name+' · level '+nextLevel,
+   '<strong>Required: Deep Survey Permit.</strong> You’ve documented '+count+' of 3 layers. '+next+'<br><br>This upgrade costs '+cost+' RC after you unlock it. Nothing is charged now.',
+   [[ready?'Open Research Lab':'Back to mine',()=>{
+      close();closeWorkshop();
+      if(ready){lab();return}
+      say('Deep Survey Permit: '+count+'/3 layers documented. Bring back a fossil from each of layers A, B, and C.');
+      $('world').focus();
+   }],['Stay in Workshop',close]]);
+}
 function renderWorkshop(focusKey){
  renderRigLoadout();
  $('upgradeRigName').textContent=activeRig().name+' upgrades';
@@ -793,12 +807,19 @@ function renderWorkshop(focusKey){
    const info=document.createElement('div'),title=document.createElement('b'),detail=document.createElement('small');
    title.textContent=name+' · '+(level+1);detail.textContent=desc;
    info.append(title,document.createElement('br'),detail);
+   if(locked&&!max){
+     const requirement=document.createElement('small');requirement.className='gold';
+     requirement.textContent='Deep Survey Permit required · '+cost+' RC after unlock';
+     info.append(document.createElement('br'),requirement);
+   }
    const button=document.createElement('button');button.id='upgrade-'+key;
-   button.textContent=max?'Max':locked?'Permit needed':cost+' RC';
-   button.setAttribute('aria-label',name+': '+(max?'max level':locked?'deep survey permit needed':'upgrade for '+cost+' RC'));
-   button.disabled=max||locked||state.bank<cost;
+   button.textContent=max?'Max':locked?'How to unlock':cost+' RC';
+   button.setAttribute('aria-label',name+': '+(max?'max level':locked?'how to unlock':'upgrade for '+cost+' RC'));
+   button.disabled=max||(!locked&&state.bank<cost);
    button.onclick=()=>{
-     if(!inWorkshop||paused||y!==0||cargo.length||state[key]!==level||state.bank<cost||max||locked)return;
+     if(!inWorkshop||paused||y!==0||cargo.length||state[key]!==level||max)return;
+     if(locked){explainUpgradePermit(name,level+2,cost);return}
+     if(state.bank<cost)return;
      state.bank-=cost;state[key]++;fuel=maxFuel();save();refresh();
      $('workshopStatus').textContent=name+' upgraded to level '+(state[key]+1)+'.';
      renderWorkshop(key);playEffect('research');
