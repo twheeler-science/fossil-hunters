@@ -40,7 +40,10 @@
 @media(max-width:430px){.welcomeActions button{flex:1}.welcomeNote img{width:52px;height:52px}}
 .trailheads{margin:6px 0;display:grid;grid-template-columns:1fr 1fr;gap:6px}.trailheads[hidden]{display:none}
 .trailhead{display:flex;flex-direction:column;align-items:flex-start;text-align:left;min-height:52px;margin:0;padding:6px 10px;line-height:1.22;border-width:1px;border-left-width:4px}
-.trailhead small{font-size:.79rem;margin-top:3px}.trailhead.west{color:#e0f5df;border-color:#91d8a0;background:#253d36}.trailhead.east{color:#fff0d9;border-color:#e8a865;background:#493528}
+.trailhead small{font-size:.79rem;margin-top:3px}
+.trailhead.west{color:#f8fff5;border-color:#42f4d5;background:linear-gradient(150deg,#16404a,#10272c);border-bottom-color:#ffe06e}
+.trailhead.east{color:#fff4f2;border-color:#ff776d;background:linear-gradient(150deg,#482864,#251d39);border-bottom-color:#c980ff}
+.trailhead.west b{color:#ffe06e}.trailhead.east b{color:#ffa398}
 .trailhead[aria-pressed=true]{outline:2px solid #f5e7b5;outline-offset:-3px}
 .trailheadsHint{grid-column:1/-1;margin:0;font-size:.78rem}
 </style><section class="welcome" id="welcomeScreen" aria-labelledby="welcomeTitle">
@@ -1242,8 +1245,10 @@ function draw(now){
     const t=grid[r][c],l=layer(r),px=c*T,py=r*T-cam;
     if(r===0){ctx.fillStyle=inForest()?'#8a5a42':'#626557';ctx.fillRect(px,py,T,T);ctx.fillStyle=inForest()?'#d7a872':'#9c976b';ctx.fillRect(px,py,T,4);ctx.fillStyle=inForest()?'#674638':'#414a43';ctx.fillRect(px,py+25,T,5);
       if(state.expedition===1&&(c===canyonWest.x||c===canyonPocket.x)){
-        const west=c===canyonWest.x;ctx.fillStyle=west?'#b7e5ad':'#f0b275';ctx.fillRect(px+1,py-12,28,12);
-        ctx.fillStyle='#152725';ctx.font='bold 8px system-ui';ctx.fillText(west?'WEST':'EAST',px+4,py-3);
+        const west=c===canyonWest.x;
+        ctx.fillStyle=west?'#42f4d5':'#ff776d';ctx.fillRect(px+1,py-15,28,15);
+        ctx.fillStyle=west?'#ffe06e':'#c980ff';ctx.fillRect(px+1,py-16,28,2);ctx.fillRect(px+2,py+6,3,18);ctx.fillRect(px+25,py+6,3,18);
+        ctx.fillStyle='#20132b';ctx.font='bold 8px system-ui';ctx.fillText(west?'WEST':'EAST',px+4,py-5);
       }
       if(inForest()&&t.exposed&&!t.open){ctx.fillStyle='#5f3829';ctx.beginPath();ctx.ellipse(px+15,py+14,13,9,.28,0,Math.PI*2);ctx.fill();paintFossil(ctx,8,px+15,py+14,34)}continue}
     if(t.open){
@@ -1255,8 +1260,14 @@ function draw(now){
       if(!grid[r][c+1]?.open)ctx.fillRect(px+27,py,3,T);
       if(!grid[r+1]?.[c]?.open)ctx.fillRect(px,py+27,T,3);
       if(t.surveyTunnel){
-        ctx.strokeStyle='#9ac896';ctx.lineWidth=2;ctx.strokeRect(px+2,py+1,26,28);
-        ctx.fillStyle='#e8dc97';ctx.fillRect(px+4,py+4,4,4);ctx.fillRect(px+22,py+4,4,4);
+        ctx.fillStyle='#153d43';ctx.fillRect(px+3,py,24,T);
+        ctx.fillStyle='#42f4d5';ctx.fillRect(px+2,py,2,T);ctx.fillRect(px+26,py,2,T);
+        ctx.fillStyle='#ffe06e';ctx.fillRect(px+5,py+5,5,3);ctx.fillRect(px+20,py+5,5,3);
+        ctx.fillStyle='#30948b';ctx.fillRect(px+7,py+22,16,1);
+        ctx.fillStyle='#ffe06e';ctx.fillRect(px+14,py+18,2,5);ctx.fillRect(px+12,py+20,6,2);
+      }else if(state.expedition===1&&c===canyonPocket.x&&r<=canyonPocket.y){
+        ctx.fillStyle='#633f84';ctx.fillRect(px+2,py,4,T);ctx.fillRect(px+24,py,4,T);
+        ctx.fillStyle='#ff776d';ctx.fillRect(px+4,py+6,3,3);ctx.fillRect(px+23,py+22,3,3);
       }
     }else{
       ctx.drawImage(rockTile(l,(r*7+c*13)%12,t.hard>l+1),px,py);
@@ -1266,7 +1277,13 @@ function draw(now){
         for(let i=0;i<3;i++){ctx.beginPath();ctx.moveTo(px+3,py+8+i*8);ctx.lineTo(px+26,py+2+i*8);ctx.stroke()}
         ctx.strokeStyle='#ebe0b2';ctx.strokeRect(px+1,py+1,T-2,T-2);
       }else if(state.expedition===1&&c===canyonWest.x&&r<=canyonWest.y){
-        ctx.fillStyle='#d8bd745c';ctx.fillRect(px+4,py,T-8,T);
+        ctx.fillStyle='#42f4d557';ctx.fillRect(px+4,py,T-8,T);
+        ctx.fillStyle='#ffe06e';ctx.fillRect(px+4,py+3,5,3);ctx.fillRect(px+21,py+3,5,3);
+      }else if(state.expedition===1&&c===canyonPocket.x&&r<=canyonPocket.y){
+        ctx.fillStyle='#542c7b80';ctx.fillRect(px+2,py,26,T);
+        ctx.fillStyle='#c980ff';ctx.fillRect(px+2,py,2,T);ctx.fillRect(px+26,py,2,T);
+        ctx.strokeStyle='#ff776d';ctx.lineWidth=1.5;
+        ctx.beginPath();ctx.moveTo(px+5,py+10);ctx.lineTo(px+9,py+14);ctx.lineTo(px+5,py+18);ctx.moveTo(px+25,py+10);ctx.lineTo(px+21,py+14);ctx.lineTo(px+25,py+18);ctx.stroke();
       }
       if(t.f>=0&&(now<scanUntil&&Math.hypot(c-x,r-y)<=surveyRange()||Math.hypot(c-x,r-y)<2.3)){
         ctx.fillStyle='#413634';ctx.fillRect(px+4,py+4,22,22);
