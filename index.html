@@ -8,6 +8,7 @@
 
 .workshop{border:2px solid #86764f;border-radius:12px;background:#202a2b;padding:14px}.shopRig{display:block;width:100%;height:auto;margin:12px 0;border:1px solid #706342;border-radius:8px;background:#18252b}.shopRig .fitted{opacity:0}.shopRig[data-drill="true"] .rigDrill,.shopRig[data-tank="true"] .rigTank,.shopRig[data-hold="true"] .rigRack,.shopRig[data-scanner="true"] .rigScanner{opacity:1}.garageUpgrades{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.garageUpgrades .item{min-width:0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:5px 12px;padding:10px;border:1px solid #617271;border-radius:8px;background:#273738}.garageUpgrades button,.workshop button{min-height:44px}.garageUpgrades button:disabled{opacity:.72}.garageUpgrades button:focus-visible,.workshop button:focus-visible{outline:2px solid #ffe0a0;outline-offset:2px}.garageTag{color:#f1d9a2;font-size:14px}.garageStatus{min-height:1.5em}@media(max-width:525px){.garageUpgrades{grid-template-columns:1fr}}
 .drillHud{position:sticky;top:0;z-index:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:6px;background:#101b22;border:1px solid #58757c;border-radius:9px 9px 0 0;box-shadow:0 4px 10px #101b2277;font-variant-numeric:tabular-nums}.hudGauge{display:flex;min-width:0;flex-direction:column;gap:2px;padding:6px 8px;background:#192d35;border:1px solid #314d56;border-radius:6px}.hudLabel{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#b6cdd1}.hudGauge b{font:700 clamp(16px,3vw,25px)/1.1 ui-monospace,SFMono-Regular,Consolas,monospace;color:#dbf0ed;white-space:nowrap}.hudMeter{position:relative;height:7px;margin:3px 0;background:#0a161d;border-radius:3px;overflow:hidden}.hudFill{display:block;height:100%;background:#61c4b3}.hudReserveMark{position:absolute;top:0;bottom:0;border-left:2px solid #ffefd0;pointer-events:none}.hudHint{font-size:12px;line-height:1.3;color:#bccece;min-height:2.6em}.hudGauge[data-warning="true"]{border-color:#c29657}.hudGauge[data-warning="true"] .hudFill{background:#ffc778}.hudGauge[data-warning="true"] .hudHint{color:#ffe0a0;font-weight:700}.hudGauge[data-warning="danger"]{border-color:#e38e7e}.hudGauge[data-warning="danger"] .hudFill{background:#f29e89}.hudGauge[data-warning="danger"] .hudHint{color:#ffd1c8;font-weight:700}#mineScene canvas{border-radius:0 0 8px 8px}.stats{gap:8px}.stats div{padding:6px 10px}.stats b{font-size:18px}@media(max-width:410px){.hudGauge{padding:5px}.drillHud{gap:3px;padding:4px}}
+.outcropDialog{width:min(680px,100%)}.outcropFigure{margin:10px 0;padding:10px;background:#152730;border:1px solid #6c8384;border-radius:9px}.outcropFigure figcaption{color:#ffe1a7;font-weight:700;margin-bottom:8px}.outcropSites{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.outcropSite h3{margin:0 0 5px;font-size:15px;color:#cfebec}.outcropBed{position:relative;display:grid;grid-template-columns:34px minmax(0,1fr);align-items:center;gap:7px;min-height:57px;padding:6px;border:1px solid #9c9e8b;background-color:#4a554e;color:#fff9eb;line-height:1.25}.outcropBed.shale{background-image:repeating-linear-gradient(168deg,#4b555d 0 5px,#38444b 5px 8px)}.outcropBed.lime{background-image:radial-gradient(#89938b 1px,transparent 1.4px);background-size:8px 7px;background-color:#3c4a48}.outcropBed.sand{background-image:repeating-linear-gradient(0deg,#785f46 0 6px,#6c523d 6px 10px)}.outcropBed.target{outline:2px solid #ffd484;outline-offset:-2px}.outcropBed b{font-size:14px}.outcropId{display:block;color:#ffdd9e;font-size:12px}.outcropBed small{display:block;color:#fff7df;line-height:1.3}.outcropIcon{width:32px;height:32px;color:#ffe2a6;display:block}.outcropCaption{display:block;margin:8px 0 0;color:#c4dddc;font-size:12px}.outcropDialog button:focus-visible{outline:2px solid #ffe1a7;outline-offset:2px}@media(max-width:420px){.outcropDialog{padding:12px}.outcropFigure{padding:7px}.outcropSites{gap:5px}.outcropBed{gap:4px;min-height:78px;grid-template-columns:19px minmax(0,1fr);padding:4px}.outcropIcon{width:18px;height:22px}.outcropBed b{font-size:12px}}
 </style><main><header><div><small>STENO INSTITUTE • FIELD OPERATIONS</small><h1>FOSSIL HUNTERS</h1><small>Deep Earth · Museum development preview</small></div><div><button id="sound" type="button">Sound Effects: on</button> <label>Effects volume <input id="effectsVolume" type="range" min="0" max="100" value="34"></label> <button id="voice">Voice: off</button> <label>Voice volume <input id="volume" type="range" min="0" max="100" value="75"></label> <button id="music" type="button">Music: on</button> <label>Music volume <input id="musicVolume" type="range" min="0" max="100" value="28"></label></div></header><div class="stats"><div>Research credits<b id="bank"></b></div><div>Best depth<b id="best"></b></div></div><div class="layout"><section><div id="mineScene"><section class="drillHud" aria-label="Drill dashboard">
 <div class="hudGauge"><span class="hudLabel">Depth</span><b id="depth"></b><span class="hudHint" id="hudLayer"></span></div>
 <div class="hudGauge" id="fuelGauge"><span class="hudLabel">Fuel</span><b id="fuel"></b><span class="hudMeter" aria-hidden="true"><i class="hudFill" id="fuelbar"></i><i class="hudReserveMark" id="hudReserveMark" hidden></i></span><span class="hudHint" id="hudFuelNote"></span></div>
@@ -43,11 +44,33 @@ let state={bank:0,best:0,drill:0,tank:0,hold:0,scanner:0,museum:{},layers:[],mas
 let grid=[],x=10,y=0,fuel=0,cargo=[],particles=[],scanUntil=0,last=0,keys=new Set(),sound=true,audio,paused=false,feedback='',site=0;
 const maxFuel=()=>100+state.tank*35,cap=()=>5+state.hold*3,layer=r=>r<1?-1:r<9?0:r<20?1:r<36?2:3;
 function save(){try{localStorage.setItem('fh-deep-v03',JSON.stringify(state))}catch(e){}}
+const outcropData=[
+  ['West outcrop',[
+    ['W1','Striped sandstone','sand','No fossil noted','none'],
+    ['W2','Dark limestone','lime','Crinoid fragments','crinoid'],
+    ['W3','Gray shale','shale','No fossil noted','none']]],
+  ['East outcrop',[
+    ['E1','Gray shale','shale','Crinoid fragments','crinoid'],
+    ['E2','Dark limestone','lime','Brachiopod shell','shell'],
+    ['E3','Dark limestone','lime','Crinoid fragments','crinoid']]]
+];
+const fossilGlyphs={
+  none:'<path d="M7 16h18" stroke="currentColor" stroke-width="2"/>',
+  crinoid:'<g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="7"/><circle cx="22" cy="22" r="6"/><path d="m12 8 1 3 3 0-2 2 1 3-3-2-3 2 1-3-2-2h3zm10 11v6m-3-3h6"/></g>',
+  shell:'<path d="M16 27C5 25 4 18 6 12c3-7 17-8 20 0 2 6 1 13-10 15Zm0-1V8m0 18-6-14m6 14 6-14" fill="none" stroke="currentColor" stroke-width="1.8"/>'
+};
+function canyonOutcrops(){
+ return '<figure class="outcropFigure"><figcaption>Canyon survey: find the best match for West layer W2.</figcaption><div class="outcropSites">'+outcropData.map(([title,beds])=>
+   '<div class="outcropSite"><h3>'+title+'</h3>'+beds.map(([id,rock,pattern,fossil,icon])=>
+   '<div class="outcropBed '+pattern+(id==='W2'?' target':'')+'"><svg class="outcropIcon" viewBox="0 0 32 32" aria-hidden="true">'+fossilGlyphs[icon]+'</svg><div><span class="outcropId">'+id+(id==='W2'?' · Target':'')+'</span><b>'+rock+'</b><small>'+fossil+'</small></div></div>').join('')+'</div>').join('')+
+   '</div><small class="outcropCaption">Fictional outcrops for practice. Compare the rock and the fossil, not the layers’ height on the screen.</small></figure>';
+}
 const expeditions=[
   {title:"01 · First Descent",brief:"Recover specimens from three distinct strata, then reconstruct their relative ages."},
   {title:"02 · Across the Canyon",brief:"Safely bank a new field specimen, then use rock and fossil clues to match layers across two sites.",check:[
     {q:"Site A has striped sandstone with shell X. Site B has striped sandstone with shell X and gray shale with shell Y. Which layer is the better match for Site A?",a:["Gray shale with shell Y","Striped sandstone with shell X","Neither layer"],correct:1,why:"The striped sandstone matches both the rock type and the fossil."},
-    {q:"Two cliffs both contain gray shale. One shale layer contains shell Z. The other cliff has two gray shale layers, and just one contains shell Z. What clue helps you choose between them?",a:["The shell type","The word shale by itself","The height of the cliff"],correct:0,why:"Rock type alone cannot distinguish the two shale layers. The shared fossil adds evidence."}]},
+    {q:"Which East layer is the best match for W2?",visual:true,a:["E1","E2","E3"],correct:2,why:"Look for a layer that matches both clues in W2. A matching fossil in a different rock, or matching rock with a different fossil, gives only one of the two clues."},
+    {q:"Which evidence makes this the strongest match?",visual:true,a:["Both layers are at the same height.","The rocks have the same name, so their fossils do not matter.","Both layers are dark limestone and contain crinoid fragments."],correct:2,why:"Name both observations: the rock type and the fossil. Together they support the best match; they do not tell us an exact age in years."}]},
   {title:"03 · Between the Marks",brief:"Safely bank a new field specimen, then use a timeline scale to find how much time passed between events.",check:[
     {q:"On a scale model, 1 inch represents 10 million years. Fossil A is at the 2-inch mark and Fossil B is at the 5-inch mark. How much time separates the two fossils?",a:["20 million years","50 million years","30 million years"],correct:2,why:"Subtract the positions first: 5 − 2 = 3 inches. At 10 million years per inch, that is 30 million years."},
     {q:"A second model uses 5 million years per inch. Two events are marked at 1 inch and 5 inches. How much time passed between them?",a:["20 million years","25 million years","5 million years"],correct:0,why:"The marks are 4 inches apart. Multiply 4 by 5 million years."}]}
@@ -71,11 +94,12 @@ function expeditionLab(stage=0){
     dialog("Expedition complete","New evidence recorded. +180 RC.",[["Return to mission board",close]]);
     return;
   }
-  dialog(exp.title+" · Field check "+(stage+1)+"/"+exp.check.length,q.q,q.a.map((a,i)=>[a,()=>{
+  const heading=state.expedition===1?(stage===0?'Across the Canyon · Practice example':'Rock-Layer Mystery · '+stage+'/2'):exp.title+" · Field check "+(stage+1)+"/"+exp.check.length;
+  dialog(heading,q.q,q.a.map((a,i)=>[a,()=>{
     if(i===q.correct){if(stage===0)say('Your reasoning matches the evidence.','insight');expeditionLab(stage+1);return}
     say('Take another look before retrying.','retry');
     dialog("Review the evidence",q.why,[["Retry field check",()=>expeditionLab(0)],["Return to base",close]]);
-  }]).concat([["Leave lab",close]]));
+  }]).concat([["Leave lab",close]]),q.visual?canyonOutcrops():'');
 }
 const privateMedia = null; // PRIVATE_MEDIA_INSERTION_POINT
 const voiceAvailable=Boolean(privateMedia?.clips?.length);
@@ -433,7 +457,7 @@ function refresh(){const picker=$('expedition');const unlocked=expeditions.map((
 if(picker.dataset.unlocked!==unlocked){picker.replaceChildren(...expeditions.map((e,i)=>{const option=document.createElement('option');option.value=i;option.textContent=e.title+(canLaunch(i)?'':' (locked)');option.disabled=!canLaunch(i);return option}));picker.dataset.unlocked=unlocked}
 picker.value=state.expedition;picker.disabled=y!==0||cargo.length>0;$('expeditionBrief').textContent=selected().brief;$('reserve').textContent=y===0?'Return fuel: 0':'Return fuel: '+Math.ceil(reserve())+(fuel<reserve()?' · Extraction needed':'');
 $('contract').textContent='Survey contract: complete '+(state.contracts+1)*2+' safe expeditions with specimens ('+state.safeRuns+' completed). Reward: 120 RC.';$('claim').disabled=y!==0||state.safeRuns<(state.contracts+1)*2;$('permit').textContent=state.master?'Deep survey permit granted. Advanced upgrades available.':'Research unlocks deeper access and advanced equipment.';renderDrillHud();$('bank').textContent=state.bank+' RC';$('best').textContent=state.best+' m';$('mission').textContent=state.master?'✓ Mastery verified · Field Assistant':state.layers.length+'/3 strata documented';if(state.expedition>0)$('mission').textContent=state.completed.includes(state.expedition)?'✓ Expedition complete' :expeditionEvidence()?'Specimen banked. Field check ready.':'Bank at least one specimen on a safe return.';
-$('lab').textContent=state.expedition===0?'Research lab':'Field check';$('lab').disabled=y!==0||(state.expedition===0?state.layers.length<3||state.master:!expeditionEvidence()||state.completed.includes(state.expedition));$('collection').textContent=countUnique()+' / '+catalog.length+' specimen types · '+state.runs+' expeditions';$('curator').disabled=y!==0||cargo.length>0;$('enterWorkshop').disabled=y!==0||cargo.length>0;}
+$('lab').textContent=state.expedition===0?'Research lab':state.expedition===1?'Rock-Layer Mystery':'Field check';$('lab').disabled=y!==0||(state.expedition===0?state.layers.length<3||state.master:!expeditionEvidence()||state.completed.includes(state.expedition));$('collection').textContent=countUnique()+' / '+catalog.length+' specimen types · '+state.runs+' expeditions';$('curator').disabled=y!==0||cargo.length>0;$('enterWorkshop').disabled=y!==0||cargo.length>0;}
 const upgrades=[
  ['drill','Drill power',180,'Use less fuel when drilling through rock.'],
  ['tank','Fuel tank',150,'Carry 35 more units of fuel.'],
@@ -650,7 +674,7 @@ function draw(now){
 
 }
 function frame(now){tickMusic();if(now-last>110){let dirs=[['ArrowDown','s',0,1],['ArrowLeft','a',-1,0],['ArrowRight','d',1,0],['ArrowUp','w',0,-1]];for(let [a,b,dx,dy] of dirs)if(keys.has(a)||keys.has(b)){move(dx,dy);last=now;break}}draw(now);requestAnimationFrame(frame)}
-function dialog(title,body,options){paused=true;keys.clear();$('overlay').hidden=false;let d=$('dialog');d.className='dialog';d.innerHTML='<h2 id="dialog-title">'+title+'</h2><p>'+body+'</p>';const caption=document.createElement('p');caption.className='dialogCaption gold';caption.textContent=performance.now()-lastVoice<2900?$('caption').textContent:'';for(let [label,fn] of options){let b=document.createElement('button');b.textContent=label;b.onclick=fn;d.append(b)}d.append(caption)}
+function dialog(title,body,options,visual=""){paused=true;keys.clear();$('overlay').hidden=false;let d=$('dialog');d.className=visual?'dialog outcropDialog':'dialog';d.innerHTML='<h2 id="dialog-title" tabindex="-1">'+title+'</h2><p>'+body+'</p>'+visual;const caption=document.createElement('p');caption.className='dialogCaption gold';caption.textContent=performance.now()-lastVoice<2900?$('caption').textContent:'';for(let [label,fn] of options){let b=document.createElement('button');b.textContent=label;b.onclick=fn;d.append(b)}d.append(caption);if(visual){d.scrollTop=0;$('dialog-title')?.focus({preventScroll:true})}}
 function close(){paused=false;$('overlay').hidden=true}
 const investigations=[
 {q:'In your undisturbed survey, stratum A is above B, and B is above C. Which formed first?',a:['A','B','C'],correct:2,why:'In an undisturbed sedimentary sequence, lower layers were deposited first.'},
