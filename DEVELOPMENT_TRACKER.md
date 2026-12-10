@@ -1,5 +1,11 @@
 # Fossil Hunters development tracker
 
+## Petrified Forest (Dec. 10, private teacher preview)
+
+- A fourth, optional area unlocks with the Deep Survey Permit. First Descent and the existing Canyon-to-Timeline unlock order are unchanged. Surface wood rewards lateral travel; shallow forest beds have ginkgo impressions and a concealed conifer cone. New surveys vary placements. A safe return with a cone earns a one-time +100 RC.
+- Three new field-only specimen IDs, each with an embedded real specimen photo and individual credit. The original eight cases and pack pool are unchanged; the new fossils fill a separate museum wing. The area is fictional and reminds players to leave real park fossils in place. Its short field check asks what preserved ring patterns support, not for an exact age.
+- Keyboard and touch Chromium passed the existing research unlock, randomized forest generation, surface scan and collection, rarity discovery, bonus once, museum wing, old collection, and reload. Original photo, Steno plaque, and rig regressions passed. Code `db2994b`, test `c5316b9`. Private deployment `appgdep_6b1ada4cdedc8191a294226c29d5b9cf`; student game and Classroom unchanged. School-managed Chromebook verification remains pending.
+
 ## Real fossil specimen photos (Dec. 10, private teacher preview)
 
 - Discovery cards now show eight distinct real specimen photos, labeled as examples, with source, license, alt text, and resize attribution. Images are embedded (about 305 KB additional HTML); no school network request is needed to view them. Facts, game rarity, narration, and quick notices for routine duplicates are unchanged.
