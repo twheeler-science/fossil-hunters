@@ -1,5 +1,10 @@
 # Fossil Hunters development tracker
 
+## Steno Institute welcome screen (Dec. 10, private teacher preview)
+
+- An accessible welcome screen shows the approved brown-hat portrait when the private media is packed, the mission and a brief first assignment. Returning players see Continue Expedition and keep saved progress. The web browser stays silent on load; an optional button plays an original introduction, which transitions to the existing mine cue on entry.
+- Exact packed build passed Chromium desktop/phone sizes, keyboard and touch entry, approved portrait decoding, silence before interaction, live music/pause and transition, first dig and saved-progress/mute regression. Code `fa28671`, test `5905989`, private deployment `appgdep_6b1b18d663cc8191b9906121e972be47`. Public main and Classroom unchanged; physical iPhone and managed Chromebook still unverified.
+
 ## Single-step touch drilling (Dec. 10, private teacher preview)
 
 - Reproduced a single touch held for 850 ms moving 20 m before release. Touch movement is now one tile on press, never held repeat; keyboard and fine-pointer mouse still support repeat. No changes to mining cost or progression.
