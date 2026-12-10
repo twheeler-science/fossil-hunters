@@ -13,6 +13,11 @@
 - Chromium passed `tests/test-gallery.py` at 1366 px and 414 px using the original media; passed the three-expedition regression and existing Node smoke tests. Managed school Chromebook not independently verified. Public v0.3 and its Classroom link were left unchanged.
 - Preserve the existing live one-time v0.2 save-migration logic when packaging the next authorized public update.
 
+## Default voice and area soundtracks (private preview)
+
+- Recorded voice starts enabled on a new profile and starts on the first drill interaction; a chosen mute persists locally. Music has original instrumental loops for base camp, the mine, research, and the museum. Independent mute and volume persist; music lowers while a voice clip plays. No soundtrack assets are downloaded.
+- Headless Chromium verified all four music states, default voice on first drill, volume, mute/reload, voice-over-music, and gallery behavior at 1366 and 414 px. Public v0.3 was not changed.
+
 ## v0.3 development record (historical)
 
 
