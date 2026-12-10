@@ -1,5 +1,10 @@
 # Fossil Hunters development tracker
 
+## Area soundtracks (Dec. 10, private teacher preview)
+
+- Four original lo-fi arrangements distinguish First Descent, Across the Canyon, Between the Marks and Petrified Forest. The museum has a percussion-free chamber waltz; the garage has bass, shuffled drums and metallic accents. Research has its own subdued cue. All are synthesized locally with no soundtrack downloads or licensing dependencies.
+- Verified live Chromium playback and transitions on desktop and phone widths, actual narration ducking and recovery, independent effects and music switches, and saved volume and mute. All seven offline renders had distinct waveforms and no clipping. Source `4f980b1`; test `1bc436c`. Owner-private deployment `appgdep_6b1ade640fb481918a7308230f3ab40e`; student game, main and Classroom unchanged. Managed-school Chromebook remains unverified.
+
 ## Workshop permit help and paint pairs (Dec. 10, private teacher preview)
 
 - Locked Drill, Fuel tank, Cargo rack and Scanner upgrades now show the Deep Survey Permit and exact price. “How to unlock” explains the next step using current document count and links back to the mine or straight to the Research Lab. Viewing help spends nothing; the original price and unlock rules are unchanged. Code `3d29e11`.
