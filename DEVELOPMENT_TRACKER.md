@@ -1,5 +1,12 @@
 # Fossil Hunters development tracker
 
+## Student playtest improvements (Dec. 9, private teacher preview)
+
+- The first job now sits with the sticky gauges and drill controls; Mr. Wheeler’s captions are above the mine. Keyboard movement and Return still work after pressing a drill control.
+- The first scan offers nearby and farther real deposits while preserving the dependable straight-down route. Route estimates include rock/tunnel movement costs, free cargo slots, the permit, and the fuel reserve at the destination. The first scanner covers 25 simulated meters; the first upgrade reaches 40. No reward is granted for refueling at the surface.
+- Both Between the Marks questions use a visual six-inch model ruler. Students select the two endpoints by tap or keyboard before answering; selecting zero gives specific feedback. Retrying a numerical mistake resets the current ruler question.
+- Verified the integrated media build in Chromium at 1280×720 and 390×844, including desktop keyboard and touch ruler, fresh three-expedition progression, scanner/garage, museum and audio regressions. The managed school Chromebook has not been verified. Development code `bf24300`, regression tests through `2853cc9`. Private deployment `appgdep_6b1a1cbe7a688191a00c43cc222e9ccb` succeeded. Public game and Classroom were not changed.
+
 ## Released Dec. 9, 2026
 
 - v0.3 replaced v0.2 at https://twheeler-science.github.io/fossil-hunters/ with teacher approval for this public build, including portrait and original voice. Production commit `29aa4aa`. Verified hosted release label, drilling, portrait, and voice/caption controls in Chromium. Exact package passed all three expedition playthroughs and the v0.2 save migration/reset test. Managed school Chromebook is not independently tested.
