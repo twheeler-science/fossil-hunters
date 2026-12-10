@@ -16,6 +16,13 @@ function boot(existing) {
 const a=boot(),go=a.eval;
 function drill(){go('move(0,1)');if(go('paused')){const b=a.el.get('dialog').children.findLast(e=>e.textContent==='Continue');assert.ok(b,'a fossil must pause with Continue');b.onclick()}}
 assert.equal(go('switchExpedition(1)'),false);
+go('scan()');
+assert.equal(go('fuel'),98);
+assert.equal(go('surveySignals.length'),2);
+assert.ok(go('surveyRoute(8,2).total < surveyRoute(13,4).total'));
+go('bankCargo()');
+assert.equal(go('fuel'),100);
+assert.equal(go('state.runs'),0);
 for(let i=0;i<3;i++)drill();
 go('bankCargo()');
 assert.equal(go('state.bank'),0);
@@ -48,9 +55,9 @@ const c=boot(a.memory);
 assert.equal(c.eval('state.expedition'),2);
 assert.equal(c.eval('canLaunch(2)'),true);
 go("$('newsite').onclick()");for(let i=0;i<4;i++)drill();
-go('bankCargo()');go('expeditionLab()');choose(2);choose(0);choose(0);
+go("bankCargo(); activateTimelineRuler=()=>{}; expeditionLab()");choose(2);choose(0);choose(0);
 assert.equal(go('state.completed.includes(2)'),true);
-const ev={key:' ',target:{closest:()=>true},preventDefault(){throw Error('focused controls should keep space')}};
+const ev={key:' ',target:{closest:()=>({closest:()=>false})},preventDefault(){throw Error('focused controls should keep space')}};
 c.callbacks.keydown(ev);
 console.log('PASS: gates, drilling, no empty-return farming, mastery, rescue, evidence persistence, retry, rewards, keyboard controls.');
 
