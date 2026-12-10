@@ -1,13 +1,14 @@
 from pathlib import Path
+import os, sys
 from playwright.sync_api import sync_playwright, expect
 with sync_playwright() as p:
- b=p.chromium.launch(executable_path='/tmp/chromium',args=['--no-sandbox','--disable-dev-shm-usage','--disable-gpu'])
+ b=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH','/tmp/chromium'),args=['--no-sandbox','--disable-dev-shm-usage','--disable-gpu'])
  page=b.new_page(viewport={'width':1366,'height':768})
  page.set_default_timeout(5000)
  errors=[]
  page.on('pageerror',lambda e:errors.append(str(e)))
  page.add_init_script('Math.random=()=>0.5')
- page.goto(Path('fossil-museum-qa/index.html').resolve().as_uri())
+ page.goto(Path(sys.argv[1]).resolve().as_uri())
  def button(n): return page.get_by_role('button',name=n,exact=True)
  def drill(n):
   for _ in range(n):
@@ -30,7 +31,19 @@ with sync_playwright() as p:
  drill(4)
  button('Return to base').click()
  button('Field check').click()
- choose(['30 million years','20 million years','Return to mission board'])
+ expect(button('30 million years')).to_be_disabled()
+ choose(['0 inches','5 inches, Fossil B'])
+ expect(page.locator('#rulerStatus')).to_contain_text('not zero')
+ expect(button('30 million years')).to_be_disabled()
+ choose(['Clear marks'])
+ button('5 inches, Fossil B').press('Enter')
+ button('2 inches, Fossil A').press('Enter')
+ expect(page.locator('.rulerSpan')).to_be_visible()
+ choose(['50 million years','Retry field check'])
+ expect(button('30 million years')).to_be_disabled()
+ choose(['2 inches, Fossil A','5 inches, Fossil B','30 million years'])
+ expect(button('20 million years')).to_be_disabled()
+ choose(['1 inch, Event A','5 inches, Event B','20 million years','Return to mission board'])
  expect(page.locator('#mission')).to_contain_text('Expedition complete')
  page.reload()
  expect(page.locator('#mission')).to_contain_text('Expedition complete')
