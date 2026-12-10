@@ -1201,10 +1201,14 @@ function draw(now){
 
 }
 const moveKeys={ArrowDown:[0,1],s:[0,1],ArrowLeft:[-1,0],a:[-1,0],ArrowRight:[1,0],d:[1,0],ArrowUp:[0,-1],w:[0,-1]};
+function stepDrill(dx,dy){
+ if(paused||inMuseum||inWorkshop)return false;
+ if(dy<0&&y===0){say('Already at the surface.');return false}
+ move(dx,dy);return true;
+}
 function startDrillMove(key,dx,dy){
  if(keys.has(key)||paused||inMuseum||inWorkshop)return;
- if(dy<0&&y===0){say('Already at the surface.');return}
- move(dx,dy);
+ if(!stepDrill(dx,dy))return;
  if(!paused){keys.add(key);nextMoveAt=performance.now()+220}
 }
 function frame(now){
@@ -1259,8 +1263,16 @@ window.addEventListener('keydown',e=>{if(paused){if(e.key==='Tab')cycleOverlayFo
 document.querySelectorAll('[data-dir]').forEach(b=>{
  const [dx,dy]=b.dataset.dir.split(',').map(Number),key=dx<0?'ArrowLeft':dx>0?'ArrowRight':dy>0?'ArrowDown':'ArrowUp';
  const pointerKey='pointer'+key;moveKeys[pointerKey]=[dx,dy];
- b.onpointerdown=e=>{if(e.button!==0||!e.isPrimary)return;b.setPointerCapture(e.pointerId);startDrillMove(pointerKey,dx,dy);if(paused)e.preventDefault()};
+ b.onpointerdown=e=>{
+   if(e.button!==0||!e.isPrimary)return;
+   // A screen press is a single step: never rely on Safari delivering a release
+   // event to stop movement. Only mouse holds on fine-pointer devices can repeat.
+   if(e.pointerType==='mouse'&&!matchMedia('(pointer: coarse)').matches){
+     b.setPointerCapture(e.pointerId);startDrillMove(pointerKey,dx,dy);
+   }else{stepDrill(dx,dy)}
+   if(paused)e.preventDefault();
+ };
  b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>keys.delete(pointerKey);
- b.onclick=e=>{if(e.detail===0&&!paused&&!inMuseum&&!inWorkshop){if(dy<0&&y===0)say('Already at the surface.');else move(dx,dy)}};
+ b.onclick=e=>{if(e.detail===0&&!e.pointerType)stepDrill(dx,dy)};
 });$('curator').onclick=openMuseum;$('galleryWing').onclick=()=>{if(inMuseum&&!paused)renderMuseumWing(galleryIds!==FOREST_IDS)};$('enterWorkshop').onclick=openWorkshop;$('leaveWorkshop').onclick=closeWorkshop;$('leaveMuseum').onclick=closeMuseum;$('galleryLeft').onclick=()=>museumMove(-1,0);$('galleryRight').onclick=()=>museumMove(1,0);$('galleryUp').onclick=()=>museumMove(0,-1);$('galleryDown').onclick=()=>museumMove(0,1);$('inspectCase').onclick=inspectGallery;$('tradeSelect').onchange=()=>{$('sellDuplicate').disabled=!$('tradeSelect').value};$('sellDuplicate').onclick=sellDuplicate;$('openPack').onclick=askPack;$('claim').onclick=()=>{if(inMuseum||y!==0||state.safeRuns<(state.contracts+1)*2)return;state.contracts++;state.bank+=120;save();refresh();say('Excellent fieldwork! Survey contract complete. +120 RC.')};$('scan').onclick=scan;$('return').onclick=bankCargo;$('lab').onclick=()=>state.expedition===0?lab():expeditionLab();$('expedition').onchange=e=>{if(!switchExpedition(Number(e.target.value)))refresh()};$('newsite').onclick=()=>{if(inMuseum||y!==0||cargo.length){say('Return to base first.');return}generate();say('New randomized survey site ready.');};$('sound').onclick=()=>{sound=!sound;try{localStorage.setItem('fh-effects',sound?'on':'off')}catch{}renderEffectsButton();syncEffectsVolume()};$('voice').onclick=()=>{if(!voiceAvailable)return;voiceEnabled=!voiceEnabled;try{localStorage.setItem('fh-mentor-voice',voiceEnabled?'on':'off')}catch{}if(!voiceEnabled&&voiceClip)voiceClip.pause();renderVoiceButton();};$('volume').oninput=()=>{if(voiceClip)voiceClip.volume=Number($('volume').value)/100};$('reset').onclick=()=>{if(inMuseum)return;dialog('Reset progress?','This deletes your local museum, upgrades and records.',[['Reset',()=>{try{localStorage.removeItem('fh-deep-v03')}catch(e){}location.reload()}],['Cancel',close]])};if(!Array.isArray(state.completed))state.completed=[];if(!Array.isArray(state.evidence))state.evidence=[];if(!Array.isArray(state.rareNarration))state.rareNarration=[];if(!state.exchange||typeof state.exchange!=='object'||Array.isArray(state.exchange))state.exchange={};if(!Number.isInteger(state.regularPacks)||state.regularPacks<0||state.regularPacks>RARE_AFTER)state.regularPacks=0;if(!canLaunch(state.expedition))state.expedition=0;start();requestAnimationFrame(frame);
 </script></html>
