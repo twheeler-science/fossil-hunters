@@ -45,7 +45,7 @@ with sync_playwright() as p:
    click(q,'Scan');expect(q.locator('#scanRoutes')).to_contain_text('Optional deep pocket')
   drill(q,count=5)
   expect(q.locator('#depth')).to_have_text('135 m')
-  lev[rig]=int(q.locator('#fuel').inner_text().split()[0])
+  lev[rig]=float(q.locator('#fuel').inner_text().split()[0])
   click(q,'Return to base')
   expect(q.locator('#log')).to_contain_text('Canyon Chroma paint')
   click(q,'Enter Rig Workshop')
