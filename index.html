@@ -21,13 +21,15 @@
 .cargoNotice{position:absolute;right:6px;bottom:100%;max-width:calc(100% - 12px);pointer-events:none;margin:0 0 4px;padding:4px 9px;border:1px solid #75958c;border-radius:6px;background:#18312f;color:#e9f4de;box-shadow:0 2px 6px #0005;font-size:.81rem;line-height:1.3}.cargoNotice:empty{opacity:0}.campOptions[hidden]{display:none}.campEvidence p:empty{display:block;margin:0}
 
 .loadout{margin:10px 0;padding:10px;border:1px solid #566c70;border-radius:8px;background:#182930}.loadout h3{margin:0 0 4px}.loadout p{margin:4px 0 9px}.rigChoices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.rigChoice{text-align:left;width:100%;margin:0;line-height:1.3}.rigChoice strong,.rigChoice span{display:block}.rigChoice span{margin-top:4px;font-size:.83em}.rigChoice[aria-pressed="true"]{border:2px solid #ffd78f;background:#374b4c}.rigChoice:disabled{opacity:.75}.rigPaint{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}.rigPaint select{max-width:100%}.rigStats{color:#ffdea2;font-weight:650}.rigBody{fill:var(--bodyPaint,#9d6336)}.rigTrim{fill:var(--trimPaint,#ebbb61)}.shopRig[data-paint="chroma"] .rigTrim{fill:url(#chromaStripe)}.shopRig[data-rig="scout"] .scoutSilhouette,.shopRig[data-rig="bore"] .boreSilhouette{display:inline}.scoutSilhouette,.boreSilhouette{display:none}@media(max-width:500px){.rigChoices{grid-template-columns:1fr}.rigPaint{display:grid}}
+
+.paintCollection{border:1px solid #657e80;border-radius:8px;background:#172a32;padding:12px;margin:12px 0}.paintCollection summary{cursor:pointer;color:#ffe2a7}.paintCollection summary span{display:inline-block;margin-left:6px;color:#d4e2e3;font-size:.85rem}.paintCards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.paintCard{display:flex;flex-direction:column;align-items:flex-start;gap:5px;padding:8px;border:1px solid #647a7a;border-radius:7px;background:#1e333b}.paintCard[data-equipped="true"]{outline:2px solid #ffd78f;outline-offset:-2px}.paintSample{width:100%;height:26px;border:1px solid #b7c3be;border-radius:4px;background:linear-gradient(150deg,var(--sampleShade) 0 42%,var(--sampleMain) 43% 89%,var(--sampleShade) 90%)}.paintSample[data-paint=wildcat]{background:linear-gradient(150deg,#173966 0 13%,#285ca7 14% 62%,#70da79 63% 86%,#285ca7 87%)}.paintSample[data-paint=chroma]{background:linear-gradient(115deg,#78e4e1,#c69cff 52%,#ff9abe)}.paintRarity,.paintStatus{font-size:.78rem;font-weight:700}.paintRarity{color:#e3e9e5}.paintCard[data-rarity="uncommon"] .paintRarity{color:#aee4bf}.paintCard[data-rarity="rare"] .paintRarity{color:#b9dcff}.paintCard[data-rarity="chroma"] .paintRarity{color:#f4c7ff}.paintCard p{font-size:.85rem;line-height:1.38;margin:0 0 auto}.paintCard button{width:100%;min-height:36px;margin:1px 0 0}.paintStatus{margin-top:5px;color:#dce4e4}@media(max-width:720px){.paintCards{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(pointer:coarse){.paintCard button{min-height:44px}}
 </style><main><header><div><small>STENO INSTITUTE • FIELD OPERATIONS</small><h1>FOSSIL HUNTERS</h1><small>Deep Earth · Museum development preview</small></div><div><button id="sound" type="button">Sound Effects: on</button> <label>Effects volume <input id="effectsVolume" type="range" min="0" max="100" value="34"></label> <button id="voice">Voice: off</button> <label>Voice volume <input id="volume" type="range" min="0" max="100" value="75"></label> <button id="music" type="button">Music: on</button> <label>Music volume <input id="musicVolume" type="range" min="0" max="100" value="28"></label></div></header><div class="stats"><div>Research credits<b id="bank"></b></div><div>Best depth<b id="best"></b></div></div><div class="layout"><section><div id="mineScene"><section class="drillHud" aria-label="Drill dashboard">
 <div class="hudGauge"><span class="hudLabel">Depth</span><b id="depth"></b><span class="hudHint" id="hudLayer"></span></div>
 <div class="hudGauge" id="fuelGauge"><span class="hudLabel">Fuel</span><b id="fuel"></b><span class="hudMeter" aria-hidden="true"><i class="hudFill" id="fuelbar"></i><i class="hudReserveMark" id="hudReserveMark" hidden></i></span><span class="hudHint" id="hudFuelNote"></span></div>
 <div class="hudGauge" id="cargoGauge"><span class="hudLabel">Cargo</span><b id="cargo"></b><span class="hudMeter" aria-hidden="true"><i class="hudFill" id="hudCargoBar"></i></span><span class="hudHint" id="hudCargoNote"></span></div>
 <p class="firstDrillJob" id="firstDrillJob" hidden><strong>First job:</strong> Drill down, find a fossil, then return to base. Try Scan to compare two routes.</p></section><div class="panel" id="mentor"><div style="display:flex;align-items:center;gap:12px"><svg width="64" height="64" viewBox="0 0 32 32" role="img" aria-label="Mr. Wheeler wearing a brown explorer hat" style="image-rendering:pixelated"><path fill="#79502e" d="M8 3h16v7h5v4H3v-4h5z"/><path fill="#e5b28a" d="M9 14h14v11H9z"/><path fill="#49352b" d="M9 20h4v2h6v-2h4v7H9z"/><path fill="#376d7d" d="M12 16h2v2h-2zm6 0h2v2h-2zM5 27h22v5H5z"/><path fill="#b78d52" d="M5 27h5v5H5zm17 0h5v5h-5z"/></svg><div><b class="gold">Mr. Wheeler · Steno Institute</b><p id="log" aria-live="polite"></p><p id="caption" aria-label="Mr. Wheeler captions" aria-live="polite"></p></div></div></div><section id="scanRoutes" aria-label="Scanner route choices" hidden></section><canvas id="world" tabindex="-1" width="600" height="480" aria-label="Side view of mining site"></canvas><div class="drillDock" id="drillDock"><div class="controls drillControls" aria-label="Drill controls"><button data-dir="-1,0">◀ Left</button><button data-dir="0,1">▼ Drill</button><button data-dir="1,0">Right ▶</button><button data-dir="0,-1">▲ Up</button><button id="scan">Scan</button><button id="return">Return to base</button></div><p id="cargoNotice" class="cargoNotice" role="status" aria-atomic="true"></p><p class="muted drillKeys">Arrows or WASD: Move and drill. Space: Scan. R: Return. 1 tile = 5 simulated m.</p></div></div><section id="workshop" class="workshop" hidden tabindex="-1" aria-labelledby="workshopTitle">
 <div class="galleryHead"><div><small class="gold">STENO INSTITUTE · SERVICE GARAGE</small><h2 id="workshopTitle">Rig Workshop</h2></div><button id="leaveWorkshop" type="button">Back to base</button></div>
-<section class="loadout" aria-labelledby="rigLoadoutTitle"><h3 id="rigLoadoutTitle">Choose a rig</h3><p class="muted">Switch at base for free. All rigs share your workshop upgrades.</p><div id="rigChoices" class="rigChoices" role="group" aria-label="Rig choices"></div><p id="rigStats" class="rigStats"></p><div class="rigPaint"><label for="rigPaint">Paint</label><select id="rigPaint" aria-describedby="rigPaintHint"></select><small id="rigPaintHint">Paint changes the look only. Earn Canyon Chroma by bringing the deep pocket specimen home safely.</small></div></section><svg class="shopRig" id="shopRig" viewBox="0 0 640 212" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<section class="loadout" aria-labelledby="rigLoadoutTitle"><h3 id="rigLoadoutTitle">Choose a rig</h3><p class="muted">Switch at base for free. All rigs share your workshop upgrades.</p><div id="rigChoices" class="rigChoices" role="group" aria-label="Rig choices"></div><p id="rigStats" class="rigStats"></p></section><svg class="shopRig" id="shopRig" viewBox="0 0 640 212" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
 <defs><linearGradient id="chromaStripe"><stop stop-color="#78e4e1"/><stop offset=".5" stop-color="#c69cff"/><stop offset="1" stop-color="#ff9abe"/></linearGradient><linearGradient id="garageWall" x2="0" y2="1"><stop stop-color="#34454c"/><stop offset="1" stop-color="#172125"/></linearGradient><pattern id="hazard" width="24" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path fill="#c59852" d="M0 0h12v16H0z"/><path fill="#242f34" d="M12 0h12v16H12z"/></pattern></defs>
 <path fill="url(#garageWall)" d="M0 0h640v212H0z"/><path fill="#263238" stroke="#52646b" stroke-width="5" d="M153 21h334v149H153z"/><path stroke="#405258" stroke-width="2" d="M157 52h326m-326 21h326m-326 21h326m-326 21h326m-326 21h326"/>
 <path fill="#314348" d="M0 159h640v53H0z"/><path fill="#101a1e" d="M166 171h310l45 27H120z"/><path fill="#566467" d="M184 179h273l15 8H166z"/><path fill="url(#hazard)" d="M130 197h387v8H130z"/><path fill="#273438" stroke="#52646b" stroke-width="3" d="M48 38h71v128H48zm471 0h72v128h-72z"/><path fill="#c2e3d3" d="M65 50h36v8H65zm470 0h39v8h-39zM198 27h246v5H198z"/><path stroke="#677b7c" stroke-width="3" d="M60 79h46m-46 28h46m-46 28h46m426-56h46m-46 28h46m-46 28h46"/>
@@ -35,6 +37,7 @@
 <path class="rigBody" stroke="#392d27" stroke-width="3" d="M213 102h54l22-32h68l20 28h22v29H213z"/><path class="rigTrim" d="M219 103h51l22-28h62l16 26h22v8H219z"/><path fill="#233a47" stroke="#c69354" stroke-width="3" d="M292 83h58l12 16h-82z"/><path fill="#75bdcd" d="M295 86h46l8 8h-59z"/><path fill="#fff2aa" d="M387 106h12v8h-12z"/><path fill="#75858d" stroke="#203336" stroke-width="3" d="M397 118h20l25 11-25 11h-20z"/><path fill="#c9d3d0" d="M401 123h14l11 6-11 6h-14z"/>
 <g class="scoutSilhouette" stroke="#bceee1" stroke-width="4" fill="none"><path d="M303 70V49m-10-4h20"/><circle cx="303" cy="39" r="4"/></g><path class="boreSilhouette" fill="#d98769" stroke="#202e2d" stroke-width="3" d="M413 116l35 13-35 13z"/><g class="fitted rigDrill"><path fill="#d78c3c" d="M402 119h16l12 6v7l-12 6h-16z"/></g><g class="fitted rigTank"><rect x="218" y="85" width="37" height="17" rx="7" fill="#6ea0a9" stroke="#172a33" stroke-width="2"/><path stroke="#26393d" stroke-width="3" d="M226 85v17m21-17v17"/></g><g class="fitted rigRack"><path fill="none" stroke="#c69a52" stroke-width="3" d="M214 104V78h45v26m-47-17h49"/></g><g class="fitted rigScanner"><path stroke="#69cdcf" stroke-width="3" d="M333 70V56l10-8m-14 11h10"/><circle cx="344" cy="48" r="4" fill="#9bf7e9"/></g>
 </svg>
+<details class="paintCollection" id="paintCollection"><summary><strong>Paint collection</strong> <span id="paintProgress"></span></summary><p class="muted">Earn paint by completing fieldwork. It works on any rig and never changes how the rig performs.</p><div id="paintCards" class="paintCards"></div></details>
 <p class="garageTag" id="workshopBank"></p><div id="shop" class="garageUpgrades"></div>
 <p id="workshopStatus" class="garageStatus" role="status"></p></section><section id="gallery" class="gallery" hidden tabindex="-1" aria-labelledby="galleryTitle">
 <div class="galleryHead"><div><small class="gold">STENO INSTITUTE · COLLECTIONS WING</small><h2 id="galleryTitle">Fossil Museum</h2></div><button id="leaveMuseum">Back to base</button></div>
@@ -60,12 +63,14 @@ const rigSpecs={
  bore:{name:'Deep Bore',description:'Use 25% less fuel in rock. Carry one fewer fossil.',rock:.75,scan:0,slots:-1,color:'#db8554',shade:'#914b42'}
 };
 const paintSpecs={
- factory:{name:'Factory',rarity:'Common',description:'Uses each rig’s original colors.'},
+ factory:{name:'Factory',rarity:'Common',description:'Available from the start. Uses your rig’s original colors.'},
+ wildcat:{name:'Wildcat Blue & Green',rarity:'Common',description:'Available from the start. Royal blue body with bright green trim.',color:'#70da79',shade:'#285ca7'},
  stripe:{name:'Survey Stripe',rarity:'Uncommon',description:'Earn the deep survey permit.',color:'#92ddaf',shade:'#31635a'},
+ silver:{name:'Strata Silver',rarity:'Rare',description:'Complete the Across the Canyon rock-layer field check.',color:'#d4e6f5',shade:'#405469'},
  chroma:{name:'Canyon Chroma',rarity:'Chroma',description:'Bank the optional canyon pocket specimen on a safe return.'}
 };
 const hasRig=id=>id==='starter'||(state.master===true&&(id==='scout'||id==='bore'));
-const hasPaint=id=>id==='factory'||(id==='stripe'&&state.master===true)||(id==='chroma'&&state.canyonBonus===true);
+const hasPaint=id=>id==='factory'||id==='wildcat'||(id==='stripe'&&state.master===true)||(id==='silver'&&state.completed.includes(1))||(id==='chroma'&&state.canyonBonus===true);
 const activeRig=()=>rigSpecs[hasRig(state.rig)?state.rig:'starter'];
 const activePaint=()=>paintSpecs[hasPaint(state.paint)?state.paint:'factory'];
 const maxFuel=()=>100+state.tank*35,cap=()=>5+state.hold*3+activeRig().slots,layer=r=>r<1?-1:r<9?0:r<20?1:r<36?2:3;
@@ -153,7 +158,7 @@ function expeditionLab(stage=0){
   if(!q){
     state.completed.push(state.expedition);
     state.bank+=180;save();refresh();say('Field check complete.','breakthrough');playEffect('research');
-    dialog("Expedition complete","New evidence recorded. +180 RC.",[["Return to mission board",close]]);
+    dialog("Expedition complete",state.expedition===1?"New evidence recorded. +180 RC. Strata Silver (Rare) is now available in the Workshop’s paint collection.":"New evidence recorded. +180 RC.",[["Return to mission board",close]]);
     return;
   }
   const heading=state.expedition===1?(stage===0?'Across the Canyon · Practice example':'Rock-Layer Mystery · '+stage+'/2'):exp.title+" · Field check "+(stage+1)+"/"+exp.check.length;
@@ -651,7 +656,7 @@ function closeWorkshop(){
  refresh();$('enterWorkshop').focus();
 }
 function renderRigLoadout(focusRig){
- const stats=$('rigStats'),paint=$('rigPaint'),box=$('rigChoices'),art=$('shopRig');
+ const stats=$('rigStats'),box=$('rigChoices'),art=$('shopRig');
  const active=hasRig(state.rig)?state.rig:'starter',paintId=hasPaint(state.paint)?state.paint:'factory';
  const r=rigSpecs[active],p=paintSpecs[paintId];
  art.dataset.rig=active;art.dataset.paint=paintId;
@@ -670,18 +675,36 @@ function renderRigLoadout(focusRig){
    };
    return button;
  }));
- paint.replaceChildren(...Object.entries(paintSpecs).map(([id,preset])=>{
-   const o=document.createElement('option');o.value=id;o.disabled=!hasPaint(id);
-   o.textContent=preset.name+' · '+preset.rarity+(o.disabled?' (locked)':'');
-   return o;
- }));
- paint.value=paintId;paint.onchange=()=>{
-   const id=paint.value;
-   if(!inWorkshop||paused||y!==0||cargo.length||!hasPaint(id)){paint.value=paintId;return;}
-   state.paint=id;save();$('workshopStatus').textContent=paintSpecs[id].name+' applied. Rig stats are unchanged.';
-   renderRigLoadout();paint.focus();
- };
+ renderPaintCollection(paintId,r);
  if(focusRig)$('chooseRig-'+focusRig).focus();
+}
+function renderPaintCollection(paintId,rig){
+ const section=$('paintCards');
+ const count=Object.keys(paintSpecs).filter(hasPaint).length;
+ $('paintProgress').textContent=count+' / '+Object.keys(paintSpecs).length+' earned · '+paintSpecs[paintId].name+' equipped';
+ section.replaceChildren(...Object.entries(paintSpecs).map(([id,p])=>{
+   const available=hasPaint(id),selected=id===paintId;
+   const card=document.createElement('article'),swatch=document.createElement('div'),name=document.createElement('strong');
+   const tag=document.createElement('span'),why=document.createElement('p'),b=document.createElement('button'),status=document.createElement('span');
+   card.className='paintCard';card.dataset.rarity=p.rarity.toLowerCase();
+   card.dataset.equipped=String(selected);
+   swatch.className='paintSample';swatch.dataset.paint=id;swatch.setAttribute('aria-hidden','true');
+   swatch.style.setProperty('--sampleMain',p.color||rig.color);swatch.style.setProperty('--sampleShade',p.shade||rig.shade);
+   name.textContent=p.name;tag.className='paintRarity';tag.textContent=p.rarity;
+   why.textContent=p.description;
+   status.className='paintStatus';status.textContent=selected?'Equipped':available?'Earned':'Locked';
+   b.type='button';b.id='paint-'+id;b.textContent=selected?'Equipped':'Equip';
+   b.setAttribute('aria-label',(selected?'Equipped: ':'Equip ')+p.name);b.disabled=!available;
+   b.setAttribute('aria-pressed',String(selected));
+   b.onclick=()=>{
+     if(!inWorkshop||paused||y!==0||cargo.length||!hasPaint(id)||state.paint===id)return;
+     state.paint=id;save();renderRigLoadout();
+     $('workshopStatus').textContent=p.name+' equipped. Rig stats are unchanged.';
+     $('paint-'+id).focus();
+   };
+   card.append(swatch,name,tag,why,status);if(available)card.append(b);
+   return card;
+ }));
 }
 function renderWorkshop(focusKey){
  renderRigLoadout();
@@ -847,6 +870,7 @@ function paintRover(px,py,now){
   ctx.fillStyle='#87999d';ctx.fillRect(px+12,py+27,8,1);
   if(rig===rigSpecs.scout){ctx.fillStyle='#b8f7e8';ctx.fillRect(px+13,py+1,2,6);ctx.fillRect(px+10,py+1,8,2);}
   if(rig===rigSpecs.bore){ctx.fillStyle='#dc9c76';ctx.fillRect(px+10,py+27,13,3);}
+  if(paint===paintSpecs.wildcat){ctx.fillStyle=paint.shade;ctx.fillRect(px+4,py+11,22,8);ctx.fillStyle=paint.color;ctx.fillRect(px+5,py+12,20,2);ctx.fillRect(px+5,py+17,20,1);}
   if(paint===paintSpecs.chroma){for(const [i,color] of ['#78e4e1','#c69cff','#ff9abe'].entries()){ctx.fillStyle=color;ctx.fillRect(px+6+6*i,py+15,6,2);}}
 
 }
