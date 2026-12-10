@@ -23,7 +23,7 @@ with sync_playwright() as p:
  expect(locked.locator('#chooseRig-scout')).to_be_disabled()
  expect(locked.locator('#chooseRig-bore')).to_be_disabled()
  expect(locked.locator('#chooseRig-scout')).to_contain_text('Research Lab')
- locked.locator('#paintCollection summary').click(); expect(locked.locator('.paintCard[data-rarity=chroma]')).to_contain_text('Locked')
+ locked.locator('#paintCollection summary').click(); expect(locked.locator('.paintCard[data-rarity=chroma] .paintStatus')).to_have_text(['Locked','Locked'])
  locked.close()
  lev={}
  for rig,scan,slots in [('scout',40,5),('bore',25,4)]:
@@ -47,7 +47,7 @@ with sync_playwright() as p:
   expect(q.locator('#depth')).to_have_text('135 m')
   lev[rig]=float(q.locator('#fuel').inner_text().split()[0])
   click(q,'Return to base')
-  expect(q.locator('#log')).to_contain_text('Canyon Chroma paint')
+  expect(q.locator('#log')).to_contain_text('both Chroma paints')
   click(q,'Enter Rig Workshop')
   before=q.locator('#rigStats').inner_text()
   q.locator('#paintCollection summary').click(); q.locator('#paint-chroma').click()
