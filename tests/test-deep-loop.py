@@ -56,6 +56,8 @@ with sync_playwright() as p:
  expect(q.locator('#log')).to_contain_text('requires a safe return')
  assert q.evaluate('state.canyonBonus!==true')
  assert q.evaluate('state.museum[5]===1')
+ expect(q.get_by_role('dialog',name='Emergency extraction')).to_contain_text('Canyon Chroma paint require a safe return')
+ click(q,'Continue at base')
  click(q,'New survey site')
  assert q.evaluate('grid[27][16].deepSurvey')
  q.close()
