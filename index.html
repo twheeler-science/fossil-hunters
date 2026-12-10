@@ -415,7 +415,7 @@ function closeMuseum(){
 }
 // Original four-bar arrangements. Music uses its own bus, independent of game effects.
 const themes={
- mine:{name:'First Descent · Dust on the Tape',bpm:76,swing:.16,style:'lofi',tone:'keys',ch:[[57,60,64,67],[53,57,60,64],[55,59,62,65],[52,55,59,62]],bass:[45,41,43,40],mel:[[0,0,72,0,0,69,67,0],[0,0,69,0,72,0,76,0],[0,74,0,71,0,67,0,0],[0,0,71,0,67,0,64,0]],k:[0,3,6],sn:[2,4+2],hat:[1,3,5,7]},
+ mine:{name:'First Descent · Beneath the Quiet',bpm:63,swing:.12,style:'lofi',tone:'keys',mystery:true,ch:[[50,57,65,76],[46,53,57,62],[43,50,58,69],[45,52,61,70]],bass:[38,34,43,45],mel:[[0,0,76,0,0,0,77,0],[0,0,72,0,0,0,0,0],[0,0,74,0,0,0,69,0],[0,0,70,0,0,0,73,0]],k:[0,5],sn:[6],hat:[3,7]},
  canyon:{name:'Across the Canyon · Sandstone Steps',bpm:82,swing:.13,style:'lofi',tone:'pluck',ch:[[50,53,57,60],[55,58,62,65],[53,57,60,64],[57,60,64,67]],bass:[38,43,41,45],mel:[[0,65,0,69,0,72,69,0],[0,62,0,65,0,67,65,0],[0,64,0,69,0,72,0,0],[0,67,0,64,0,69,0,0]],k:[0,4,7],sn:[2,6],hat:[0,3,4,7]},
  timeline:{name:'Between the Marks · Paper Measure',bpm:70,swing:.21,style:'lofi',tone:'keys',ch:[[55,59,62,66],[52,55,59,62],[57,60,64,67],[50,54,57,60]],bass:[43,40,45,38],mel:[[0,71,0,74,0,0,78,0],[0,0,76,71,0,0,67,0],[0,69,0,72,0,0,76,0],[0,74,0,0,69,0,66,0]],k:[0,5],sn:[2,6],hat:[1,4,7]},
  forest:{name:'Petrified Forest · Amber Grain',bpm:73,swing:.18,style:'lofi',tone:'pluck',ch:[[48,55,59,64],[45,52,55,60],[53,57,60,64],[55,62,64,69]],bass:[36,45,41,43],mel:[[0,0,72,0,76,74,0,0],[0,0,72,0,69,0,67,0],[0,0,72,0,77,76,0,0],[0,74,0,76,0,69,0,0]],k:[0,3,5],sn:[2,6],hat:[1,3,6,7]},
@@ -504,6 +504,24 @@ function renderMusicStep(song,number,at,synth){
     if(ix===0)synth.tone(song.bass[bar],at,step*5.6,.075,'strings');
     if(ix%2===0)synth.tone(ch[ix/2],at+.017,step*2.5,.072,'piano');
     synth.tone(song.mel[bar][ix],at,step*2.35,.095,'piano');
+    return;
+  }
+  if(song.mystery){
+    // Leave space between the notes: a low pulse, lightly brushed drums and a distant echo.
+    if(ix===0){
+      synth.kick(at,.62);
+      synth.tone(song.bass[bar],at,step*7.4,.091,'bass');
+      ch.forEach((n,j)=>synth.tone(n,at+.035*j,step*6.9,j===ch.length-1?.025:.047,'strings'));
+    }
+    if(ix===5&&bar%2===0)synth.kick(at,.42);
+    if(ix===6)synth.brush(at+.013,.49,'snare');
+    if(ix===3||ix===7)synth.brush(at,.42,'hat');
+    const note=song.mel[bar][ix];
+    if(note){
+      synth.tone(note,at,step*2.4,.087,'keys');
+      synth.tone(note,at+step*1.46,step*1.9,.031,'keys');
+      synth.tone(note,at+step*2.92,step*1.35,.014,'keys');
+    }
     return;
   }
   const groove=song.style==='lofi'||song.style==='garage', garage=song.style==='garage';
