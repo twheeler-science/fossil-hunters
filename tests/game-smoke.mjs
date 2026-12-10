@@ -6,7 +6,7 @@ const script=html.split('<script>')[1].split('</script>')[0];
 function boot(existing) {
  const el=new Map(), callbacks={}, memory=new Map(existing);
  const canvas=new Proxy({},{get:(_,k)=>['createRadialGradient','createLinearGradient'].includes(k)?()=>({addColorStop(){}}):()=>{}});
- function element(){return {dataset:{},style:{},children:[],append(x){this.children.push(x)},replaceChildren(...x){this.children=x},getContext(){return canvas},querySelector(){return null},focus(){}}}
+ function element(){return {dataset:{},setAttribute(){},style:{},children:[],append(x){this.children.push(x)},replaceChildren(...x){this.children=x},getContext(){return canvas},querySelector(){return null},focus(){}}}
  for(const [,id] of html.matchAll(/id="([^"]+)"/g)) el.set(id,element());
  const math=Object.create(Math);math.random=()=>.5;
  const c=createContext({Math:math,console,document:{getElementById:i=>el.get(i),createElement:element,querySelectorAll:()=>[]},window:{addEventListener(k,v){callbacks[k]=v}},localStorage:{getItem:k=>memory.get(k),setItem:(k,v)=>memory.set(k,v)},performance:{now:()=>0},requestAnimationFrame(){}});
@@ -29,6 +29,7 @@ const choose=i=>a.el.get('dialog').children.at(i).onclick();
 Object.defineProperty(a.el.get('dialog'),'innerHTML',{set(){this.children=[]}});
 go('lab()');choose(2);choose(0);choose(1);choose(0);choose(1);choose(0);choose(0);choose(0);choose(1);choose(0);
 assert.equal(go('state.master'),true);
+assert.equal(go('inWorkshop'),true);go('closeWorkshop()');
 assert.equal(go('switchExpedition(2)'),false);
 assert.equal(go('switchExpedition(1)'),true);
 go('move(0,1)');assert.equal(go('switchExpedition(0)'),false);
@@ -52,3 +53,4 @@ assert.equal(go('state.completed.includes(2)'),true);
 const ev={key:' ',target:{closest:()=>true},preventDefault(){throw Error('focused controls should keep space')}};
 c.callbacks.keydown(ev);
 console.log('PASS: gates, drilling, no empty-return farming, mastery, rescue, evidence persistence, retry, rewards, keyboard controls.');
+
