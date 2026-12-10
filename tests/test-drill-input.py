@@ -8,6 +8,7 @@ with sync_playwright() as p:
         q=b.new_page(viewport={'width':390 if mobile else 1366,'height':720},has_touch=mobile)
         q.add_init_script('Math.random=()=>.99;')
         q.goto(Path(sys.argv[1]).resolve().as_uri())
+        (q.locator('#enterMine').tap if mobile else q.locator('#enterMine').click)()
         errors=[]
         q.on('pageerror',lambda err:errors.append(str(err)))
         def btn(name):return q.get_by_role('button',name=name,exact=True)
