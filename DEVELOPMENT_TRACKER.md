@@ -1,5 +1,12 @@
 # Fossil Hunters development tracker
 
+## Dig pacing and optional fieldwork (Dec. 9, private teacher preview)
+
+- Across the Canyon still allows a shallow return and immediate field check. Optional 135 m deep pocket gives +120 RC once for a safe return; Scanner II can spot it from the central shaft near 110 m, while the basic scanner works by scouting east. Emergency extraction preserves the fossil but not the bonus.
+- First finds and meaningful field leads keep the illustrated card. Ordinary duplicates use a brief cargo notice without interrupting drilling; field rewards, museum facts and the rare narration limit are retained.
+- Optional two-click base-camp prototype compares the relative order of two rock layers using banked field finds only. It has no reward or progression gate and never opens automatically. No worksheet or label-building step was added.
+- Verified new interactions on Chromium, including touch for evidence, both scanner routes, safe return and recovery, and all three expeditions. Managed school Chromebook not tested. Private Site deployment `appgdep_6b1a229a0ef08191be0c395cf5a6a510` succeeded; public game and Classroom unchanged. Implementation `1e8d2c1`.
+
 ## Bottom drill controls (Dec. 9, private teacher preview)
 
 - Following Tim’s playtest feedback, the drill, Scan, and Return controls now sit below the mine in a bar that stays within reach while scrolling. Depth, fuel, cargo and first-job guidance remain above the mine. Opening the scanner brings the mine into view if the control bar would otherwise cover it on a short display.
