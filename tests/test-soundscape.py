@@ -26,6 +26,7 @@ with sync_playwright() as p:
     page.wait_for_function('lastMusicGain>.2 && voiceClip.paused')
     for _ in range(22):
         btn('▼ Drill').click()
+        if page.locator('.discoveryDialog').is_visible(): btn('Continue').click()
     btn('Return to base').click()
     zone('base')
     btn('Research lab').click()
