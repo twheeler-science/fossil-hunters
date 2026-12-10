@@ -15,10 +15,10 @@ with sync_playwright() as p:
         page.add_init_script('Math.random=()=>0.5')
         page.goto(html.resolve().as_uri())
         btn=lambda name:page.get_by_role('button',name=name,exact=True)
-        has_voice=btn('Voice: off').count()==1 and btn('Voice: off').is_enabled()
+        has_voice=btn('Voice: on').count()==1 and btn('Voice: on').is_enabled()
         assert page.get_by_role('button',name='Recordings & captions').count()==0
         if has_voice:
-            btn('Voice: off').click()
+            expect(btn('Voice: on')).to_have_attribute('aria-pressed','true')
             assert page.evaluate('voiceClip === null')
         for _ in range(4):
             btn('▼ Drill').click()
@@ -44,7 +44,14 @@ with sync_playwright() as p:
         page.keyboard.press('Escape')
         expect(page.locator('#gallery')).to_be_hidden()
         expect(page.locator('#mineScene')).to_be_visible()
+        if has_voice:
+            btn('Voice: on').click()
+            expect(btn('Voice: off')).to_have_attribute('aria-pressed','false')
         page.reload()
+        if has_voice:
+            expect(btn('Voice: off')).to_be_visible()
+            btn('Voice: off').click()
+            expect(btn('Voice: on')).to_be_visible()
         btn('Enter Fossil Museum').click()
         expect(page.get_by_role('button',name='Case 1: Fern impression')).to_be_visible()
         assert not errors,errors
