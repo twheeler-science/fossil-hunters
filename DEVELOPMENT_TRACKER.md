@@ -1,5 +1,10 @@
 # Fossil Hunters development tracker
 
+## Retro canyon palettes (Dec. 10, private teacher preview)
+
+- West uses turquoise rails and warm-yellow square lamps; East uses coral chevrons and bright purple rails. Matching named camp cards carry the same palette. The ridge stays striped and gauges, strata, rig paint, sound, and play rules are unchanged.
+- Exact private package verified both palettes on canvas at desktop and phone widths, no color transfer to First Descent, unchanged Wildcat paint, and prior trailhead/ridge/bonus regression. Code `5dab5de`, test `7ed621b`, private deployment `appgdep_6b1b1ba14881918e1313e721ca94b4`. No public release or Classroom changes.
+
 ## Separate canyon trailheads (Dec. 10, private teacher preview)
 
 - Two labeled camp buttons place the rig at distinct entrances without spending fuel or committing the player to a route. West is a lit survey tunnel with a shallow 35 m fossil; East is uncut rock with a rig-specific direct cost/return estimate. The ridge and lower bypass remain; First Descent is unaffected.
