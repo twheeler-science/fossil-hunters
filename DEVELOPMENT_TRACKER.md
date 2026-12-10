@@ -1,5 +1,12 @@
 # Fossil Hunters development tracker
 
+## Scout vs. Deep Bore prototype (Dec. 9, private teacher preview)
+
+- Trail Rig is unchanged. Earning the deep survey permit unlocks Scout (+15 m scan range, +12% fuel cost in rock) and Deep Bore (25% less fuel in rock, one fewer cargo slot). Swap for free in the workshop at base; existing upgrades carry over. No Hauler added in this prototype.
+- Factory (Common), Survey Stripe (Uncommon), and Canyon Chroma are cosmetic only. The permit unlocks Survey Stripe. A safe return with the optional canyon pocket specimen unlocks Canyon Chroma, with no random roll or cost. Paint applies to every rig and saves separately from the loadout.
+- Same controlled Chromium canyon route: Scout spotted the optional pocket from the central shaft; Deep Bore had to scan farther east. At 135 simulated meters the displayed fuel was 18 for Scout and 42 for Deep Bore; both banked safely. Verified legacy save defaults, switching/carryover, paint neutrality and persistence, desktop/narrow layout, and all three expeditions. Managed school Chromebook not tested.
+- Code `177fa30`; private deployment `appgdep_6b1a27c6d3c48191beeb600d1776a226` succeeded. Production and Classroom unchanged.
+
 ## Dig pacing and optional fieldwork (Dec. 9, private teacher preview)
 
 - Across the Canyon still allows a shallow return and immediate field check. Optional 135 m deep pocket gives +120 RC once for a safe return; Scanner II can spot it from the central shaft near 110 m, while the basic scanner works by scouting east. Emergency extraction preserves the fossil but not the bonus.
