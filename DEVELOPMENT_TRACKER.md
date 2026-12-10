@@ -1,5 +1,11 @@
 # Fossil Hunters development tracker
 
+## Release check: save continuity (Dec. 10, development branch)
+
+- Carried the live one-time v0.2 import into the development source without changing the v0.3 save key. The old save stays intact and cannot take precedence over an existing v0.3 save or reappear after Reset.
+- Packaged the candidate privately with the approved original media. Chromium passed clean, v0.3 and v0.2 save fixtures and all three expeditions on the exact package. Code `bf21ca7`; test `2ad42f5`.
+- Pending for student release: test the exact candidate on an authorized school-managed Chromebook/profile, including keyboard after a discovery, muted captions, and banking then reloading. Preview and production are on different origins; these fixture results do not verify real student saves. Keep production and Classroom unchanged pending those checks and explicit approval.
+
 ## Keyboard access to research and game dialogs (Dec. 10, development branch)
 
 - Research questions and feedback now receive focus as they open. Tab and Shift+Tab stay inside dialogs, the play area behind them is inactive, and Escape safely leaves ordinary dialogs without resetting progress or spending credits. Fossil cards still use Continue and return to the drill.
