@@ -22,6 +22,7 @@ with sync_playwright() as p:
             assert page.evaluate('voiceClip === null')
         for _ in range(4):
             btn('▼ Drill').click()
+            if page.locator('.discoveryDialog').is_visible(): btn('Continue').click()
         assert btn('Enter Fossil Museum').is_disabled()
         if has_voice:
             page.wait_for_function('voiceClip && voiceClip.currentTime > .04')
