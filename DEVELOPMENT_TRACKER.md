@@ -1,5 +1,10 @@
 # Fossil Hunters development tracker
 
+## Emergency extraction report (Dec. 10, development branch)
+
+- An emergency return now explains available versus required fuel, intact fossils kept, credits earned and reduced, and the missed deep survey reward when applicable. It ends with a fuel-reserve tip. Safe returns remain nonblocking; no change to rewards or fossil handling.
+- Chromium passed loaded and empty extraction, safe returns, keyboard dismissal and restoration, persisted rewards, deep survey, and save continuity on the locally packaged candidate. Code `93f3eca`. Hosted preview, public game, and Classroom unchanged.
+
 ## Release check: save continuity (Dec. 10, development branch)
 
 - Carried the live one-time v0.2 import into the development source without changing the v0.3 save key. The old save stays intact and cannot take precedence over an existing v0.3 save or reappear after Reset.
