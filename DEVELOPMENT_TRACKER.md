@@ -1,5 +1,10 @@
 # Fossil Hunters development tracker
 
+## Separate canyon trailheads (Dec. 10, private teacher preview)
+
+- Two labeled camp buttons place the rig at distinct entrances without spending fuel or committing the player to a route. West is a lit survey tunnel with a shallow 35 m fossil; East is uncut rock with a rig-specific direct cost/return estimate. The ridge and lower bypass remain; First Descent is unaffected.
+- Exact private package passed mobile/desktop entrance choices, free repositioning, tunnel fuel readback, safe shallow access and prior canyon detour/deep reward tests. Code `c1f263e`, deployment `appgdep_6b1b1a9147f48191a93bb6a2d7f43018`. No public build or Classroom change.
+
 ## Meaningful canyon routes (Dec. 10, private teacher preview)
 
 - Across the Canyon offers a softer west seam and a guaranteed shallow specimen at 35 m. A fixed ridge blocks east/west crossing from 30–105 m without consuming fuel. Cross above or below it to reach the optional deep pocket; safe pocket return retains the existing +120 RC and Chroma rewards. Page directions, visible ridge and scanner detours agree. No changes to First Descent, unlocks, or existing saves.
