@@ -46,7 +46,7 @@
 .trailhead.west b{color:#ffe06e}.trailhead.east b{color:#ffa398}
 .trailhead[aria-pressed=true]{outline:2px solid #f5e7b5;outline-offset:-3px}
 .trailheadsHint{grid-column:1/-1;margin:0;font-size:.78rem}
-</style><section class="welcome" id="welcomeScreen" aria-labelledby="welcomeTitle">
+.canyonLoadout{grid-column:1/-1;border:1px solid #52797c;border-radius:8px;background:#17282b;padding:.55rem .65rem}.canyonLoadout summary{cursor:pointer;font-weight:700;color:#ffdfa0}.canyonLoadout[open] summary{margin-bottom:.4rem}.canyonLoadout p{margin:.3rem 0}.canyonLoadoutChoices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr));gap:.5rem}.canyonRig{display:grid;gap:.3rem;border:1px solid #537476;border-radius:7px;padding:.5rem}.canyonRig[data-active="true"]{border-color:#ffdfa0}.canyonRig small{color:#daebeb}.canyonRig button{margin:0;min-height:38px}.canyonRig button[aria-pressed="true"]{border-color:#ffdfa0}</style><section class="welcome" id="welcomeScreen" aria-labelledby="welcomeTitle">
 <svg class="welcomeLandscape" aria-hidden="true" viewBox="0 0 960 640" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="welcomeSky" x2="1" y2="1"><stop stop-color="#152e3a"/><stop offset="1" stop-color="#0c141c"/></linearGradient></defs><path fill="url(#welcomeSky)" d="M0 0h960v640H0z"/><circle fill="#f0bd67" cx="775" cy="125" r="39" opacity=".7"/><path fill="#233c43" d="M0 274l152-83 135 39 126-98 119 110 144-10 113-76 171 70v414H0z"/><path fill="#41504a" d="M0 328l181-64 151 48 149-36 146 46 151-63 182 38v343H0z"/><path fill="#695740" d="M0 390l184-43 144 36 161-24 159 27 139-49 173 26v277H0z"/><path fill="#483f37" d="M0 472l162-30 170 40 219-42 112 23 155-36 142 28v185H0z"/><path fill="#27333a" d="M0 566l218-41 157 28 202-28 163 32 220-49v132H0z"/><path d="M0 418l180-39 149 35 164-32 151 31 137-42 179 18M0 498l163-30 173 42 214-40 114 23 155-37 141 28" stroke="#c19a68" stroke-width="3" opacity=".35" fill="none"/></svg>
 <div class="welcomeCard"><p class="welcomeKicker">Steno Institute · Field Operations</p>
 <h1 id="welcomeTitle">Fossil Hunters</h1>
@@ -63,7 +63,12 @@
 <button type="button" id="westTrail" class="trailhead west" aria-pressed="false"><b>← West · Survey Tunnel</b><small id="westForecast">Open tunnel · quick fossil</small></button>
 <button type="button" id="eastTrail" class="trailhead east" aria-pressed="false"><b>East · Hard Rock Shaft →</b><small id="eastForecast">Uncut rock · bonus expedition</small></button>
 <p id="trailheadHint" class="muted trailheadsHint">Choose a trailhead before drilling. The east shaft may need a better rig or a detour.</p>
-</section><canvas id="world" tabindex="-1" width="600" height="480" aria-label="Side view of mining site"></canvas><div class="drillDock" id="drillDock"><div class="controls drillControls" aria-label="Drill controls"><button data-dir="-1,0">◀ Left</button><button data-dir="0,1">▼ Drill</button><button data-dir="1,0">Right ▶</button><button data-dir="0,-1">▲ Up</button><button id="scan">Scan</button><button id="return">Return to base</button></div><p id="cargoNotice" class="cargoNotice" role="status" aria-atomic="true"></p><p class="muted drillKeys">Arrows or WASD: Move and drill. Space: Scan. R: Return. 1 tile = 5 simulated m.</p></div></div><section id="workshop" class="workshop" hidden tabindex="-1" aria-labelledby="workshopTitle">
+<details class="canyonLoadout" id="canyonLoadout">
+<summary>Compare and equip rigs</summary>
+<p class="muted">Switch for free at camp. Each rig keeps its upgrades. Either trail is open to every rig.</p>
+<div id="canyonRigChoices" class="canyonLoadoutChoices" role="group" aria-label="Canyon rigs"></div>
+<p id="canyonLoadoutStatus" role="status" aria-atomic="true"></p>
+</details></section><canvas id="world" tabindex="-1" width="600" height="480" aria-label="Side view of mining site"></canvas><div class="drillDock" id="drillDock"><div class="controls drillControls" aria-label="Drill controls"><button data-dir="-1,0">◀ Left</button><button data-dir="0,1">▼ Drill</button><button data-dir="1,0">Right ▶</button><button data-dir="0,-1">▲ Up</button><button id="scan">Scan</button><button id="return">Return to base</button></div><p id="cargoNotice" class="cargoNotice" role="status" aria-atomic="true"></p><p class="muted drillKeys">Arrows or WASD: Move and drill. Space: Scan. R: Return. 1 tile = 5 simulated m.</p></div></div><section id="workshop" class="workshop" hidden tabindex="-1" aria-labelledby="workshopTitle">
 <div class="galleryHead"><div><small class="gold">STENO INSTITUTE · SERVICE GARAGE</small><h2 id="workshopTitle">Rig Workshop</h2></div><button id="leaveWorkshop" type="button">Back to base</button></div>
 <section class="loadout" aria-labelledby="rigLoadoutTitle"><h3 id="rigLoadoutTitle">Choose a rig</h3><p class="muted">Equip a rig below. Switching is free at base. Each rig keeps its own upgrades.</p><div id="rigChoices" class="rigChoices" role="group" aria-label="Rig choices"></div><p id="rigStats" class="rigStats"></p></section><svg class="shopRig" id="shopRig" viewBox="0 0 640 212" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
 <defs><linearGradient id="chromaStripe"><stop stop-color="#78e4e1"/><stop offset=".5" stop-color="#c69cff"/><stop offset="1" stop-color="#ff9abe"/></linearGradient><linearGradient id="auroraStripe"><stop stop-color="#59edc1"/><stop offset=".52" stop-color="#6399ff"/><stop offset="1" stop-color="#ffc978"/></linearGradient><linearGradient id="garageWall" x2="0" y2="1"><stop stop-color="#34454c"/><stop offset="1" stop-color="#172125"/></linearGradient><pattern id="hazard" width="24" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path fill="#c59852" d="M0 0h12v16H0z"/><path fill="#242f34" d="M12 0h12v16H12z"/></pattern></defs>
@@ -729,13 +734,14 @@ renderEffectsButton();
 $('effectsVolume').oninput=()=>{try{localStorage.setItem('fh-effects-volume',$('effectsVolume').value)}catch{}syncEffectsVolume()};
 // Survey estimates use the same movement, cargo, permit and extraction rules as the rig.
 const surveyRange=()=>scanTiles(state.scanner,activeRig());
-const tileFuel=t=>t.open ? .35 : Math.max(.65,t.hard/(1+state.drill*.55))*activeRig().rock;
+const tileFuel=(t,rig=activeRig(),drill=state.drill)=>t.open ? .35 : Math.max(.65,t.hard/(1+drill*.55))*rig.rock;
 const extractionFuel=depth=>depth*.55;
 const fuelText=amount=>String(Number(amount.toFixed(2)));
 let surveySignals=[];
 const surveyPanel=$('scanRoutes');
-function surveyEstimate(cx,cy,tx,ty,horizontalFirst,crossAt=null){
- let left=cap()-cargo.length,needed=0,steps=[],blocked='';
+function surveyEstimate(cx,cy,tx,ty,horizontalFirst,crossAt=null,loadout=null){
+ const rig=loadout?.rig??activeRig(),drill=loadout?.drill??state.drill,hold=loadout?.hold??state.hold;
+ let left=cargoCapacity(hold,rig)-cargo.length,needed=0,steps=[],blocked='';
  const traversed=new Set();
  const shift=(axis,end)=>{
   const start=axis==='x'?cx:cy,d=Math.sign(end-start);
@@ -750,7 +756,7 @@ function surveyEstimate(cx,cy,tx,ty,horizontalFirst,crossAt=null){
    if(t.blocked){blocked='Canyon ridge blocks this crossing';return}
    const key=cy*W+cx,opened=t.open||traversed.has(key);
    if(!opened&&t.f>=0&&--left<0){blocked='Not enough cargo space on this route';return}
-   needed+=opened?.35:tileFuel(t);
+   needed+=opened?.35:tileFuel(t,rig,drill);
    traversed.add(key);
   }
  };
@@ -882,9 +888,63 @@ function renderCampEvidence(){
  }));
  panel.ontoggle=()=>{if(state.campEvidenceDone&&!panel.open)panel.hidden=true;};
 }
+function equipRigAtBase(id){
+ const active=hasRig(state.rig)?state.rig:'starter';
+ if(welcomeOpen||paused||inMuseum||y!==0||cargo.length||!hasRig(id)||active===id)return false;
+ keys.clear();state.rigUpgrades[active]=rigLevels(state);state.rig=id;useRigLevels(id);
+ clearSurvey();clearCargoNotice();fuel=maxFuel();save();refresh();
+ return true;
+}
+function canyonRigReadout(id){
+ const rig=rigSpecs[id],level=rigLevels(id===state.rig?state:state.rigUpgrades[id]);
+ const budget=fuelCapacity(level.tank),range=scanTiles(level.scanner,rig);
+ const loadout={...level,rig};
+ const route=(t)=>surveyEstimate(t.x,0,t.x,t.y,true,null,loadout);
+ const rounded=n=>fuelText(Math.ceil((n-1e-8)*10)/10);
+ const format=(t)=>t.blocked?'cargo limit on direct route':rounded(t.total)+' / '+budget+' fuel'+(t.total>budget?' (over budget)':'');
+ const west=route(canyonWest),east=route(canyonPocket);
+ const crossing=canyonRidge.bottom+1;
+ const fromCenter=Math.hypot(canyonPocket.x-10,canyonPocket.y-crossing)<=range;
+ return {
+   head:{starter:'Quick west run. More cargo than Deep Bore without the Scout’s extra drilling cost.',scout:'Find the east pocket sooner. Longer scans, but drilling costs more fuel.',bore:'Use less fuel in hard rock. One fewer cargo slot than other rigs with the same rack.'}[id],
+   stats:(range*5)+' m scan · '+cargoCapacity(level.hold,rig)+' cargo slots',
+   west:'West round trip: '+format(west),
+   east:'East direct round trip: '+format(east),
+   scan:state.canyonBonus?'East pocket bonus already banked.':grid[canyonPocket.y][canyonPocket.x].open?'Pocket already excavated. Open a new survey site to retry.':fromCenter?'Scan from the center shaft at '+(crossing*5)+' m to spot the east pocket.':'Move east at the '+(crossing*5)+' m crossing before scanning for the pocket.'
+ };
+}
+function renderCanyonLoadout(){
+ const details=$('canyonLoadout');
+ if(!details.dataset.initialized){details.open=!matchMedia('(max-width: 600px)').matches;details.dataset.initialized='true';}
+ const box=$('canyonRigChoices');
+ const ids=Object.keys(rigSpecs).filter(hasRig);
+ const readouts=ids.map(id=>[id,canyonRigReadout(id)]);
+ const key=JSON.stringify([state.rig,readouts]);
+ if(box.dataset.plan===key)return;
+ box.dataset.plan=key;
+ box.replaceChildren(...readouts.map(([id,info])=>{
+   const card=document.createElement('section'),title=document.createElement('strong'),description=document.createElement('p'),button=document.createElement('button');
+   card.className='canyonRig';card.dataset.active=String(id===state.rig);
+   title.textContent=rigSpecs[id].name;description.textContent=info.head;
+   card.append(title,description);
+   for(const detail of [info.stats,info.west,info.east,info.scan]){
+     const line=document.createElement('small');line.textContent=detail;card.append(line);
+   }
+   button.id='equipAtCanyon-'+id;button.type='button';
+   button.setAttribute('aria-pressed',String(id===state.rig));
+   button.textContent=id===state.rig?'Equipped: '+rigSpecs[id].name:'Equip '+rigSpecs[id].name+' at camp';
+   button.onclick=()=>{
+     if(inWorkshop||state.expedition!==1||!equipRigAtBase(id))return;
+     $('canyonLoadoutStatus').textContent=rigSpecs[id].name+' equipped. Choose either trail.';
+     $('equipAtCanyon-'+id).focus({preventScroll:true});
+   };
+   card.append(button);return card;
+ }));
+}
 function renderTrailheads(){
  const board=$('trailheads'),show=state.expedition===1&&y===0&&cargo.length===0;
- board.hidden=!show;if(!show)return;
+ board.hidden=!show;if(!show){$('canyonLoadoutStatus').textContent='';return}
+ renderCanyonLoadout();
  const format=(spec)=>fuelText(Math.ceil((spec.total-1e-8)*10)/10);
  const west=surveyEstimate(canyonWest.x,0,canyonWest.x,canyonWest.y,true);
  const east=surveyEstimate(canyonPocket.x,0,canyonPocket.x,canyonPocket.y,true);
@@ -958,8 +1018,7 @@ function renderRigLoadout(){
    }
    button.setAttribute('aria-describedby',desc.id+' '+readout.id);
    button.append(title,desc,readout);button.onclick=()=>{
-     if(!inWorkshop||paused||y!==0||cargo.length||!hasRig(id)||active===id)return;
-     state.rigUpgrades[active]=rigLevels(state);state.rig=id;useRigLevels(id);clearSurvey();clearCargoNotice();fuel=maxFuel();save();refresh();
+     if(!inWorkshop||!equipRigAtBase(id))return;
      renderWorkshop();
      $('workshopStatus').textContent=rig.name+' equipped. Showing upgrades for this rig.';
      $('chooseRig-'+id).focus();
