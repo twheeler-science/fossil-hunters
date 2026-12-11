@@ -246,3 +246,7 @@
 
 - Canyon trailheads now compare the Trail, Scout, and Deep Bore using each rig's own installed upgrades, with live fuel budgets for the west and direct east runs. The short west route suits the Trail, the Scout can find the optional pocket from the center shaft sooner, and Deep Bore trades cargo capacity for lower drilling fuel. No route, reward, or cosmetic is exclusive to a rig. Swaps are free at camp, leave the excavation unchanged, and preserve individual upgrade levels.
 - Browser-tested in the exact packed teacher build on desktop and 390 px touch: Trail banked a west find, Scout saw the real east pocket at 110 m from center, Deep Bore banked the direct east bonus, and free switching preserved progress and upgraded Trail cargo through reload. Previous next-area and cleared-site test passed again. Managed Chromebook and physical iPhone not tested. Student production unchanged.
+
+### Student rollout
+
+Tim approved the Canyon rig feature for the existing student URL. Ported only that feature to the student build, not other teacher-preview changes. The exact candidate passed desktop/touch play and a same-origin old-to-new fixture for credits, museum, expedition progress, paint and rig upgrades. The public host returned the matching tested artifact. No Classroom repost, storage change, or managed Chromebook test.
