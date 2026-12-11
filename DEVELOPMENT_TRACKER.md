@@ -235,3 +235,9 @@
 3. Science: prototype activities are supplementary practice for Savvas Grade 6 Topic 8, not a complete NGSS performance assessment. Verify the final sequence with Tim’s lesson pacing and curriculum; add actual comparison diagrams, timeline visuals, and a clear SCOS guided-practice → independent-transfer check. Decide weekly expedition availability outside the learner's device clock.
 4. Test: actual Chromium playthrough including audio starts, subtitles, mute and volume, focus/keyboard controls, rescue/return, and save/reload. Managed SJRCS Chromebook test remains separate; check filter restrictions, scaling, key handling, and audio. Review mining economics, authentic strata/fossil communications, and museum milestones before teacher handoff.
 5. Thursday readiness review stays in place; instructional Fridays are the intended release cadence, not permission to publish. No merge to main, modification of the live game, or student distribution without Tim’s approval.
+
+## December 11: expedition guidance
+
+- Added a visible Next step panel with layer progress, exact unlock requirements, and direct buttons for available checks and areas. The Deep Survey Permit still opens Across the Canyon and Petrified Forest; the Canyon check still opens Between the Marks.
+- Recovering the last fossil the current permit can reach adds a return-to-base cue. Banking that find opens a once-per-site prompt with the applicable check, destination, or a fresh survey site. No new unlock requirement, save-key change, or production deployment.
+- The packed teacher build passed desktop and 390 px touch Chromium: fresh first find, saved layer checkpoint, real Research Lab and Canyon checks, next-area buttons, reload, and a controlled last-fossil prompt followed by a new site. Managed Chromebook and physical iPhone not tested.
