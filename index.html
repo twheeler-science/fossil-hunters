@@ -929,6 +929,30 @@ function lineUpTrail(col){
 }
 $('westTrail').onclick=()=>lineUpTrail(canyonWest.x);
 $('eastTrail').onclick=()=>lineUpTrail(canyonPocket.x);
+let clearedSiteNotice=-1;
+function siteFossilsRemain(){
+ const last=inForest()?12:state.master?H-1:23;
+ for(let r=0;r<=last;r++)if(grid[r]?.some(t=>!t.blocked&&!t.open&&Number.isInteger(t.f)&&t.f>=0))return true;
+ return false;
+}
+function showClearedSite(){
+ if(paused||inMuseum||inWorkshop||y!==0||cargo.length||clearedSiteNotice===site||siteFossilsRemain())return;
+ clearedSiteNotice=site;
+ const here=state.expedition,done=state.completed.includes(here),ready=here===0?(!state.master&&[0,1,2].every(i=>state.layers.includes(i))):(!done&&expeditionEvidence());
+ const choices=[];
+ let next;
+ if(ready){
+   next=here===0?'Your three layers are logged. Pass the Research Lab field check to unlock Across the Canyon and Petrified Forest.':here===1?'Your fossil is logged. Finish the Rock-Layer Mystery to unlock Between the Marks.':'Your fossil is logged. Finish the field check to complete this expedition.';
+   choices.push([here===0?'Open Research Lab':here===1?'Open Rock-Layer Mystery':'Open Field Check',()=>{close();if(here===0)lab();else expeditionLab();}]);
+ }else if((here===0&&state.master)||done){
+   next='Pick another area or open a fresh survey site here. Your banked finds stay in the museum.';
+   for(const i of [1,2,FOREST,0])if(i!==here&&canLaunch(i))choices.push([areaName(i),()=>{close();switchExpedition(i);}]);
+ }else{
+   next=here===0?'Start a fresh survey site to find the missing layers. Bank one fossil from each of layers A, B, and C.':'Start a fresh survey site, then bring a fossil back safely to open the field check.';
+ }
+ choices.push(['New survey site',()=>{close();$('newsite').click();}],['Stay at base',close]);
+ dialog('Survey site cleared','You recovered the last fossil in the part of this site you can explore. '+next,choices);
+}
 const areaName=i=>expeditions[i].title.split(' · ').slice(1).join(' · ');
 function renderNextExpedition(){
  const here=state.expedition, atBase=y===0&&cargo.length===0, done=state.completed.includes(here);
@@ -1133,8 +1157,8 @@ if(rescue){
     '<strong>Why:</strong> At '+returnDepth+' m, you had '+fuelText(remainingFuel)+' fuel left. A safe return needed '+fuelText(requiredFuel)+'. You were '+(requiredFuel-remainingFuel<.01?'less than 0.01':fuelText(requiredFuel-remainingFuel))+' fuel short.'
     +'<br><br>'+specimenResult+'<br>'+creditResult+missedBonus
     +'<br><br><strong>Next dive:</strong> Watch the return reserve on your fuel meter. Head back before you dip below it.',
-    [['Continue at base',close]]);
-}}
+    [['Continue at base',()=>{close();showClearedSite();}]]);
+}else showClearedSite();}
 function scan(){if(paused||inMuseum||inWorkshop)return;if(fuel<2){say('Scanning costs 2 fuel. Return to base to refuel.');return}fuel-=2;scanUntil=performance.now()+3500;showSurvey(findSurveySignals());refresh();const mine=$('mineScene');if(cv.getBoundingClientRect && mine.scrollIntoView){const view=cv.getBoundingClientRect(),dock=$('drillDock').getBoundingClientRect();if(mine.getBoundingClientRect().top>4 && dock.top-view.top<view.height*.58)mine.scrollIntoView({block:'start',behavior:'instant'});}say('Scanner active: compare the fuel needed to dig and return.',radioCalled?null:'radio');radioCalled=true;playEffect('scan')}
 const strataPaint=[
   ['#a88359','#76593e','#d6b986','#876846','#705845'],
@@ -1209,7 +1233,7 @@ function reportDiscovery(id,siteLayer,deepSurvey=false){
    ?siteLayer>=0&&siteLayer<3&&!state.layers.includes(siteLayer)&&!earlier.some(f=>f.l===siteLayer)
    :!expeditionEvidence()&&earlier.length===0;
  playEffect(rare?'rare':'find');
- if(!firstOfType&&!fieldLead&&!deepSurvey){
+ if(!firstOfType&&!fieldLead&&!deepSurvey&&siteFossilsRemain()){
    flashCargoNotice('Added to cargo: '+name+' · '+cargo.length+'/'+cap());
    return;
  }
@@ -1271,6 +1295,7 @@ function showDiscovery(id,depth,spokenCaption='',deepSurvey=false){
   add('p',exhibitFacts[id]);
   add('p',(inForest()?(depth===0?'Found at the surface in the Petrified Forest.':'Found in the Petrified Forest at '+depth+' simulated meters.'):'Found in Stratum '+String.fromCharCode(65+stratum)+' at '+depth+' simulated meters.')+' Bank it at base to add it to the museum.','discoveryMeta');
   if(deepSurvey)add('p','Deep survey specimen. Return safely to claim the 120 RC bonus.','discoveryMeta');
+  if(!siteFossilsRemain())add('p','That was the last fossil you could reach at this survey site. Return to base to bank it and see what to do next.','discoveryMeta');
   const caption=add('p',spokenCaption,'dialogCaption gold');
   caption.setAttribute?.('aria-live','polite');
   const resume=add('button','Continue');
@@ -1506,5 +1531,5 @@ document.querySelectorAll('[data-dir]').forEach(b=>{
  };
  b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>keys.delete(pointerKey);
  b.onclick=e=>{if(e.detail===0&&!e.pointerType)stepDrill(dx,dy)};
-});$('curator').onclick=openMuseum;$('galleryWing').onclick=()=>{if(inMuseum&&!paused)renderMuseumWing(galleryIds!==FOREST_IDS)};$('enterWorkshop').onclick=openWorkshop;$('leaveWorkshop').onclick=closeWorkshop;$('leaveMuseum').onclick=closeMuseum;$('galleryLeft').onclick=()=>museumMove(-1,0);$('galleryRight').onclick=()=>museumMove(1,0);$('galleryUp').onclick=()=>museumMove(0,-1);$('galleryDown').onclick=()=>museumMove(0,1);$('inspectCase').onclick=inspectGallery;$('tradeSelect').onchange=()=>{$('sellDuplicate').disabled=!$('tradeSelect').value};$('sellDuplicate').onclick=sellDuplicate;$('openPack').onclick=askPack;$('claim').onclick=()=>{if(inMuseum||y!==0||state.safeRuns<(state.contracts+1)*2)return;state.contracts++;state.bank+=120;save();refresh();say('Excellent fieldwork! Survey contract complete. +120 RC.')};$('scan').onclick=scan;$('return').onclick=bankCargo;$('lab').onclick=()=>state.expedition===0?lab():expeditionLab();$('expedition').onchange=e=>{if(!switchExpedition(Number(e.target.value)))refresh()};$('newsite').onclick=()=>{if(inMuseum||y!==0||cargo.length){say('Return to base first.');return}generate();say('New randomized survey site ready.');};$('sound').onclick=()=>{sound=!sound;try{localStorage.setItem('fh-effects',sound?'on':'off')}catch{}renderEffectsButton();syncEffectsVolume()};$('voice').onclick=()=>{if(!voiceAvailable)return;voiceEnabled=!voiceEnabled;try{localStorage.setItem('fh-mentor-voice',voiceEnabled?'on':'off')}catch{}if(!voiceEnabled&&voiceClip)voiceClip.pause();renderVoiceButton();};$('volume').oninput=()=>{if(voiceClip)voiceClip.volume=Number($('volume').value)/100};$('reset').onclick=()=>{if(inMuseum)return;dialog('Reset progress?','This deletes your local museum, upgrades and records.',[['Reset',()=>{try{localStorage.removeItem('fh-deep-v03')}catch(e){}location.reload()}],['Cancel',close]])};if(!Array.isArray(state.completed))state.completed=[];if(!Array.isArray(state.evidence))state.evidence=[];if(!Array.isArray(state.rareNarration))state.rareNarration=[];if(!state.exchange||typeof state.exchange!=='object'||Array.isArray(state.exchange))state.exchange={};if(!Number.isInteger(state.regularPacks)||state.regularPacks<0||state.regularPacks>RARE_AFTER)state.regularPacks=0;if(!canLaunch(state.expedition))state.expedition=0;start();requestAnimationFrame(frame);
+});$('curator').onclick=openMuseum;$('galleryWing').onclick=()=>{if(inMuseum&&!paused)renderMuseumWing(galleryIds!==FOREST_IDS)};$('enterWorkshop').onclick=openWorkshop;$('leaveWorkshop').onclick=closeWorkshop;$('leaveMuseum').onclick=closeMuseum;$('galleryLeft').onclick=()=>museumMove(-1,0);$('galleryRight').onclick=()=>museumMove(1,0);$('galleryUp').onclick=()=>museumMove(0,-1);$('galleryDown').onclick=()=>museumMove(0,1);$('inspectCase').onclick=inspectGallery;$('tradeSelect').onchange=()=>{$('sellDuplicate').disabled=!$('tradeSelect').value};$('sellDuplicate').onclick=sellDuplicate;$('openPack').onclick=askPack;$('claim').onclick=()=>{if(inMuseum||y!==0||state.safeRuns<(state.contracts+1)*2)return;state.contracts++;state.bank+=120;save();refresh();say('Excellent fieldwork! Survey contract complete. +120 RC.')};$('scan').onclick=scan;$('return').onclick=bankCargo;$('lab').onclick=()=>state.expedition===0?lab():expeditionLab();$('expedition').onchange=e=>{if(!switchExpedition(Number(e.target.value)))refresh()};$('newsite').onclick=()=>{if(inMuseum||y!==0||cargo.length){say('Return to base first.');return}generate();refresh();say('New randomized survey site ready.');};$('sound').onclick=()=>{sound=!sound;try{localStorage.setItem('fh-effects',sound?'on':'off')}catch{}renderEffectsButton();syncEffectsVolume()};$('voice').onclick=()=>{if(!voiceAvailable)return;voiceEnabled=!voiceEnabled;try{localStorage.setItem('fh-mentor-voice',voiceEnabled?'on':'off')}catch{}if(!voiceEnabled&&voiceClip)voiceClip.pause();renderVoiceButton();};$('volume').oninput=()=>{if(voiceClip)voiceClip.volume=Number($('volume').value)/100};$('reset').onclick=()=>{if(inMuseum)return;dialog('Reset progress?','This deletes your local museum, upgrades and records.',[['Reset',()=>{try{localStorage.removeItem('fh-deep-v03')}catch(e){}location.reload()}],['Cancel',close]])};if(!Array.isArray(state.completed))state.completed=[];if(!Array.isArray(state.evidence))state.evidence=[];if(!Array.isArray(state.rareNarration))state.rareNarration=[];if(!state.exchange||typeof state.exchange!=='object'||Array.isArray(state.exchange))state.exchange={};if(!Number.isInteger(state.regularPacks)||state.regularPacks<0||state.regularPacks>RARE_AFTER)state.regularPacks=0;if(!canLaunch(state.expedition))state.expedition=0;start();requestAnimationFrame(frame);
 </script></html>
