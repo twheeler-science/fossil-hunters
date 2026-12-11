@@ -46,7 +46,7 @@
 .trailhead.west b{color:#ffe06e}.trailhead.east b{color:#ffa398}
 .trailhead[aria-pressed=true]{outline:2px solid #f5e7b5;outline-offset:-3px}
 .trailheadsHint{grid-column:1/-1;margin:0;font-size:.78rem}
-</style><section class="welcome" id="welcomeScreen" aria-labelledby="welcomeTitle">
+.fieldLog{border:1px solid #547278;border-radius:7px;margin:10px 0;padding:10px}.fieldLog summary{cursor:pointer;color:#ffdfa0;font-weight:700}.fieldLog ol{padding:0;list-style:none}.fieldLog li{display:grid;grid-template-columns:5.5rem minmax(0,1fr);align-items:center;gap:.5rem;min-height:42px;padding:.28rem .55rem;border:1px solid #5a777a;color:#f5fafa}.fieldLog li:nth-child(1){background:#403f33}.fieldLog li:nth-child(2){background:#353b49}.fieldLog li:nth-child(3){background:#443544}.fieldLog li:nth-child(4){background:#293f42}.fieldLog p{margin:.5rem 0}.fieldLog button{margin-top:.2rem}.fieldLog .fieldLogAxis{color:#d3e4e4;font-weight:700}</style><section class="welcome" id="welcomeScreen" aria-labelledby="welcomeTitle">
 <svg class="welcomeLandscape" aria-hidden="true" viewBox="0 0 960 640" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="welcomeSky" x2="1" y2="1"><stop stop-color="#152e3a"/><stop offset="1" stop-color="#0c141c"/></linearGradient></defs><path fill="url(#welcomeSky)" d="M0 0h960v640H0z"/><circle fill="#f0bd67" cx="775" cy="125" r="39" opacity=".7"/><path fill="#233c43" d="M0 274l152-83 135 39 126-98 119 110 144-10 113-76 171 70v414H0z"/><path fill="#41504a" d="M0 328l181-64 151 48 149-36 146 46 151-63 182 38v343H0z"/><path fill="#695740" d="M0 390l184-43 144 36 161-24 159 27 139-49 173 26v277H0z"/><path fill="#483f37" d="M0 472l162-30 170 40 219-42 112 23 155-36 142 28v185H0z"/><path fill="#27333a" d="M0 566l218-41 157 28 202-28 163 32 220-49v132H0z"/><path d="M0 418l180-39 149 35 164-32 151 31 137-42 179 18M0 498l163-30 173 42 214-40 114 23 155-37 141 28" stroke="#c19a68" stroke-width="3" opacity=".35" fill="none"/></svg>
 <div class="welcomeCard"><p class="welcomeKicker">Steno Institute · Field Operations</p>
 <h1 id="welcomeTitle">Fossil Hunters</h1>
@@ -92,7 +92,7 @@
 </details><div id="galleryFloor" class="galleryFloor" aria-label="Museum floor plan"></div>
 <div class="controls"><button id="galleryLeft">Move left</button><button id="galleryUp">Move up</button><button id="galleryDown">Move down</button><button id="galleryRight">Move right</button><button id="inspectCase">Inspect case</button></div>
 <p id="galleryPosition" class="muted" aria-live="polite"></p><div class="exhibitLabel" aria-live="polite"><b id="exhibitTitle">Exhibit label</b><p id="exhibitText">Inspect a case to read about the specimen and its evidence.</p></div><section class="specimenExchange" aria-labelledby="exchangeTitle"><h3 id="exchangeTitle">Specimen Exchange</h3><p>Keep the first of each specimen for the museum. Sell extras for research credits (RC).</p><div class="tradeControls"><label for="tradeSelect">Duplicates</label> <select id="tradeSelect"></select><button id="sellDuplicate">Sell duplicate</button></div><p class="tradeMeta" id="rangeNote">One specimen per pack. 15% Rare, 85% Common or Uncommon. If four packs in a row aren’t Rare, the next one is guaranteed Rare.</p><div class="packPrompt"><button id="openPack">Open specimen pack · 140 RC</button><span id="exchangeBalance"></span></div><p id="exchangeStatus" class="exchangeStatus" aria-live="polite"></p></section>
-</section></section><aside id="siderail"><div class="panel"><h2>Mission board</h2><label for="expedition">Expedition</label> <select id="expedition"></select><p id="expeditionBrief"></p><details class="digGuide"><summary>Field guide · where to look</summary><p id="digNote"></p><p>Common · Uncommon · Rare · Ultra Rare · Legendary. These are game tiers, not ratings of real fossils. Ultra Rare and Legendary finds come from fieldwork, not packs.</p></details><p id="canyonRoutes" class="muted" hidden><b>West seam:</b> Choose the west trailhead at camp to follow the lit survey tunnel to a shallow fossil at 35 m. <b>East pocket:</b> The ridge blocks crossing from 30 to 105 m. Cross at 25 m or shallower, or at 110 m or deeper. Scan before committing fuel.</p><p id="canyonOptional" class="muted" hidden></p><p id="mission"></p><button id="lab">Research lab</button><details id="campEvidence" class="campEvidence" hidden><summary>Quick field question (optional)</summary><p>These finds came from rock layers in the game’s undisturbed model. Select them from the older layer to the younger layer.</p><div class="campOptions" id="campOptions"></div><p id="campEvidenceFeedback" role="status"></p></details><p id="contract"></p><button id="claim">Claim survey contract</button><p id="permit"></p><p id="reserve" class="muted"></p></div><div class="panel"><h2>Workshop</h2><button id="enterWorkshop" type="button">Enter Rig Workshop</button><p class="muted" id="rigActive">Trail Rig equipped.</p><p class="muted">Switch rigs and upgrade gear in the Workshop.</p></div><div class="panel"><h2>Personal museum</h2><button id="curator">Enter Fossil Museum</button><p id="collection"></p></div><button id="newsite">New survey site</button> <button id="reset">Reset save</button></aside></div></main><div class="overlay" id="overlay" hidden><div class="dialog" id="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title"></div></div><script>
+</section></section><aside id="siderail"><div class="panel"><h2>Mission board</h2><label for="expedition">Expedition</label> <select id="expedition"></select><p id="expeditionBrief"></p><details id="layerFieldLog" class="fieldLog" hidden><summary>Field log: Read the layers</summary><p>This model shows an undisturbed outcrop. Your field finds are grouped by their recorded layer labels. Exchange specimens and forest finds are not field evidence here.</p><p class="fieldLogAxis">Top of the outcrop</p><ol id="layerFieldRows" aria-label="Rock layers ordered from top to bottom"></ol><p class="fieldLogAxis">Bottom of the outcrop</p><p id="layerFieldPrompt"></p><button id="layerReasonBtn" type="button" aria-expanded="false" aria-controls="layerFieldReason">Check the reasoning</button><p id="layerFieldReason" hidden></p></details><details class="digGuide"><summary>Field guide · where to look</summary><p id="digNote"></p><p>Common · Uncommon · Rare · Ultra Rare · Legendary. These are game tiers, not ratings of real fossils. Ultra Rare and Legendary finds come from fieldwork, not packs.</p></details><p id="canyonRoutes" class="muted" hidden><b>West seam:</b> Choose the west trailhead at camp to follow the lit survey tunnel to a shallow fossil at 35 m. <b>East pocket:</b> The ridge blocks crossing from 30 to 105 m. Cross at 25 m or shallower, or at 110 m or deeper. Scan before committing fuel.</p><p id="canyonOptional" class="muted" hidden></p><p id="mission"></p><button id="lab">Research lab</button><details id="campEvidence" class="campEvidence" hidden><summary>Quick field question (optional)</summary><p>These finds came from rock layers in the game’s undisturbed model. Select them from the older layer to the younger layer.</p><div class="campOptions" id="campOptions"></div><p id="campEvidenceFeedback" role="status"></p></details><p id="contract"></p><button id="claim">Claim survey contract</button><p id="permit"></p><p id="reserve" class="muted"></p></div><div class="panel"><h2>Workshop</h2><button id="enterWorkshop" type="button">Enter Rig Workshop</button><p class="muted" id="rigActive">Trail Rig equipped.</p><p class="muted">Switch rigs and upgrade gear in the Workshop.</p></div><div class="panel"><h2>Personal museum</h2><button id="curator">Enter Fossil Museum</button><p id="collection"></p></div><button id="newsite">New survey site</button> <button id="reset">Reset save</button></aside></div></main><div class="overlay" id="overlay" hidden><div class="dialog" id="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title"></div></div><script>
 'use strict';
 const $=id=>document.getElementById(id),cv=$('world'),ctx=cv.getContext('2d'),W=20,H=100,T=30;
 const catalog=[['Fern impression','🌿','Common',0,65],['Plant stem','🌱','Uncommon',0,100],['Ammonite','🐚','Common',1,85],['Belemnite','◆','Rare',1,160],['Trilobite','◉','Common',2,110],['Brachiopod','◈','Uncommon',2,145],['Crinoid fragment','✳','Rare',3,200],['Stromatolite','◎','Legendary',3,240],['Petrified wood','▰','Common',0,70],['Ginkgo leaf impression','❧','Uncommon',0,125],['Petrified conifer cone','◆','Ultra Rare',1,185]];
@@ -852,6 +852,33 @@ function renderDrillHud(){
  $('cargoGauge').dataset.warning=String(cargo.length>=capacity);
  $('hudCargoNote').textContent=cargo.length>=capacity?'Hold full':capacity-cargo.length+' slots free';
 }
+function layerLogData(catalog,fieldCount){
+ const rows=Array.from({length:4},()=>[]);
+ ORIGINAL_IDS.forEach(id=>{if(fieldCount(id)>0)rows[catalog[id][3]].push(catalog[id][0]);});
+ const filled=rows.flatMap((row,i)=>row.length?[i]:[]);
+ return {rows,filled};
+}
+function renderLayerFieldLog(){
+ const panel=$('layerFieldLog'),rowsEl=$('layerFieldRows'),btn=$('layerReasonBtn'),reason=$('layerFieldReason');
+ const atCamp=y===0&&!cargo.length&&!inMuseum&&!inWorkshop;
+ if(!atCamp){panel.open=false;panel.hidden=true;return;}
+ const {rows,filled}=layerLogData(catalog,fieldCount);
+ if(filled.length<2){panel.hidden=true;return;}
+ panel.hidden=false;
+ const key=JSON.stringify(rows);
+ if(panel.dataset.log===key)return;
+ panel.dataset.log=key;reason.hidden=true;btn.setAttribute('aria-expanded','false');btn.textContent='Check the reasoning';
+ const stratum=i=>'Stratum '+String.fromCharCode(65+i);
+ rowsEl.replaceChildren(...rows.map((samples,i)=>{
+   const li=document.createElement('li'),name=document.createElement('strong'),value=document.createElement('span');
+   name.textContent=stratum(i);value.textContent=samples.length?samples.join(', '):'No field specimen recorded';
+   li.append(name,value);return li;
+ }));
+ const top=filled[0],bottom=filled[filled.length-1];
+ $('layerFieldPrompt').textContent='You logged '+rows[top][0]+' and '+rows[bottom][0]+'. Which rock layer formed first? What evidence tells you?';
+ reason.textContent=stratum(bottom)+' formed first because it lies below '+stratum(top)+' in this undisturbed model. The fossils mark the layers you sampled. Their rarity does not tell you age, and the model does not give an age in years.';
+ btn.onclick=()=>{reason.hidden=!reason.hidden;btn.setAttribute('aria-expanded',String(!reason.hidden));btn.textContent=reason.hidden?'Check the reasoning':'Hide the reasoning';};
+}
 function renderCampEvidence(){
  const panel=$('campEvidence'),options=$('campOptions'),feedback=$('campEvidenceFeedback');
  if(y!==0||cargo.length>0||inMuseum||inWorkshop||state.campEvidenceDone){
@@ -899,7 +926,7 @@ function lineUpTrail(col){
 }
 $('westTrail').onclick=()=>lineUpTrail(canyonWest.x);
 $('eastTrail').onclick=()=>lineUpTrail(canyonPocket.x);
-function refresh(){renderCampEvidence();renderTrailheads();const picker=$('expedition');const unlocked=expeditions.map((e,i)=>canLaunch(i)?'1':'0').join('');
+function refresh(){renderLayerFieldLog();renderCampEvidence();renderTrailheads();const picker=$('expedition');const unlocked=expeditions.map((e,i)=>canLaunch(i)?'1':'0').join('');
 if($('digNote').textContent!==digNotes[state.expedition])$('digNote').textContent=digNotes[state.expedition];
 if(picker.dataset.unlocked!==unlocked){picker.replaceChildren(...expeditions.map((e,i)=>{const option=document.createElement('option');option.value=i;option.textContent=e.title+(canLaunch(i)?'':(i===FOREST?' (earn the deep survey permit)':' (locked)'));option.disabled=!canLaunch(i);return option}));picker.dataset.unlocked=unlocked}
 picker.value=state.expedition;picker.disabled=y!==0||cargo.length>0;$('expeditionBrief').textContent=selected().brief;
