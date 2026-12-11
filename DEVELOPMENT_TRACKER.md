@@ -241,3 +241,8 @@
 - Added a visible Next step panel with layer progress, exact unlock requirements, and direct buttons for available checks and areas. The Deep Survey Permit still opens Across the Canyon and Petrified Forest; the Canyon check still opens Between the Marks.
 - Recovering the last fossil the current permit can reach adds a return-to-base cue. Banking that find opens a once-per-site prompt with the applicable check, destination, or a fresh survey site. No new unlock requirement, save-key change, or production deployment.
 - The packed teacher build passed desktop and 390 px touch Chromium: fresh first find, saved layer checkpoint, real Research Lab and Canyon checks, next-area buttons, reload, and a controlled last-fossil prompt followed by a new site. Managed Chromebook and physical iPhone not tested.
+
+## December 11: Canyon camp rig choice
+
+- Canyon trailheads now compare the Trail, Scout, and Deep Bore using each rig's own installed upgrades, with live fuel budgets for the west and direct east runs. The short west route suits the Trail, the Scout can find the optional pocket from the center shaft sooner, and Deep Bore trades cargo capacity for lower drilling fuel. No route, reward, or cosmetic is exclusive to a rig. Swaps are free at camp, leave the excavation unchanged, and preserve individual upgrade levels.
+- Browser-tested in the exact packed teacher build on desktop and 390 px touch: Trail banked a west find, Scout saw the real east pocket at 110 m from center, Deep Bore banked the direct east bonus, and free switching preserved progress and upgraded Trail cargo through reload. Previous next-area and cleared-site test passed again. Managed Chromebook and physical iPhone not tested. Student production unchanged.
