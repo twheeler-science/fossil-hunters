@@ -48,6 +48,7 @@
 .trailheadsHint{grid-column:1/-1;margin:0;font-size:.78rem}
 .fieldLog{border:1px solid #547278;border-radius:7px;margin:10px 0;padding:10px}.fieldLog summary{cursor:pointer;color:#ffdfa0;font-weight:700}.fieldLog ol{padding:0;list-style:none}.fieldLog li{display:grid;grid-template-columns:5.5rem minmax(0,1fr);align-items:center;gap:.5rem;min-height:42px;padding:.28rem .55rem;border:1px solid #5a777a;color:#f5fafa}.fieldLog li:nth-child(1){background:#403f33}.fieldLog li:nth-child(2){background:#353b49}.fieldLog li:nth-child(3){background:#443544}.fieldLog li:nth-child(4){background:#293f42}.fieldLog p{margin:.5rem 0}.fieldLog button{margin-top:.2rem}.fieldLog .fieldLogAxis{color:#d3e4e4;font-weight:700}.nextExpedition{border:1px solid #52797c;border-left:4px solid #e2bb72;background:#17282b;border-radius:8px;padding:.55rem .7rem;margin:.6rem 0;color:#f0f7f6}.nextExpedition p{margin:.25rem 0}.nextExpedition strong{color:#ffdfa0}.nextExpedition button{margin:.25rem .35rem .1rem 0}.nextExpedition small{color:#d1e4e3}.nextExpedition details{margin-top:.35rem}.nextExpedition summary{cursor:pointer}.nextExpedition ul{margin:.4rem 0;padding-left:1.2rem}.canyonLoadout{grid-column:1/-1;border:1px solid #52797c;border-radius:8px;background:#17282b;padding:.55rem .65rem}.canyonLoadout summary{cursor:pointer;font-weight:700;color:#ffdfa0}.canyonLoadout[open] summary{margin-bottom:.4rem}.canyonLoadout p{margin:.3rem 0}.canyonLoadoutChoices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr));gap:.5rem}.canyonRig{display:grid;gap:.3rem;border:1px solid #537476;border-radius:7px;padding:.5rem}.canyonRig[data-active="true"]{border-color:#ffdfa0}.canyonRig small{color:#daebeb}.canyonRig button{margin:0;min-height:38px}.canyonRig button[aria-pressed="true"]{border-color:#ffdfa0}
 .drillObjective{font-size:.78rem;margin:0 0 4px;color:#f8dda6;text-align:center;line-height:1.2}
+.campNext{display:block;margin:0 auto 4px;padding:5px 10px;font-weight:700;background:#f5ce77;border-color:#ffde8d;color:#14292a;font-size:.83rem;min-height:30px}.campNext:hover{background:#ffe4a6}.campNext[hidden]{display:none}
 .expeditionUnlock > button:first-of-type{width:100%;font-weight:800;color:#14292a;background:#f5ce77;border-color:#ffde8d}
 </style><section class="welcome" id="welcomeScreen" aria-labelledby="welcomeTitle">
 <svg class="welcomeLandscape" aria-hidden="true" viewBox="0 0 960 640" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="welcomeSky" x2="1" y2="1"><stop stop-color="#152e3a"/><stop offset="1" stop-color="#0c141c"/></linearGradient></defs><path fill="url(#welcomeSky)" d="M0 0h960v640H0z"/><circle fill="#f0bd67" cx="775" cy="125" r="39" opacity=".7"/><path fill="#233c43" d="M0 274l152-83 135 39 126-98 119 110 144-10 113-76 171 70v414H0z"/><path fill="#41504a" d="M0 328l181-64 151 48 149-36 146 46 151-63 182 38v343H0z"/><path fill="#695740" d="M0 390l184-43 144 36 161-24 159 27 139-49 173 26v277H0z"/><path fill="#483f37" d="M0 472l162-30 170 40 219-42 112 23 155-36 142 28v185H0z"/><path fill="#27333a" d="M0 566l218-41 157 28 202-28 163 32 220-49v132H0z"/><path d="M0 418l180-39 149 35 164-32 151 31 137-42 179 18M0 498l163-30 173 42 214-40 114 23 155-37 141 28" stroke="#c19a68" stroke-width="3" opacity=".35" fill="none"/></svg>
@@ -74,7 +75,7 @@
 <p class="muted">Switch for free at camp. Each rig keeps its upgrades. Either trail is open to every rig.</p>
 <div id="canyonRigChoices" class="canyonLoadoutChoices" role="group" aria-label="Canyon rigs"></div>
 <p id="canyonLoadoutStatus" role="status" aria-atomic="true"></p>
-</details></section><canvas id="world" tabindex="-1" width="600" height="480" aria-label="Side view of mining site"></canvas><div class="drillDock" id="drillDock"><p id="drillObjective" class="drillObjective" aria-live="polite" hidden></p><div class="controls drillControls" aria-label="Drill controls"><button data-dir="-1,0">◀ Left</button><button data-dir="0,1">▼ Drill</button><button data-dir="1,0">Right ▶</button><button data-dir="0,-1">▲ Up</button><button id="scan">Scan</button><button id="return">Return to base</button></div><p id="cargoNotice" class="cargoNotice" role="status" aria-atomic="true"></p><p class="muted drillKeys">Arrows or WASD: Move and drill. Space: Scan. R: Return. 1 tile = 5 simulated m.</p></div></div><section id="workshop" class="workshop" hidden tabindex="-1" aria-labelledby="workshopTitle">
+</details></section><canvas id="world" tabindex="-1" width="600" height="480" aria-label="Side view of mining site"></canvas><div class="drillDock" id="drillDock"><p id="drillObjective" class="drillObjective" aria-live="polite" hidden></p><button type="button" id="campNext" class="campNext" hidden></button><div class="controls drillControls" aria-label="Drill controls"><button data-dir="-1,0">◀ Left</button><button data-dir="0,1">▼ Drill</button><button data-dir="1,0">Right ▶</button><button data-dir="0,-1">▲ Up</button><button id="scan">Scan</button><button id="return">Return to base</button></div><p id="cargoNotice" class="cargoNotice" role="status" aria-atomic="true"></p><p class="muted drillKeys">Arrows or WASD: Move and drill. Space: Scan. R: Return. 1 tile = 5 simulated m.</p></div></div><section id="workshop" class="workshop" hidden tabindex="-1" aria-labelledby="workshopTitle">
 <div class="galleryHead"><div><small class="gold">STENO INSTITUTE · SERVICE GARAGE</small><h2 id="workshopTitle">Rig Workshop</h2></div><button id="leaveWorkshop" type="button">Back to base</button></div>
 <section class="loadout" aria-labelledby="rigLoadoutTitle"><h3 id="rigLoadoutTitle">Choose a rig</h3><p class="muted">Equip a rig below. Switching is free at base. Each rig keeps its own upgrades.</p><div id="rigChoices" class="rigChoices" role="group" aria-label="Rig choices"></div><p id="rigStats" class="rigStats"></p></section><svg class="shopRig" id="shopRig" viewBox="0 0 640 212" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
 <defs><linearGradient id="chromaStripe"><stop stop-color="#78e4e1"/><stop offset=".5" stop-color="#c69cff"/><stop offset="1" stop-color="#ff9abe"/></linearGradient><linearGradient id="auroraStripe"><stop stop-color="#59edc1"/><stop offset=".52" stop-color="#6399ff"/><stop offset="1" stop-color="#ffc978"/></linearGradient><linearGradient id="garageWall" x2="0" y2="1"><stop stop-color="#34454c"/><stop offset="1" stop-color="#172125"/></linearGradient><pattern id="hazard" width="24" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path fill="#c59852" d="M0 0h12v16H0z"/><path fill="#242f34" d="M12 0h12v16H12z"/></pattern></defs>
@@ -645,7 +646,9 @@ const returning=state.runs>0||state.best>0||state.bank>0||Object.keys(state.muse
 if(returning){
  $('enterMine').textContent='Continue Expedition';
  $('welcomeAssignment').textContent='Ready for another expedition? Check the mission board, pick a route, and leave enough fuel to get back.';
- $('welcomeMeta').textContent='Your saved field progress is ready. Music is optional.';
+ const nextLabel=state.expedition===0?(state.master?'Launch Across the Canyon':firstSurveyReady()?'Start field check':''):state.expedition===1?(state.completed.includes(1)?'Go to Between the Marks':state.evidence.includes(1)?'Open Rock-Layer Mystery':''):'';
+ if(nextLabel)$('welcomeAssignment').textContent='Back at base. Next: '+nextLabel+'.';
+ $('welcomeMeta').textContent='Banked fossils and permits are saved. Unbanked cargo and tunnels do not carry over.';
 }
 $('introMusic').onclick=()=>{
  introPlaying=!introPlaying;
@@ -662,7 +665,11 @@ $('enterMine').onclick=()=>{
  welcomeOpen=false;introPlaying=false;
  $('welcomeScreen').hidden=true;$('gameMain').hidden=false;$('gameMain').inert=false;
  startMusic();tickMusic();
- window.scrollTo(0,0);$('world').focus({preventScroll:true});
+ window.scrollTo(0,0);
+ const next=$('campNext');
+ if(next.hidden)$('world').focus({preventScroll:true});
+ else{next.scrollIntoView({block:'nearest',behavior:'instant'});next.focus({preventScroll:true});}
+
 };
 let fxBus=null,fxNoise=null,fxConnected=false,fxTarget=0,lastFx='',fxCount=0;
 try{
@@ -847,7 +854,10 @@ if(state.expedition===1){
 }}
 function start(announce=true){clearCargoNotice();x=10;y=0;fuel=maxFuel();cargo=[];warnedFuel=warnedDepth=radioCalled=false;generate();refresh();if(announce)say('Every fossil has a story. Return before fuel runs low.')}
 function renderDrillHud(){
- const objective=$('drillObjective'),goal=currentObjective();
+ const objective=$('drillObjective'),goal=cargo.length?'Return to base to save these finds.':currentObjective();
+ const button=$('campNext'),action=y===0&&!cargo.length?campAction():null;
+ button.hidden=!action;
+ if(action&&button.textContent!==action[0])button.textContent=action[0];
  objective.hidden=!goal;
  if(objective.textContent!==goal)objective.textContent=goal;
  $('rigActive').textContent=activeRig().name+' equipped · '+(surveyRange()*5)+' m scan';
@@ -996,7 +1006,19 @@ function lineUpTrail(col){
 $('westTrail').onclick=()=>lineUpTrail(canyonWest.x);
 $('eastTrail').onclick=()=>lineUpTrail(canyonPocket.x);
 let clearedSiteNotice=-1;
-const firstSurveyReady=()=>state.expedition===0&&!state.master&&[0,1,2].every(i=>state.layers.includes(i));
+function firstSurveyReady(){return state.expedition===0&&!state.master&&[0,1,2].every(i=>state.layers.includes(i));}
+function campAction(){
+ if(firstSurveyReady())return ['Start field check',()=>lab(0,true)];
+ if(state.expedition===0&&state.master)return ['Launch Across the Canyon',()=>switchExpedition(1)];
+ if(state.expedition===1&&!state.completed.includes(1)&&expeditionEvidence())return ['Open Rock-Layer Mystery',()=>expeditionLab()];
+ if(state.expedition===1&&canLaunch(2))return ['Go to Between the Marks',()=>switchExpedition(2)];
+ return null;
+}
+$('campNext').onclick=()=>{
+ if(welcomeOpen||paused||inWorkshop||inMuseum||y!==0||cargo.length)return;
+ campAction()?.[1]();
+ if($('campNext').hidden&&!paused)$('world').focus({preventScroll:true});
+};
 function currentObjective(){
  const missing=['A','B','C'].filter((_,i)=>!state.layers.includes(i));
  if(state.expedition===0)return state.master?'Next expedition: Across the Canyon':missing.length?'Bank fossils from strata '+missing.join(', ')+' ('+(3-missing.length)+'/3 logged)':'Return to base for the field check';
@@ -1042,7 +1064,7 @@ function renderNextExpedition(){
  let next,actions=[];
  if(!state.master){
    next=missing.length?'First Descent: '+(3-missing.length)+'/3 layers logged. Bring back a fossil from '+(missing.length===1?'layer ':'layers ')+missing.join(', ')+'. Then pass the Research Lab field check to unlock new rigs and dig sites.':'All 3 layers logged. Pass the Research Lab field check to unlock Scout, Deep Bore, Across the Canyon, and Petrified Forest.';
-   if(!missing.length)actions=[['Start field check',()=>lab(0,true)],['Practice in the Research Lab',()=>lab()]];
+   if(!missing.length)actions=[['Field check at base',()=>lab(0,true)],['Practice in the Research Lab',()=>lab()]];
    actions.push(['Preview Scout and Deep Bore',openWorkshop]);
  }else if(here===0){
    next='Deep Survey Permit earned. Scout and Deep Bore are ready to equip for free. Compare them in the Workshop or at Canyon camp.';
