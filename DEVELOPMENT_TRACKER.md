@@ -250,3 +250,8 @@
 ### Student rollout
 
 Tim approved the Canyon rig feature for the existing student URL. Ported only that feature to the student build, not other teacher-preview changes. The exact candidate passed desktop/touch play and a same-origin old-to-new fixture for credits, museum, expedition progress, paint and rig upgrades. The public host returned the matching tested artifact. No Classroom repost, storage change, or managed Chromebook test.
+
+## December 11: make rig unlocks visible (development branch)
+
+- First Descent now points to the locked Scout and Deep Bore cards before the Deep Survey Permit. The permit result names their tradeoffs and where to equip them. The Canyon camp introduces the comparison even when collapsed on a phone. The permit already unlocks both rigs and Canyon together; no new rig gate, balance change, or save migration.
+- Exact packed Chromium at desktop, 390 px, and 320 px verified locked preview, permit, actionable compare/equip controls and the existing next-area flow. The separate Canyon desktop/touch regression verified each of the three route advantages and save preservation. Source `c829f5d`, test `a842b51`. Staged on the development branch only; hosted teacher preview, live student game, and Classroom unchanged. Managed Chromebook and physical iPhone not tested.
