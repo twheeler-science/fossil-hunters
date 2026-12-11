@@ -46,7 +46,7 @@
 .trailhead.west b{color:#ffe06e}.trailhead.east b{color:#ffa398}
 .trailhead[aria-pressed=true]{outline:2px solid #f5e7b5;outline-offset:-3px}
 .trailheadsHint{grid-column:1/-1;margin:0;font-size:.78rem}
-.fieldLog{border:1px solid #547278;border-radius:7px;margin:10px 0;padding:10px}.fieldLog summary{cursor:pointer;color:#ffdfa0;font-weight:700}.fieldLog ol{padding:0;list-style:none}.fieldLog li{display:grid;grid-template-columns:5.5rem minmax(0,1fr);align-items:center;gap:.5rem;min-height:42px;padding:.28rem .55rem;border:1px solid #5a777a;color:#f5fafa}.fieldLog li:nth-child(1){background:#403f33}.fieldLog li:nth-child(2){background:#353b49}.fieldLog li:nth-child(3){background:#443544}.fieldLog li:nth-child(4){background:#293f42}.fieldLog p{margin:.5rem 0}.fieldLog button{margin-top:.2rem}.fieldLog .fieldLogAxis{color:#d3e4e4;font-weight:700}</style><section class="welcome" id="welcomeScreen" aria-labelledby="welcomeTitle">
+.fieldLog{border:1px solid #547278;border-radius:7px;margin:10px 0;padding:10px}.fieldLog summary{cursor:pointer;color:#ffdfa0;font-weight:700}.fieldLog ol{padding:0;list-style:none}.fieldLog li{display:grid;grid-template-columns:5.5rem minmax(0,1fr);align-items:center;gap:.5rem;min-height:42px;padding:.28rem .55rem;border:1px solid #5a777a;color:#f5fafa}.fieldLog li:nth-child(1){background:#403f33}.fieldLog li:nth-child(2){background:#353b49}.fieldLog li:nth-child(3){background:#443544}.fieldLog li:nth-child(4){background:#293f42}.fieldLog p{margin:.5rem 0}.fieldLog button{margin-top:.2rem}.fieldLog .fieldLogAxis{color:#d3e4e4;font-weight:700}.nextExpedition{border:1px solid #52797c;border-left:4px solid #e2bb72;background:#17282b;border-radius:8px;padding:.55rem .7rem;margin:.6rem 0;color:#f0f7f6}.nextExpedition p{margin:.25rem 0}.nextExpedition strong{color:#ffdfa0}.nextExpedition button{margin:.25rem .35rem .1rem 0}.nextExpedition small{color:#d1e4e3}.nextExpedition details{margin-top:.35rem}.nextExpedition summary{cursor:pointer}.nextExpedition ul{margin:.4rem 0;padding-left:1.2rem}</style><section class="welcome" id="welcomeScreen" aria-labelledby="welcomeTitle">
 <svg class="welcomeLandscape" aria-hidden="true" viewBox="0 0 960 640" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="welcomeSky" x2="1" y2="1"><stop stop-color="#152e3a"/><stop offset="1" stop-color="#0c141c"/></linearGradient></defs><path fill="url(#welcomeSky)" d="M0 0h960v640H0z"/><circle fill="#f0bd67" cx="775" cy="125" r="39" opacity=".7"/><path fill="#233c43" d="M0 274l152-83 135 39 126-98 119 110 144-10 113-76 171 70v414H0z"/><path fill="#41504a" d="M0 328l181-64 151 48 149-36 146 46 151-63 182 38v343H0z"/><path fill="#695740" d="M0 390l184-43 144 36 161-24 159 27 139-49 173 26v277H0z"/><path fill="#483f37" d="M0 472l162-30 170 40 219-42 112 23 155-36 142 28v185H0z"/><path fill="#27333a" d="M0 566l218-41 157 28 202-28 163 32 220-49v132H0z"/><path d="M0 418l180-39 149 35 164-32 151 31 137-42 179 18M0 498l163-30 173 42 214-40 114 23 155-37 141 28" stroke="#c19a68" stroke-width="3" opacity=".35" fill="none"/></svg>
 <div class="welcomeCard"><p class="welcomeKicker">Steno Institute · Field Operations</p>
 <h1 id="welcomeTitle">Fossil Hunters</h1>
@@ -58,7 +58,10 @@
 <div class="hudGauge"><span class="hudLabel">Depth</span><b id="depth"></b><span class="hudHint" id="hudLayer"></span></div>
 <div class="hudGauge" id="fuelGauge"><span class="hudLabel">Fuel</span><b id="fuel"></b><span class="hudMeter" aria-hidden="true"><i class="hudFill" id="fuelbar"></i><i class="hudReserveMark" id="hudReserveMark" hidden></i></span><span class="hudHint" id="hudFuelNote"></span></div>
 <div class="hudGauge" id="cargoGauge"><span class="hudLabel">Cargo</span><b id="cargo"></b><span class="hudMeter" aria-hidden="true"><i class="hudFill" id="hudCargoBar"></i></span><span class="hudHint" id="hudCargoNote"></span></div>
-<p class="firstDrillJob" id="firstDrillJob" hidden><strong>First job:</strong> Drill down, find a fossil, then return to base. Try Scan to compare two routes.</p></section><div class="panel" id="mentor"><div style="display:flex;align-items:center;gap:12px"><svg width="64" height="64" viewBox="0 0 32 32" role="img" aria-label="Mr. Wheeler wearing a brown explorer hat" style="image-rendering:pixelated"><path fill="#79502e" d="M8 3h16v7h5v4H3v-4h5z"/><path fill="#e5b28a" d="M9 14h14v11H9z"/><path fill="#49352b" d="M9 20h4v2h6v-2h4v7H9z"/><path fill="#376d7d" d="M12 16h2v2h-2zm6 0h2v2h-2zM5 27h22v5H5z"/><path fill="#b78d52" d="M5 27h5v5H5zm17 0h5v5h-5z"/></svg><div><b class="gold">Mr. Wheeler · Steno Institute</b><p id="log" aria-live="polite"></p><p id="caption" aria-label="Mr. Wheeler captions" aria-live="polite"></p></div></div></div><section id="scanRoutes" aria-label="Scanner route choices" hidden></section>
+<p class="firstDrillJob" id="firstDrillJob" hidden><strong>First job:</strong> Drill down, find a fossil, then return to base. Try Scan to compare two routes.</p></section><section class="nextExpedition" aria-labelledby="nextExpeditionTitle">
+<strong id="nextExpeditionTitle">Next step</strong><p id="nextExpeditionText" role="status" aria-atomic="true"></p>
+<div id="nextExpeditionActions"></div><details><summary>How to unlock areas</summary><ul id="expeditionUnlockList"></ul></details>
+</section><div class="panel" id="mentor"><div style="display:flex;align-items:center;gap:12px"><svg width="64" height="64" viewBox="0 0 32 32" role="img" aria-label="Mr. Wheeler wearing a brown explorer hat" style="image-rendering:pixelated"><path fill="#79502e" d="M8 3h16v7h5v4H3v-4h5z"/><path fill="#e5b28a" d="M9 14h14v11H9z"/><path fill="#49352b" d="M9 20h4v2h6v-2h4v7H9z"/><path fill="#376d7d" d="M12 16h2v2h-2zm6 0h2v2h-2zM5 27h22v5H5z"/><path fill="#b78d52" d="M5 27h5v5H5zm17 0h5v5h-5z"/></svg><div><b class="gold">Mr. Wheeler · Steno Institute</b><p id="log" aria-live="polite"></p><p id="caption" aria-label="Mr. Wheeler captions" aria-live="polite"></p></div></div></div><section id="scanRoutes" aria-label="Scanner route choices" hidden></section>
 <section id="trailheads" class="trailheads" aria-label="Choose a canyon trailhead" hidden>
 <button type="button" id="westTrail" class="trailhead west" aria-pressed="false"><b>← West · Survey Tunnel</b><small id="westForecast">Open tunnel · quick fossil</small></button>
 <button type="button" id="eastTrail" class="trailhead east" aria-pressed="false"><b>East · Hard Rock Shaft →</b><small id="eastForecast">Uncut rock · bonus expedition</small></button>
@@ -251,7 +254,7 @@ function expeditionLab(stage=0){
   if(!q){
     state.completed.push(state.expedition);
     state.bank+=180;save();refresh();say('Field check complete.','breakthrough');playEffect('research');
-    dialog("Expedition complete",state.expedition===1?"New evidence recorded. +180 RC. Strata Silver and Amethyst Pearl (Rare) are now available in the Workshop.":"New evidence recorded. +180 RC.",[["Return to mission board",close]]);
+    dialog("Expedition complete",state.expedition===1?"Between the Marks is now open. +180 RC. Strata Silver and Amethyst Pearl are also available in the Workshop.":"New evidence recorded. +180 RC.",state.expedition===1?[["Go to Between the Marks",()=>{close();switchExpedition(2)}],["Stay at base",close]]:[["Return to mission board",close]]);
     return;
   }
   const heading=state.expedition===1?(stage===0?'Across the Canyon · Practice example':'Rock-Layer Mystery · '+stage+'/2'):exp.title+" · Field check "+(stage+1)+"/"+exp.check.length;
@@ -926,7 +929,48 @@ function lineUpTrail(col){
 }
 $('westTrail').onclick=()=>lineUpTrail(canyonWest.x);
 $('eastTrail').onclick=()=>lineUpTrail(canyonPocket.x);
-function refresh(){renderLayerFieldLog();renderCampEvidence();renderTrailheads();const picker=$('expedition');const unlocked=expeditions.map((e,i)=>canLaunch(i)?'1':'0').join('');
+const areaName=i=>expeditions[i].title.split(' · ').slice(1).join(' · ');
+function renderNextExpedition(){
+ const here=state.expedition, atBase=y===0&&cargo.length===0, done=state.completed.includes(here);
+ const missing=['A','B','C'].filter((_,i)=>!state.layers.includes(i));
+ let next,actions=[];
+ if(!state.master){
+   next=missing.length?'First Descent: '+(3-missing.length)+'/3 layers logged. Bring back a fossil from '+(missing.length===1?'layer ':'layers ')+missing.join(', ')+'. Then pass the Research Lab field check.':'All 3 layers logged. Pass the Research Lab field check to unlock Across the Canyon and Petrified Forest.';
+   if(!missing.length)actions=[['Open Research Lab',()=>lab()]];
+ }else if(here===0){
+   next='Deep Survey Permit earned. Choose an area to explore from base.';
+   actions=[1,FOREST].map(i=>[areaName(i),()=>switchExpedition(i)]);
+   if(canLaunch(2))actions.push([areaName(2),()=>switchExpedition(2)]);
+ }else if(!done){
+   const unlock=here===1?' to unlock Between the Marks':'';
+   const check=here===1?'Rock-Layer Mystery':'field check';
+   next=expeditionEvidence()?'Fossil logged. Finish the '+check+unlock+'.':'Bring a fossil back safely, then finish the '+check+unlock+'.';
+   if(expeditionEvidence())actions=[[here===1?'Open Rock-Layer Mystery':'Open Field Check',()=>expeditionLab()]];
+ }else{
+   next='Field check complete. Choose another area from base or keep exploring here.';
+   actions=expeditions.flatMap((_,i)=>i!==here&&canLaunch(i)?[[areaName(i),()=>switchExpedition(i)]]:[]);
+ }
+ if(!atBase&&actions.length)next+=' Return to base to continue.';
+ const panel=$('nextExpeditionTitle').parentElement;
+ const status=expeditions.map((_,i)=>canLaunch(i)?'open':'locked');
+ const key=JSON.stringify([next,atBase,actions.map(a=>a[0]),status]);
+ if(panel.dataset.progress===key)return;
+ panel.dataset.progress=key;
+ $('nextExpeditionText').textContent=next;
+ const buttons=$('nextExpeditionActions'),focused=document.activeElement;
+ const hadFocus=buttons.contains(focused);
+ buttons.replaceChildren(...(atBase?actions:[]).map(([label,run])=>{
+   const b=document.createElement('button');b.type='button';b.textContent=label;
+   b.onclick=()=>{if(!paused&&!inMuseum&&!inWorkshop&&y===0&&cargo.length===0){run();if(!b.isConnected&&!paused){$('nextExpeditionTitle').tabIndex=-1;$('nextExpeditionTitle').focus({preventScroll:true});}}};return b;
+ }));
+ if(hadFocus&&!focused.isConnected){$('nextExpeditionTitle').tabIndex=-1;$('nextExpeditionTitle').focus({preventScroll:true});}
+ const unlockCopy=['Start here.','Earn the Deep Survey Permit in First Descent.','Finish the Rock-Layer Mystery in Across the Canyon.','Earn the Deep Survey Permit in First Descent.'];
+ $('expeditionUnlockList').replaceChildren(...status.map((value,i)=>{
+   const li=document.createElement('li');
+   li.textContent=areaName(i)+(value==='open'?': Open.':': Locked. '+unlockCopy[i]);return li;
+ }));
+}
+function refresh(){renderNextExpedition();renderLayerFieldLog();renderCampEvidence();renderTrailheads();const picker=$('expedition');const unlocked=expeditions.map((e,i)=>canLaunch(i)?'1':'0').join('');
 if($('digNote').textContent!==digNotes[state.expedition])$('digNote').textContent=digNotes[state.expedition];
 if(picker.dataset.unlocked!==unlocked){picker.replaceChildren(...expeditions.map((e,i)=>{const option=document.createElement('option');option.value=i;option.textContent=e.title+(canLaunch(i)?'':(i===FOREST?' (earn the deep survey permit)':' (locked)'));option.disabled=!canLaunch(i);return option}));picker.dataset.unlocked=unlocked}
 picker.value=state.expedition;picker.disabled=y!==0||cargo.length>0;$('expeditionBrief').textContent=selected().brief;
@@ -1445,7 +1489,7 @@ const rechecks=[
 {q:'A second cliff has P below Q. Which claim is supported if the layers are undisturbed?',a:['Q is exactly 100 million years old','P is older than Q','P and Q are the same age'],correct:1,why:'Superposition supports relative order, not exact numerical age.'},
 {q:'A core has R at the top, S below R, and T below S. What is the oldest-to-youngest order?',a:['R, S, T','S, T, R','T, S, R'],correct:2,why:'Read undisturbed layers from bottom to top.'},
 {q:'Two undisturbed layers contain fossils of different sizes. What evidence best establishes their relative order?',a:['Their vertical positions','The larger fossil','The darker rock'],correct:0,why:'Vertical position supports relative age in an undisturbed sequence.'}];
-function lab(stage=0,check=false,attempt=0){if(inMuseum||y!==0||state.layers.length<3||state.master)return;if(stage===0&&!check)say('Compare the layers and choose the best evidence.','research');if(!check&&stage===investigations.length){dialog('Independent field check','Apply your reasoning to a different formation. Two correct responses unlock your deep survey permit.',[['Begin independent check',()=>lab(0,true,attempt)],['Return to base',close]]);return}if(check&&stage===2){state.master=true;state.bank+=350;save();refresh();say('Deep survey permit earned.','breakthrough');playEffect('research');dialog('Master of Strata','Field Assistant promoted! +350 RC. Deep survey permit and advanced equipment unlocked.',[['Return to workshop',()=>{close();openWorkshop()}]]);return}let q=check?rechecks[(attempt*2+stage)%rechecks.length]:investigations[stage];dialog(check?'Independent field check · '+(stage+1)+'/2':'Guided investigation · '+(stage+1)+'/3',q.q,q.a.map((t,i)=>[t,()=>{if(i===q.correct){if(check)lab(stage+1,true,attempt);else dialog('Evidence confirmed',q.why,[['Continue',()=>lab(stage+1,false,attempt)]])}else {say('Review the evidence before trying again.','retry');dialog('Revisit the evidence',q.why,[['Review investigation',()=>lab(0,false,attempt+(check?1:0))],['Return to base',close]])}}]).concat([['Leave lab',close]]))}
+function lab(stage=0,check=false,attempt=0){if(inMuseum||y!==0||state.layers.length<3||state.master)return;if(stage===0&&!check)say('Compare the layers and choose the best evidence.','research');if(!check&&stage===investigations.length){dialog('Independent field check','Apply your reasoning to a different formation. Two correct responses unlock your deep survey permit.',[['Begin independent check',()=>lab(0,true,attempt)],['Return to base',close]]);return}if(check&&stage===2){state.master=true;state.bank+=350;save();refresh();say('Deep survey permit earned.','breakthrough');playEffect('research');dialog('Areas unlocked','Deep Survey Permit earned! +350 RC. Across the Canyon and Petrified Forest are open. You can also upgrade your rig in the Workshop.',[[areaName(1),()=>{close();switchExpedition(1)}],[areaName(FOREST),()=>{close();switchExpedition(FOREST)}],['Stay at base',close],['Open Workshop',()=>{close();openWorkshop()}]]);return}let q=check?rechecks[(attempt*2+stage)%rechecks.length]:investigations[stage];dialog(check?'Independent field check · '+(stage+1)+'/2':'Guided investigation · '+(stage+1)+'/3',q.q,q.a.map((t,i)=>[t,()=>{if(i===q.correct){if(check)lab(stage+1,true,attempt);else dialog('Evidence confirmed',q.why,[['Continue',()=>lab(stage+1,false,attempt)]])}else {say('Review the evidence before trying again.','retry');dialog('Revisit the evidence',q.why,[['Review investigation',()=>lab(0,false,attempt+(check?1:0))],['Return to base',close]])}}]).concat([['Leave lab',close]]))}
 window.addEventListener('keydown',e=>{if(welcomeOpen)return;if(paused){if(e.key==='Tab')cycleOverlayFocus(e);if(e.key==='Escape'&&!$('dialog').className.includes('discoveryDialog')){e.preventDefault();close()}return}if(inWorkshop){if(e.key==='Escape'){e.preventDefault();closeWorkshop()}return}if(inMuseum&&e.target?.closest?.('select'))return;if(inMuseum&&!e.altKey&&!e.ctrlKey&&!e.metaKey){const key=e.key.toLowerCase(),dir={arrowleft:[-1,0],a:[-1,0],arrowright:[1,0],d:[1,0],arrowup:[0,-1],w:[0,-1],arrowdown:[0,1],s:[0,1]}[key];if(dir){e.preventDefault();museumMove(...dir)}else if(key==='e'){e.preventDefault();if(!e.repeat)inspectGallery()}else if(key==='escape'){e.preventDefault();closeMuseum()}return}if(paused||e.altKey||e.ctrlKey||e.metaKey)return;const field=e.target?.closest?.('button,input,select,textarea,[contenteditable]');if(field&&(!field.closest('.drillControls')||e.key===' '))return;if(['ArrowDown','ArrowUp','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();if(e.repeat&&[' ','r'].includes(e.key))return;if(e.key===' '){scan();return}if(e.key.toLowerCase()==='r'&&!paused){bankCargo();return}const key=e.key.length===1?e.key.toLowerCase():e.key;
 	const dir=moveKeys[key];if(dir&&!e.repeat)startDrillMove(key,...dir)});window.addEventListener('keyup',e=>keys.delete(e.key.length===1?e.key.toLowerCase():e.key));window.addEventListener('blur',()=>keys.clear());
 document.querySelectorAll('[data-dir]').forEach(b=>{
