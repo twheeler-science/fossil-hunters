@@ -24,7 +24,7 @@
 
 .cargoNotice{position:absolute;right:6px;bottom:100%;max-width:calc(100% - 12px);pointer-events:none;margin:0 0 4px;padding:4px 9px;border:1px solid #75958c;border-radius:6px;background:#18312f;color:#e9f4de;box-shadow:0 2px 6px #0005;font-size:.81rem;line-height:1.3}.cargoNotice:empty{opacity:0}.campOptions[hidden]{display:none}.campEvidence p:empty{display:block;margin:0}
 
-.loadout{margin:10px 0;padding:10px;border:1px solid #566c70;border-radius:8px;background:#182930}.loadout h3{margin:0 0 4px}.loadout p{margin:4px 0 9px}.rigChoices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.rigChoice{text-align:left;width:100%;margin:0;line-height:1.3}.rigChoice strong,.rigChoice span{display:block}.rigChoice span{margin-top:4px;font-size:.83em}.rigChoice .rigCardStats{margin:7px 0 0;border-top:1px solid currentColor;padding-top:6px;font-variant-numeric:tabular-nums}.rigChoice .rigCardStats span{margin-top:2px;font-size:1em}.rigChoice[aria-pressed="true"]{border:2px solid #ffd78f;background:#374b4c}.rigChoice:disabled{opacity:.75}.rigPaint{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}.rigPaint select{max-width:100%}.rigStats{color:#ffdea2;font-weight:650}.rigBody{fill:var(--bodyPaint,#9d6336)}.rigTrim{fill:var(--trimPaint,#ebbb61)}.shopRig[data-paint="chroma"] .rigTrim{fill:url(#chromaStripe)}.shopRig[data-paint="aurora"] .rigTrim{fill:url(#auroraStripe)}.shopRig[data-rig="scout"] .scoutSilhouette,.shopRig[data-rig="bore"] .boreSilhouette{display:inline}.scoutSilhouette,.boreSilhouette{display:none}@media(max-width:500px){.rigChoices{grid-template-columns:1fr}.rigPaint{display:grid}}
+.loadout{margin:10px 0;padding:10px;border:1px solid #566c70;border-radius:8px;background:#182930}.loadout h3{margin:0 0 4px}.loadout p{margin:4px 0 9px}.rigChoices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.rigChoice .rigThumb{display:block;width:48px;height:57px;max-width:95%;margin:0 auto 5px;object-fit:contain;image-rendering:pixelated}.rigChoice{text-align:left;width:100%;margin:0;line-height:1.3}.rigChoice strong,.rigChoice span{display:block}.rigChoice span{margin-top:4px;font-size:.83em}.rigChoice .rigCardStats{margin:7px 0 0;border-top:1px solid currentColor;padding-top:6px;font-variant-numeric:tabular-nums}.rigChoice .rigCardStats span{margin-top:2px;font-size:1em}.rigChoice[aria-pressed="true"]{border:2px solid #ffd78f;background:#374b4c}.rigChoice:disabled{opacity:.75}.rigPaint{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}.rigPaint select{max-width:100%}.rigStats{color:#ffdea2;font-weight:650}.rigBody{fill:var(--bodyPaint,#9d6336)}.rigTrim{fill:var(--trimPaint,#ebbb61)}.shopRig[data-paint="chroma"] .rigTrim{fill:url(#chromaStripe)}.shopRig[data-paint="aurora"] .rigTrim{fill:url(#auroraStripe)}.shopRig[data-rig="scout"] .scoutSilhouette,.shopRig[data-rig="bore"] .boreSilhouette{display:inline}.scoutSilhouette,.boreSilhouette{display:none}@media(max-width:500px){.rigChoices{grid-template-columns:1fr}.rigPaint{display:grid}}
 
 .paintCollection{border:1px solid #657e80;border-radius:8px;background:#172a32;padding:12px;margin:12px 0}.paintCollection summary{cursor:pointer;color:#ffe2a7}.paintCollection summary span{display:inline-block;margin-left:6px;color:#d4e2e3;font-size:.85rem}.paintCards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.paintCard{display:flex;flex-direction:column;align-items:flex-start;gap:5px;padding:8px;border:1px solid #647a7a;border-radius:7px;background:#1e333b}.paintCard[data-equipped="true"]{outline:2px solid #ffd78f;outline-offset:-2px}.paintSample{width:100%;height:26px;border:1px solid #b7c3be;border-radius:4px;background:linear-gradient(150deg,var(--sampleShade) 0 42%,var(--sampleMain) 43% 89%,var(--sampleShade) 90%)}.paintSample[data-paint=wildcat]{background:linear-gradient(150deg,#173966 0 13%,#285ca7 14% 62%,#70da79 63% 86%,#285ca7 87%)}.paintSample[data-paint=chroma]{background:linear-gradient(115deg,#78e4e1,#c69cff 52%,#ff9abe)}.paintSample[data-paint=aurora]{background:linear-gradient(115deg,#1b3763 10%,#59edc1 28%,#6399ff 53%,#ffc978 82%,#1b3763 100%)}.paintRarity,.paintStatus{font-size:.78rem;font-weight:700}.paintRarity{color:#e3e9e5}.paintCard[data-rarity="uncommon"] .paintRarity{color:#aee4bf}.paintCard[data-rarity="rare"] .paintRarity{color:#b9dcff}.paintCard[data-rarity="chroma"] .paintRarity{color:#f4c7ff}.paintCard p{font-size:.85rem;line-height:1.38;margin:0 0 auto}.paintCard button{width:100%;min-height:36px;margin:1px 0 0}.paintStatus{margin-top:5px;color:#dce4e4}@media(max-width:720px){.paintCards{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(pointer:coarse){.paintCard button{min-height:44px}}
 .welcome{isolation:isolate;min-height:100svh;display:grid;place-items:center;position:relative;padding:clamp(18px,5vw,56px);background:#101d24;color:#f8efe1;overflow:hidden}
@@ -69,9 +69,7 @@
 <defs><linearGradient id="chromaStripe"><stop stop-color="#78e4e1"/><stop offset=".5" stop-color="#c69cff"/><stop offset="1" stop-color="#ff9abe"/></linearGradient><linearGradient id="auroraStripe"><stop stop-color="#59edc1"/><stop offset=".52" stop-color="#6399ff"/><stop offset="1" stop-color="#ffc978"/></linearGradient><linearGradient id="garageWall" x2="0" y2="1"><stop stop-color="#34454c"/><stop offset="1" stop-color="#172125"/></linearGradient><pattern id="hazard" width="24" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path fill="#c59852" d="M0 0h12v16H0z"/><path fill="#242f34" d="M12 0h12v16H12z"/></pattern></defs>
 <path fill="url(#garageWall)" d="M0 0h640v212H0z"/><path fill="#263238" stroke="#52646b" stroke-width="5" d="M153 21h334v149H153z"/><path stroke="#405258" stroke-width="2" d="M157 52h326m-326 21h326m-326 21h326m-326 21h326m-326 21h326"/>
 <path fill="#314348" d="M0 159h640v53H0z"/><path fill="#101a1e" d="M166 171h310l45 27H120z"/><path fill="#566467" d="M184 179h273l15 8H166z"/><path fill="url(#hazard)" d="M130 197h387v8H130z"/><path fill="#273438" stroke="#52646b" stroke-width="3" d="M48 38h71v128H48zm471 0h72v128h-72z"/><path fill="#c2e3d3" d="M65 50h36v8H65zm470 0h39v8h-39zM198 27h246v5H198z"/><path stroke="#677b7c" stroke-width="3" d="M60 79h46m-46 28h46m-46 28h46m426-56h46m-46 28h46m-46 28h46"/>
-<path fill="#101c25" stroke="#718281" stroke-width="3" d="M225 128h153a18 18 0 0 1 0 36H225a18 18 0 0 1 0-36z"/><g fill="#586968" stroke="#131f27" stroke-width="3"><circle cx="228" cy="146" r="11"/><circle cx="264" cy="146" r="11"/><circle cx="303" cy="146" r="11"/><circle cx="340" cy="146" r="11"/><circle cx="378" cy="146" r="11"/></g>
-<path class="rigBody" stroke="#392d27" stroke-width="3" d="M213 102h54l22-32h68l20 28h22v29H213z"/><path class="rigTrim" d="M219 103h51l22-28h62l16 26h22v8H219z"/><path fill="#233a47" stroke="#c69354" stroke-width="3" d="M292 83h58l12 16h-82z"/><path fill="#75bdcd" d="M295 86h46l8 8h-59z"/><path fill="#fff2aa" d="M387 106h12v8h-12z"/><path fill="#75858d" stroke="#203336" stroke-width="3" d="M397 118h20l25 11-25 11h-20z"/><path fill="#c9d3d0" d="M401 123h14l11 6-11 6h-14z"/>
-<g class="scoutSilhouette" stroke="#bceee1" stroke-width="4" fill="none"><path d="M303 70V49m-10-4h20"/><circle cx="303" cy="39" r="4"/></g><path class="boreSilhouette" fill="#d98769" stroke="#202e2d" stroke-width="3" d="M413 116l35 13-35 13z"/><g class="fitted rigDrill"><path fill="#d78c3c" d="M402 119h16l12 6v7l-12 6h-16z"/></g><g class="fitted rigTank"><rect x="218" y="85" width="37" height="17" rx="7" fill="#6ea0a9" stroke="#172a33" stroke-width="2"/><path stroke="#26393d" stroke-width="3" d="M226 85v17m21-17v17"/></g><g class="fitted rigRack"><path fill="none" stroke="#c69a52" stroke-width="3" d="M214 104V78h45v26m-47-17h49"/></g><g class="fitted rigScanner"><path stroke="#69cdcf" stroke-width="3" d="M333 70V56l10-8m-14 11h10"/><circle cx="344" cy="48" r="4" fill="#9bf7e9"/></g>
+<image id="workshopRigArt" x="254" y="22" width="132" height="156" style="image-rendering:pixelated"/>
 </svg>
 <details class="paintCollection" id="paintCollection"><summary><strong>Paint collection</strong> <span id="paintProgress"></span></summary><p class="muted">Earn paint by completing fieldwork. It works on any rig and never changes how the rig performs.</p><div id="paintCards" class="paintCards"></div></details>
 <p class="garageTag" id="workshopBank"></p><h3 id="upgradeRigName">Trail Rig upgrades</h3><div id="shop" class="garageUpgrades"></div>
@@ -934,7 +932,7 @@ function renderRigLoadout(){
  const active=hasRig(state.rig)?state.rig:'starter',paintId=hasPaint(state.paint)?state.paint:'factory';
  const r=rigSpecs[active],p=paintSpecs[paintId];
  art.dataset.rig=active;art.dataset.paint=paintId;
- art.style.setProperty('--trimPaint',p.color||r.color);art.style.setProperty('--bodyPaint',p.shade||r.shade);
+ $('workshopRigArt').setAttribute('href',rigThumbnail(active,p,state).toDataURL());
  stats.textContent=r.name+' equipped · '+(surveyRange()*5)+' m scan · '+cap()+' cargo slots · '+maxFuel()+' fuel';
  box.replaceChildren(...Object.entries(rigSpecs).map(([id,rig])=>{
    const button=document.createElement('button'),title=document.createElement('strong'),desc=document.createElement('span');
@@ -957,7 +955,8 @@ function renderRigLoadout(){
      const line=document.createElement('span');line.textContent=value;readout.append(line);
    }
    button.setAttribute('aria-describedby',desc.id+' '+readout.id);
-   button.append(title,desc,readout);button.onclick=()=>{
+   const art=rigThumbnail(id,p);art.className='rigThumb';art.setAttribute('aria-hidden','true');
+   button.append(art,title,desc,readout);button.onclick=()=>{
      if(!inWorkshop||paused||y!==0||cargo.length||!hasRig(id)||active===id)return;
      state.rigUpgrades[active]=rigLevels(state);state.rig=id;useRigLevels(id);clearSurvey();clearCargoNotice();fuel=maxFuel();save();refresh();
      renderWorkshop();
@@ -1217,27 +1216,56 @@ function paintSky(ground){
   }
   if(ground>36){ctx.fillStyle='#282c2d';ctx.fillRect(264,ground-20,50,20);ctx.fillStyle='#d3ac70';ctx.fillRect(261,ground-23,56,3);ctx.fillStyle='#f1cf91';ctx.fillRect(270,ground-15,9,7);ctx.fillRect(292,ground-15,9,7);ctx.fillStyle='#62717a';ctx.fillRect(286,ground-36,2,12);ctx.fillRect(280,ground-34,13,1);ctx.fillStyle='#ffbc80';ctx.fillRect(286,ground-37,2,2);}
 }
-function paintRover(px,py,now){
-  const rig=activeRig(),paint=activePaint();
-  const pack=paint===paintSpecs.chroma?'#c69cff':paint.shade&&paint.bands?paint.shade:paint.color||rig.color;
-  ctx.fillStyle='#0005';ctx.fillRect(px+2,py+25,27,4);
-  ctx.fillStyle='#101d24';ctx.fillRect(px+1,py+19,28,9);
-  ctx.fillStyle='#52636a';ctx.fillRect(px+3,py+20,24,5);
-  for(let i=0;i<5;i++){ctx.fillStyle=(Math.floor(now/75)+i)%3?'#27343a':'#b5a487';ctx.fillRect(px+4+i*4,py+21,2,4)}
-  ctx.fillStyle='#552f27';ctx.fillRect(px+3,py+12,23,9);
-  ctx.fillStyle=pack;ctx.fillRect(px+4,py+11,22,8);ctx.fillRect(px+8,py+5,14,10);
-  ctx.fillStyle='#f5e1a1';ctx.fillRect(px+8,py+5,14,2);ctx.fillRect(px+5,py+12,20,1);
-  ctx.fillStyle='#273f50';ctx.fillRect(px+10,py+8,9,6);
-  ctx.fillStyle='#8ccee3';ctx.fillRect(px+11,py+8,7,3);
-  ctx.fillStyle='#ffdd8b';ctx.fillRect(px+24,py+13,4,3);
-  ctx.fillStyle='#dbe3e2';ctx.beginPath();ctx.moveTo(px+11,py+26);ctx.lineTo(px+23,py+26);ctx.lineTo(px+16,py+34);ctx.fill();
-  ctx.fillStyle='#87999d';ctx.fillRect(px+12,py+27,8,1);
-  if(rig===rigSpecs.scout){ctx.fillStyle='#b8f7e8';ctx.fillRect(px+13,py+1,2,6);ctx.fillRect(px+10,py+1,8,2);}
-  if(rig===rigSpecs.bore){ctx.fillStyle='#dc9c76';ctx.fillRect(px+10,py+27,13,3);}
-  if(paint===paintSpecs.wildcat){ctx.fillStyle=paint.shade;ctx.fillRect(px+4,py+11,22,8);ctx.fillStyle=paint.color;ctx.fillRect(px+5,py+12,20,2);ctx.fillRect(px+5,py+17,20,1);}
-  if(paint.bands){for(const [i,color] of paint.bands.entries()){ctx.fillStyle=color;ctx.fillRect(px+6+6*i,py+15,6,2);}}
-
+function drawRig(c,px,py,now,id,paint,upgrades={}){
+ const rig=rigSpecs[id],trim=paint.color||rig.color,body=paint.shade||rig.shade;
+ const rect=(color,x,y,w,h)=>{c.fillStyle=color;c.fillRect(px+x,py+y,w,h)};
+ const poly=(color,...pts)=>{c.fillStyle=color;c.beginPath();pts.forEach(([x,y],i)=>i?c.lineTo(px+x,py+y):c.moveTo(px+x,py+y));c.closePath();c.fill()};
+ const track=(x,y,w,h)=>{
+   rect('#14232b',x,y,w,h);rect('#566970',x+1,y+1,w-2,h-2);
+   for(let k=1;k<w-2;k+=4)rect((Math.floor(now/75)+k)%3?'#293940':'#ad9c80',x+k,y+2,2,h-3);
+ };
+ if(id==='scout'){
+   // Long, low survey buggy, with separate wheels and a radar mast.
+   poly('#172731',[2,15],[8,10],[20,10],[27,16],[28,21],[2,21]);
+   poly(body,[3,17],[10,10],[20,10],[26,16],[26,20],[3,20]);
+   poly('#81cbdf',[10,11],[18,11],[21,16],[6,16]);
+   rect(trim,4,17,22,2);rect('#ffeda2',25,16,4,2);
+   track(2,20,8,7);track(20,20,8,7);
+   rect('#8da9b0',15,5,2,6);poly('#9cf3e2',[10,4],[22,2],[21,5],[13,7]);rect('#dcffb5',18,2,2,2);
+   poly('#cbdcdd',[11,24],[19,24],[15,32]);
+ }else if(id==='bore'){
+   // Full-width armored frame and a heavy, stepped boring head.
+   track(0,19,11,10);track(19,19,11,10);
+   poly('#192832',[1,10],[6,10],[6,4],[24,4],[24,10],[29,10],[29,21],[1,21]);
+   rect(body,3,10,24,11);rect(body,7,5,16,9);rect(trim,4,11,22,3);
+   rect('#263f4d',9,7,12,4);rect('#97d7dc',10,7,10,2);
+   for(let i=0;i<3;i++){rect('#b1bcc0',3+i*3,16,2,3);rect('#b1bcc0',20+i*3,16,2,3)}
+   rect('#344952',9,20,12,8);poly('#dae4e3',[7,27],[23,27],[22,30],[19,30],[19,33],[15,36],[11,33],[11,30],[8,30]);
+   rect(trim,9,28,12,2);
+ }else{
+   // Balanced trail crawler: tall trapezoid cab and one continuous track.
+   track(1,20,28,8);
+   poly('#1a2932',[3,13],[7,13],[9,5],[20,5],[24,12],[28,13],[28,21],[3,21]);
+   poly(body,[4,14],[8,14],[10,6],[19,6],[23,13],[27,14],[27,20],[4,20]);
+   rect(trim,9,6,11,2);rect('#314d5d',10,9,10,5);rect('#9adddf',11,9,7,3);
+   rect(trim,5,16,20,2);rect('#ffe393',25,14,4,2);
+   poly('#d6dfdd',[10,25],[22,25],[16,34]);rect('#80979e',12,26,8,1);
+ }
+ if(paint.bands)paint.bands.forEach((color,i)=>rect(color,6+i*6,id==='scout'?18:15,6,2));
+ if(upgrades.tank)rect('#91bbc4',3,9,5,4);
+ if(upgrades.hold)rect('#c69a52',23,8,4,5);
+ if(upgrades.scanner)rect('#87f4de',23,3,3,3);
+ if(upgrades.drill)rect('#f3bb72',13,26,4,2);
 }
+function rigThumbnail(id,paint,upgrades){
+ const art=document.createElement('canvas');art.width=128;art.height=152;
+ const c=art.getContext('2d');c.scale(4,4);drawRig(c,1,0,0,id,paint,upgrades);return art;
+}
+function paintRover(px,py,now){
+ const id=hasRig(state.rig)?state.rig:'starter';
+ drawRig(ctx,px,py,now,id,activePaint());
+}
+
 const scannerZoom=[2.5,2,1.6,1.25,1];
 function cameraFor(col,row,scanner){
   const zoom=scannerZoom[scanner]??1,w=cv.width/zoom,h=cv.height/zoom;
