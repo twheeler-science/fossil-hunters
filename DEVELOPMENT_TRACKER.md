@@ -1,5 +1,10 @@
 # Fossil Hunters development tracker
 
+## Distinct drill rig silhouettes (Dec. 10 ET, teacher preview only)
+
+- Trail Rig is a continuous-track crawler, Scout is a low survey buggy with a radar mast, and Deep Bore is a broad armored rig with a large stepped drill. One sprite renderer drives Workshop thumbnails, the equipped display, and mining. Stats, unlocks, saves, and paint rules are unchanged.
+- Code `40f2f1f`. Chromium test fixture equipped all three with Wildcat paint, verified different Workshop images, and drilled one step with Deep Bore. Private deployment `appgdep_6b1b577a2f2881918210a477c2b245b2`. Friday’s approved student artifact is unchanged.
+
 ## Fossil rarity (Dec. 10, teacher preview and staged Friday candidate)
 
 - Five in-game specimen tiers: Common, Uncommon, Rare, Ultra Rare and Legendary. Expedition-specific field-guide clues; Ultra Rare cone and Legendary stromatolite are field finds only. Chroma remains paint-only. Existing save keys and specimen IDs are unchanged.
