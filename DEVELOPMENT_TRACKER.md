@@ -1,5 +1,10 @@
 # Fossil Hunters development tracker
 
+## Friday student release (Dec. 11)
+
+- Approved five-tier student build deployed to the existing Science Game Lab URL. Main `3e49d77`, approved exact artifact verified byte-for-byte at GitHub Pages. No Classroom edits, no merge, no private features added to this release.
+- Anonymous Chromium live welcome, Start Drilling, 5 m drill and Legendary field guide verified. Disposable same-origin prior-v0.3 fixture kept banked stromatolite, now Legendary, credits, depth and expedition count. School-managed Chromebook remains unverified.
+
 ## Field log for relative layer age (Dec. 11, private preview)
 
 - After safely banked field finds from two labeled strata, optional camp log shows the A–D rock column, recorded finds, and a reveal explaining why a lower undisturbed layer formed earlier. Excludes exchange-only specimens and forest finds; no score or gate.
