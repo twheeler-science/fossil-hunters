@@ -53,6 +53,17 @@ with sync_playwright() as p:
         expect(page.locator('#expedition')).to_have_value('2')
         expect(page.locator('#expedition option[value="3"]')).to_be_enabled()
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
+        # Simulate the last untouched fossil without drilling hundreds of unrelated tiles.
+        page.evaluate("for(const row of grid)for(const tile of row)tile.f=-1; grid[1][10].f=0")
+        btn('▼ Drill').click()
+        expect(page.get_by_role('dialog')).to_contain_text('last fossil you could reach')
+        btn('Continue').click()
+        btn('Return to base').click()
+        expect(page.get_by_role('dialog')).to_contain_text('Survey site cleared')
+        expect(page.get_by_role('dialog')).to_contain_text('Finish the field check')
+        page.get_by_role('dialog').get_by_role('button',name='New survey site',exact=True).click()
+        expect(page.get_by_role('dialog')).to_be_hidden()
+        assert page.evaluate('siteFossilsRemain()')
         assert not errors,errors
         page.close()
 print('PASS desktop and 390 px touch: clean start, bank a fossil, saved-layer checkpoint, Research unlock, direct Canyon launch, real Canyon specimen/check, direct next area and reload.')
