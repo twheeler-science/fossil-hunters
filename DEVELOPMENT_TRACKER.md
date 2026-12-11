@@ -255,3 +255,9 @@ Tim approved the Canyon rig feature for the existing student URL. Ported only th
 
 - First Descent now points to the locked Scout and Deep Bore cards before the Deep Survey Permit. The permit result names their tradeoffs and where to equip them. The Canyon camp introduces the comparison even when collapsed on a phone. The permit already unlocks both rigs and Canyon together; no new rig gate, balance change, or save migration.
 - Exact packed Chromium at desktop, 390 px, and 320 px verified locked preview, permit, actionable compare/equip controls and the existing next-area flow. The separate Canyon desktop/touch regression verified each of the three route advantages and save preservation. Source `c829f5d`, test `a842b51`. Staged on the development branch only; hosted teacher preview, live student game, and Classroom unchanged. Managed Chromebook and physical iPhone not tested.
+
+## December 11: First Descent handoff (teacher preview only)
+
+- The drill dock shows the active objective. Banking the third required stratum triggers a prompt to take the two-question field check or practice first; clearing every tile is not required. The permit reward screen has a primary Launch Next Expedition button into the existing Across the Canyon map, with its west tunnel and east challenge. Other optional destinations remain accessible without changing save keys or resets.
+- Exact packed HTML passed a real fresh-profile playthrough on desktop, 390 px and 320 px touch Chromium: dug and banked all three strata, took the check, directly launched Canyon, safely banked a new fossil and resumed it after reload. Separate Canyon rig comparison and save regression also passed. No physical Safari or managed Chromebook testing.
+- Private preview deployment: appgdep_6b1c80a5172081918f9865da84910bcd. Public main, student URL and Classroom were untouched. Ancient Seafloor is a next-area proposal, not implemented in this pass.
