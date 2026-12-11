@@ -1,5 +1,10 @@
 # Fossil Hunters development tracker
 
+## Field log for relative layer age (Dec. 11, private preview)
+
+- After safely banked field finds from two labeled strata, optional camp log shows the A–D rock column, recorded finds, and a reveal explaining why a lower undisturbed layer formed earlier. Excludes exchange-only specimens and forest finds; no score or gate.
+- Code `5682ef2`. Chromium checked A/C field sample fixture, excluded B exchange and forest samples, keyboard reveal, and drill/return display. Private deployment `appgdep_6b1be530099c8191812141a72e0d44d6`. Public main and Classroom unchanged by this development run. Managed Chromebook and narrow viewport not tested in this pass.
+
 ## Distinct drill rig silhouettes (Dec. 10 ET, teacher preview only)
 
 - Trail Rig is a continuous-track crawler, Scout is a low survey buggy with a radar mast, and Deep Bore is a broad armored rig with a large stepped drill. One sprite renderer drives Workshop thumbnails, the equipped display, and mining. Stats, unlocks, saves, and paint rules are unchanged.
