@@ -1,0 +1,62 @@
+"""Desktop and emulated touch play from a saved Canyon position; no injected seafloor finds."""
+from pathlib import Path
+from playwright.sync_api import sync_playwright, expect
+import os,sys
+with sync_playwright() as p:
+ b=p.chromium.launch(executable_path=os.environ['CHROMIUM_PATH'],args=['--no-sandbox','--disable-dev-shm-usage'])
+ for width in [1366,320]:
+  page=b.new_page(viewport={'width':width,'height':820},has_touch=width<600,is_mobile=width<600,device_scale_factor=1)
+  errors=[];page.on('pageerror',lambda error:errors.append(str(error)))
+  page.add_init_script("""if(!localStorage.getItem('test-once')){localStorage.setItem('test-once','1');localStorage.setItem('fh-deep-v03',JSON.stringify({bank:350,master:true,layers:[0,1,2],expedition:1,evidence:[1],completed:[],museum:{0:2,2:1,4:1},runs:2,safeRuns:2}));}""")
+  page.goto(Path(sys.argv[1]).resolve().as_uri())
+  button=lambda name: page.get_by_role('button',name=name,exact=True)
+  dialog=page.get_by_role('dialog')
+  def act(locator):
+   if width<600:locator.tap()
+   else:locator.click()
+  def press(name):act(button(name))
+  press('Continue Expedition')
+  assert page.locator('#expedition option[value="4"]').is_disabled()
+  act(page.locator('#campNext'))
+  press('Striped sandstone with shell X')
+  press('E3')
+  press('Both layers are dark limestone and contain crinoid fragments.')
+  expect(dialog).to_contain_text('Ancient Seafloor')
+  act(dialog.get_by_role('button',name='Explore Ancient Seafloor',exact=True))
+  expect(page.locator('#expedition')).to_have_value('4')
+  expect(page.locator('#drillObjective')).to_contain_text('0/3')
+  assert page.evaluate('musicZone()==="sea"')
+  press('Shell Bench · 10–20 m')
+  for i in range(1,5):
+   press('▼ Drill')
+   if i in [2,4]:
+    expect(dialog).to_contain_text('St. Marys' if i==2 else 'Choptank')
+    expect(dialog).to_contain_text('not a photograph')
+    press('Continue')
+  press('Return to base')
+  expect(page.locator('#drillObjective')).to_contain_text('2/3')
+  assert page.evaluate('state.layers.join(",")==="0,1,2" && state.evidence.includes(4)')
+  press('Deep Channel · 60–65 m')
+  for i in range(1,14):
+   press('▼ Drill')
+  expect(dialog).to_contain_text('Megalodon tooth')
+  expect(dialog).to_contain_text('Calvert')
+  press('Continue');press('Return to base')
+  expect(page.locator('#drillObjective')).to_contain_text('3/3')
+  act(page.locator('#campNext'))
+  press('St. Marys, because its shell is less rare.')
+  expect(dialog).to_contain_text('Layer position')
+  press('Retry field check')
+  press('Calvert, because it is lower in the undisturbed stack.')
+  press('Return to mission board')
+  press('Visit the marine museum wing')
+  expect(page.locator('#galleryMilestone')).to_contain_text('3 / 3')
+  assert page.evaluate('[11,12,13].every(id=>state.museum[id]===1) && state.completed.includes(4)')
+  page.reload()
+  press('Continue Expedition')
+  expect(page.locator('#expedition')).to_have_value('4')
+  expect(page.locator('#drillObjective')).to_contain_text('3/3')
+  assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
+  assert not errors,errors
+  print(f'PASS {width}px: Canyon unlock, shallow/deep finds, rarity correction, 3/3 museum, saved reload')
+  page.close()
