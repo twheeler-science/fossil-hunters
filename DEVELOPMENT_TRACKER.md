@@ -278,3 +278,10 @@ Tim approved the Canyon rig feature for the existing student URL. Ported only th
 - Added three local, web-optimized reference photographs: Ecphora example by RealGatba (CC0; locality not documented), Smithsonian Choptank scallops EO50966 (CC0), and documented Calvert Formation tooth from Schwenk et al., Fig. 3A (CC BY 4.0; cropped and resized). Credit, source, licensing and alt text are visible on the fossil cards. The simulated dig is not one real cliff.
 - Code `963f388`, test `70ce07b`. The exact packed artifact passed 1366 px desktop and 320 px emulated touch Chromium with the context offline: all three pictures decoded with credits, and the complete dig, optional check, museum wing and saved reload worked. Separate fresh First Descent-to-Canyon interrupted-save regression passed both widths. No physical iPhone Safari or school-managed Chromebook test.
 - Owner-only preview deployed successfully: `appgdep_6b1d5e3951608191a1d7b65a1ce81aa1` (source `0ee5733`). Student game, public main, sharing, and Classroom unchanged.
+
+
+## December 12: Ancient Seafloor map-label correction (development only)
+
+- Replaced the generic Stratum overlay in Ancient Seafloor with St. Marys, Choptank, and Calvert at the same bed starts used by the HUD and fossil cards. The standard labels remain in non-marine expeditions; no change to fossil placement, save data, difficulty, or unlocks.
+- Code `e933584`; test `7df4e36`. Exact privately packed build passed desktop (1366 px) and emulated touch (320 px) Chromium: all three marine map labels, no generic Stratum labels there, correct Calvert HUD, fossil cards and credits, rarity reasoning, museum completion and reload. Fresh First Descent–Canyon interruption and single-payout regression also passed. No physical iPhone or managed Chromebook test.
+- This correction is on the development branch only. The owner-only preview is still the prior photo-backed build; student production and Classroom are unchanged.
