@@ -8,6 +8,8 @@ with sync_playwright() as p:
   page=b.new_page(viewport={'width':width,'height':820},has_touch=width<600,is_mobile=width<600,device_scale_factor=1)
   errors=[];page.on('pageerror',lambda error:errors.append(str(error)))
   page.add_init_script("""if(!localStorage.getItem('test-once')){localStorage.setItem('test-once','1');localStorage.setItem('fh-deep-v03',JSON.stringify({bank:350,master:true,layers:[0,1,2],expedition:1,evidence:[1],completed:[],museum:{0:2,2:1,4:1},runs:2,safeRuns:2}));}""")
+  page.add_init_script(r"""window.mapLabels=new Set(); const fill=CanvasRenderingContext2D.prototype.fillText;
+  CanvasRenderingContext2D.prototype.fillText=function(t,...args){if(this.canvas.id==='world' && /^(STRATUM |ST\. MARYS$|CHOPTANK$|CALVERT$)/.test(t))window.mapLabels.add(t);return fill.call(this,t,...args)};""")
   page.goto(Path(sys.argv[1]).resolve().as_uri())
   button=lambda name: page.get_by_role('button',name=name,exact=True)
   dialog=page.get_by_role('dialog')
@@ -35,6 +37,7 @@ with sync_playwright() as p:
   expect(page.locator('#expedition')).to_have_value('4')
   expect(page.locator('#drillObjective')).to_contain_text('0/3')
   assert page.evaluate('musicZone()==="sea"')
+  page.evaluate('mapLabels.clear()')
   press('Shell Bench · 10–20 m')
   for i in range(1,5):
    press('▼ Drill')
@@ -48,6 +51,8 @@ with sync_playwright() as p:
   press('Deep Channel · 60–65 m')
   for i in range(1,14):
    press('▼ Drill')
+  assert page.evaluate("['ST. MARYS','CHOPTANK','CALVERT'].every(t=>mapLabels.has(t)) && ![...mapLabels].some(t=>t.startsWith('STRATUM '))")
+  expect(page.locator('#hudLayer')).to_contain_text('Calvert')
   expect(dialog).to_contain_text('Megalodon tooth')
   expect(dialog).to_contain_text('Calvert')
   verify_photo('Schwenk','CC BY 4.0')
