@@ -222,7 +222,8 @@ expeditions.push({title:'05 · Ancient Seafloor',brief:'A fictional Chesapeake-a
  {q:'The field log puts the Ecphora shell in the upper St. Marys bed and the megalodon tooth in the lower Calvert bed. If the rock layers have not been disturbed, which bed formed earlier?',a:['St. Marys, because its shell is less rare.','Calvert, because it is lower in the undisturbed stack.','Neither. Rarity tells you exactly how old both are.'],correct:1,why:'Calvert is below St. Marys in this undisturbed model. Layer position tells us which bed formed earlier; game rarity and depth numbers do not give an age in years.'}
 ]});
 const inForest=()=>state.expedition===FOREST,inSea=()=>state.expedition===SEA;
-const seaBed=r=>r<3?0:r<8?1:2;
+const seaBedStarts=[1,3,8];
+const seaBed=r=>r<seaBedStarts[1]?0:r<seaBedStarts[2]?1:2;
 const seaCount=()=>SEA_IDS.filter(i=>fieldCount(i)>0).length;
 const surveyBottom=()=>inForest()?12:inSea()?14:state.master?H-1:23;
 const expeditionEvidence=()=>state.evidence.includes(state.expedition);
@@ -1531,6 +1532,7 @@ function cameraFor(col,row,scanner){
 }
 function draw(now){
   const {zoom,w,h,left,top:cam}=cameraFor(x,y,state.scanner);
+  const marine=inSea(), bedRows=marine?seaBedStarts:[1,9,20,36];
   ctx.fillStyle='#112229';ctx.fillRect(0,0,cv.width,cv.height);
   ctx.save();ctx.scale(zoom,zoom);ctx.translate(-left,0);
   paintSky(-cam);
@@ -1596,7 +1598,7 @@ function draw(now){
       }
     }
   }
-  for(const row of [1,9,20,36]){
+  for(const row of bedRows){
     const yy=row*T-cam;
     if(yy<0||yy>h)continue;
     ctx.fillStyle='#ffe4ae66';ctx.fillRect(left,yy,w,1/zoom);
@@ -1608,12 +1610,13 @@ function draw(now){
   particles=particles.filter(p=>p.life>0);
   for(const p of particles){p.x+=p.vx*.016;p.y+=p.vy*.016;p.life-=.016;ctx.globalAlpha=Math.max(0,p.life*1.6);ctx.fillStyle='#ffe2ad';ctx.fillRect(p.x,p.y-cam,3,3)}ctx.globalAlpha=1;
   ctx.restore();
-  for(const row of [1,9,20,36]){
+  for(const row of bedRows){
     const yy=(row*T-cam)*zoom;
     if(yy<44||yy>cv.height-25)continue;
     ctx.fillStyle='#14252e';ctx.fillRect(10,yy+3,94,20);
     ctx.fillStyle='#ffe4ae';ctx.font='bold 13px system-ui';
-    ctx.fillText('STRATUM '+String.fromCharCode(65+layer(row)),17,yy+18);
+    const label=marine?seaBeds[seaBed(row)].toUpperCase():'STRATUM '+String.fromCharCode(65+layer(row));
+    ctx.fillText(label,17,yy+18);
   }
   ctx.fillStyle='#182c33ed';ctx.fillRect(10,9,154,29);
   ctx.fillStyle='#e6cf9d';ctx.font='bold 17px system-ui';
