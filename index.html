@@ -219,7 +219,10 @@ expeditions.push({title:"04 · Petrified Forest",brief:"Explore a fictional fore
 const SEA=4, SEA_IDS=[11,12,13], seaBeds=['St. Marys','Choptank','Calvert'];
 const seaBench={x:6,y:4},seaChannel={x:15,y:13};
 expeditions.push({title:'05 · Ancient Seafloor',brief:'A fictional Chesapeake-area dig inspired by Maryland geology. Try the Shell Bench west of camp or the Deep Channel to the east.',check:[
- {q:'The field log puts the Ecphora shell in the upper St. Marys bed and the megalodon tooth in the lower Calvert bed. If the rock layers have not been disturbed, which bed formed earlier?',a:['St. Marys, because its shell is less rare.','Calvert, because it is lower in the undisturbed stack.','Neither. Rarity tells you exactly how old both are.'],correct:1,why:'Calvert is below St. Marys in this undisturbed model. Layer position tells us which bed formed earlier; game rarity and depth numbers do not give an age in years.'}
+ {q:'The field log puts the Ecphora shell in the upper St. Marys bed and the megalodon tooth in the lower Calvert bed. If the rock layers have not been disturbed, which bed formed earlier?',a:['St. Marys, because its shell is less rare.','Calvert, because it is lower in the undisturbed stack.','Neither. Rarity tells you exactly how old both are.'],correct:1,why:'Calvert is below St. Marys in this undisturbed model. Layer position tells us which bed formed earlier; game rarity and depth numbers do not give an age in years.'},
+ {q:'A single eruption left the same ash layer at two undisturbed sites. Which conclusion is supported, and why?',seaVisual:true,
+  a:['The East fossil bed formed first, because it is closer to the surface.','The beds formed at the same time, because both are near ash.','The West fossil bed formed first: it is below the ash, and the East bed is above it.'],
+  correct:2,why:'Use the ash as one shared event. The West fossil bed was already in place when ash fell. The East fossil bed formed afterward. The diagram supports that order, not a number of years.'}
 ]});
 const inForest=()=>state.expedition===FOREST,inSea=()=>state.expedition===SEA;
 const seaBedStarts=[1,3,8];
@@ -270,6 +273,13 @@ function activateTimelineRuler(q){
  d.querySelector('.rulerClear').addEventListener('click',()=>{chosen=[];update();marks[0].focus();});
  update();
 }
+function ashOutcrops(){
+ const sites=[['West outcrop',[['Other rock','sand'],['Ash from the eruption','shale'],['West fossil bed','lime']]],['East outcrop',[['East fossil bed','lime'],['Ash from the eruption','shale'],['Other rock','sand']]]];
+ return '<figure class="outcropFigure"><figcaption>Two undisturbed outcrops · top to bottom</figcaption><div class="outcropSites">'+sites.map(([title,beds])=>
+  '<div class="outcropSite"><h3>'+title+'</h3><div role="list" aria-label="'+title+' layers from top to bottom">'+beds.map(([label,style])=>
+  '<div class="outcropBed '+style+'" role="listitem"><b>'+label+'</b></div>').join('')+'</div></div>').join('')+
+  '</div><small class="outcropCaption">Fictional sites. Compare beds to the ash marker, not to their height on the screen.</small></figure>';
+}
 function expeditionLab(stage=0){
   if(inSea()&&seaCount()<2)return;
   if(inMuseum||y!==0||!expeditionEvidence()||state.completed.includes(state.expedition))return;
@@ -285,8 +295,8 @@ function expeditionLab(stage=0){
   dialog(heading,q.q,q.a.map((a,i)=>[a,()=>{
     if(i===q.correct){if(stage===0)say('Your reasoning matches the evidence.','insight');expeditionLab(stage+1);return}
     say('Take another look before retrying.','retry');
-    dialog("Review the evidence",q.why,[["Retry field check",()=>expeditionLab(q.marks?stage:0)],["Return to base",close]]);
-  }]).concat([["Leave lab",close]]),q.marks?timelineRuler(q):q.visual?canyonOutcrops():'');
+    dialog("Review the evidence",q.why,[["Retry field check",()=>expeditionLab((q.marks||q.seaVisual)?stage:0)],["Return to base",close]]);
+  }]).concat([["Leave lab",close]]),q.marks?timelineRuler(q):q.visual?canyonOutcrops():q.seaVisual?ashOutcrops():'');
   if(q.marks)activateTimelineRuler(q);
 }
 const privateMedia = null; // PRIVATE_MEDIA_INSERTION_POINT
