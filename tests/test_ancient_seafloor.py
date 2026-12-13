@@ -64,6 +64,18 @@ with sync_playwright() as p:
   expect(dialog).to_contain_text('Layer position')
   press('Retry field check')
   press('Calvert, because it is lower in the undisturbed stack.')
+  expect(dialog).to_contain_text('A single eruption')
+  for name,labels in [('West outcrop',['Other rock','Ash from the eruption','West fossil bed']),('East outcrop',['East fossil bed','Ash from the eruption','Other rock'])]:
+   assert dialog.get_by_role('list',name=f'{name} layers from top to bottom',exact=True).get_by_role('listitem').all_text_contents()==labels
+  assert dialog.evaluate('d=>d.scrollWidth<=d.clientWidth+2')
+  before=page.evaluate('state.bank')
+  press('The beds formed at the same time, because both are near ash.')
+  expect(dialog).to_contain_text('one shared event')
+  assert page.evaluate('!state.completed.includes(4) && state.bank')==before
+  press('Retry field check')
+  expect(dialog).to_contain_text('A single eruption')
+  press('The West fossil bed formed first: it is below the ash, and the East bed is above it.')
+  assert page.evaluate('state.completed.filter(e=>e===4).length===1 && state.bank')==before+180
   press('Return to mission board')
   press('Visit the marine museum wing')
   expect(page.locator('#galleryMilestone')).to_contain_text('3 / 3')
@@ -74,5 +86,5 @@ with sync_playwright() as p:
   expect(page.locator('#drillObjective')).to_contain_text('3/3')
   assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
   assert not errors,errors
-  print(f'PASS {width}px: three credited offline photos, Canyon unlock, shallow/deep finds, rarity correction, 3/3 museum, saved reload')
+  print(f'PASS {width}px: three credited offline photos, Canyon unlock, shallow/deep finds, rarity correction, ash-marker transfer and single reward, 3/3 museum, saved reload')
   page.close()
