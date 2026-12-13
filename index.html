@@ -784,6 +784,11 @@ const extractionFuel=depth=>depth*.55;
 const fuelText=amount=>String(Number(amount.toFixed(2)));
 let surveySignals=[];
 const surveyPanel=$('scanRoutes');
+function mineBarrier(col,row){
+ if(row>surveyBottom())return inForest()||inSea()?'survey':'permit';
+ return grid[row][col].blocked?'ridge':'';
+}
+const surveyBarriers={survey:'End of the accessible survey',permit:'Deep survey permit needed',ridge:'Canyon ridge blocks this crossing'};
 function surveyEstimate(cx,cy,tx,ty,horizontalFirst,crossAt=null,loadout=null){
  const rig=loadout?.rig??activeRig(),drill=loadout?.drill??state.drill,hold=loadout?.hold??state.hold;
  let left=cargoCapacity(hold,rig)-cargo.length,needed=0,steps=[],blocked='';
@@ -796,9 +801,8 @@ function surveyEstimate(cx,cy,tx,ty,horizontalFirst,crossAt=null,loadout=null){
   for(let k=0;k<n;k++){
    if(axis==='x')cx+=d;else cy+=d;
    const t=grid[cy][cx];
-   if(cy>surveyBottom()){blocked='End of the accessible survey';return}
-   if(cy>23&&!state.master){blocked='Deep survey permit needed';return}
-   if(t.blocked){blocked='Canyon ridge blocks this crossing';return}
+   const barrier=mineBarrier(cx,cy);
+   if(barrier){blocked=surveyBarriers[barrier];return}
    const key=cy*W+cx,opened=t.open||traversed.has(key);
    if(!opened&&t.f>=0&&--left<0){blocked='Not enough cargo space on this route';return}
    needed+=opened?.35:tileFuel(t,rig,drill);
@@ -809,11 +813,61 @@ function surveyEstimate(cx,cy,tx,ty,horizontalFirst,crossAt=null,loadout=null){
  else if(horizontalFirst){shift('x',tx);shift('y',ty)}else{shift('y',ty);shift('x',tx)}
  return {needed,steps,blocked,total:needed+extractionFuel(ty)};
 }
+// Try a legal multi-turn detour only if all simple routes are blocked.
+function surveyDetour(tx,ty){
+ if(mineBarrier(tx,ty))return null;
+ const slots=cap()-cargo.length;
+ const best=new Float64Array(W*H*(slots+1)).fill(Infinity);
+ const start={c:x,r:y,n:0,cost:0},queue=[start];
+ const index=(c,r,n)=>(r*W+c)*(slots+1)+n;
+ best[index(x,y,0)]=0;
+ const directions=[[1,0,'right'],[-1,0,'left'],[0,1,'down'],[0,-1,'up']];
+ const push=node=>{
+  let i=queue.length;queue.push(node);
+  while(i>0){const p=(i-1)>>1;if(queue[p].cost<=node.cost)break;queue[i]=queue[p];i=p}
+  queue[i]=node;
+ };
+ const pop=()=>{
+  const head=queue[0],last=queue.pop();
+  if(queue.length){
+   let i=0;
+   while(i*2+1<queue.length){
+    let j=i*2+1;if(j+1<queue.length&&queue[j+1].cost<queue[j].cost)j++;
+    if(queue[j].cost>=last.cost)break;queue[i]=queue[j];i=j;
+   }
+   queue[i]=last;
+  }
+  return head;
+ };
+ while(queue.length){
+  const node=pop();
+  if(node.cost!==best[index(node.c,node.r,node.n)])continue;
+  if(node.c===tx&&node.r===ty){
+   const runs=[];
+   for(let step=node;step.prev;step=step.prev){
+    if(runs.at(-1)?.dir===step.dir)runs.at(-1).count++;
+    else runs.push({dir:step.dir,count:1});
+   }
+   return {needed:node.cost,total:node.cost+extractionFuel(ty),steps:runs.reverse().map(t=>t.count+' '+t.dir),blocked:''};
+  }
+  for(const [dx,dy,dir] of directions){
+   const c=node.c+dx,r=node.r+dy;
+   if(c<0||c>=W||r<0||r>=H||mineBarrier(c,r))continue;
+   const tile=grid[r][c],n=node.n+Number(!tile.open&&tile.f>=0);
+   if(n>slots)continue;
+   const k=index(c,r,n),cost=node.cost+tileFuel(tile);
+   if(cost>=best[k])continue;
+   best[k]=cost;push({c,r,n,cost,dir,prev:node});
+  }
+ }
+ return null;
+}
 function surveyRoute(tx,ty){
  const options=[surveyEstimate(x,y,tx,ty,true),surveyEstimate(x,y,tx,ty,false)];
  if(state.expedition===1)for(const row of [canyonRidge.top-1,canyonRidge.bottom+1])options.push(surveyEstimate(x,y,tx,ty,true,row));
  options.sort((a,b)=>Number(!!a.blocked)-Number(!!b.blocked)||a.needed-b.needed);
- return options[0];
+ const direct=options[0];
+ return direct.blocked?surveyDetour(tx,ty)||direct:direct;
 }
 function clearSurvey(){
  surveySignals=[];surveyPanel.hidden=true;surveyPanel.replaceChildren();scanUntil=0;
@@ -1294,7 +1348,7 @@ function renderWorkshop(focusKey){
  }
  if(focusKey){const next=$('upgrade-'+focusKey);(next.disabled?$('leaveWorkshop'):next).focus();}
 }
-function move(dx,dy){if(paused||inMuseum||inWorkshop)return;let nx=x+dx,ny=y+dy;if(nx<0||nx>=W||ny<0||ny>=H)return;if((inForest()||inSea())&&ny>surveyBottom()){say('End of this survey at '+(surveyBottom()*5)+' m. Search sideways for another specimen.');return}if(ny>=20&&!state.master&&ny>23){say("Research permit required below 115 m. Document three strata and visit the lab.");return}const t=grid[ny][nx];if(t.blocked){say('Canyon ridge: cannot drill through. Cross at 25 m or shallower, or at 110 m or deeper.');return}const cost=tileFuel(t);if(fuel<cost){say('Fuel depleted. Emergency return is available; recovered specimens are safe.');return}if(!t.open&&t.f>=0&&cargo.length>=cap()){say('Cargo full. Return to base to catalog specimens.');return}fuel-=cost;x=nx;y=ny;if(!warnedFuel&&fuel<reserve()+10){warnedFuel=true;say('Return reserve is running low.','fuel')}else if(firstDive&&y>0){firstDive=false;say('Your first descent has begun.','welcome')}else if(!warnedDepth&&y>=20){warnedDepth=true;say('Check your return reserve before going deeper.','depth')}if(!t.open){t.open=true;for(let i=0;i<9;i++)particles.push({x:x*T+15,y:y*T+15,vx:(Math.random()-.5)*80,vy:(Math.random()-.5)*80,life:.5});if(t.f>=0){cargo.push({id:t.f,l:layer(y),deepSurvey:!!t.deepSurvey});reportDiscovery(t.f,layer(y),!!t.deepSurvey)}else playEffect('drill')}state.best=Math.max(state.best,y*5);refresh()}
+function move(dx,dy){if(paused||inMuseum||inWorkshop)return;let nx=x+dx,ny=y+dy;if(nx<0||nx>=W||ny<0||ny>=H)return;const barrier=mineBarrier(nx,ny);if(barrier==='survey'){say('End of this survey at '+(surveyBottom()*5)+' m. Search sideways for another specimen.');return}if(barrier==='permit'){say("Research permit required below 115 m. Document three strata and visit the lab.");return}const t=grid[ny][nx];if(barrier==='ridge'){say('Canyon ridge: cannot drill through. Cross at 25 m or shallower, or at 110 m or deeper.');return}const cost=tileFuel(t);if(fuel<cost){say('Fuel depleted. Emergency return is available; recovered specimens are safe.');return}if(!t.open&&t.f>=0&&cargo.length>=cap()){say('Cargo full. Return to base to catalog specimens.');return}fuel-=cost;x=nx;y=ny;if(!warnedFuel&&fuel<reserve()+10){warnedFuel=true;say('Return reserve is running low.','fuel')}else if(firstDive&&y>0){firstDive=false;say('Your first descent has begun.','welcome')}else if(!warnedDepth&&y>=20){warnedDepth=true;say('Check your return reserve before going deeper.','depth')}if(!t.open){t.open=true;for(let i=0;i<9;i++)particles.push({x:x*T+15,y:y*T+15,vx:(Math.random()-.5)*80,vy:(Math.random()-.5)*80,life:.5});if(t.f>=0){cargo.push({id:t.f,l:layer(y),deepSurvey:!!t.deepSurvey});reportDiscovery(t.f,layer(y),!!t.deepSurvey)}else playEffect('drill')}state.best=Math.max(state.best,y*5);refresh()}
 function bankCargo(){if(paused||inMuseum||inWorkshop)return;clearCargoNotice();if(y===0&&!cargo.length){if(fuel<maxFuel()){fuel=maxFuel();clearSurvey();refresh();say('Refueled at base.')}else say('Already at base.');return}const hadFirstSurvey=firstSurveyReady(),specimenCount=cargo.length,recovered=specimenCount>0,remainingFuel=fuel,requiredFuel=reserve(),returnDepth=y*5,rescue=remainingFuel<requiredFuel;clearSurvey();fuel=Math.max(0,remainingFuel-requiredFuel);let reward=0;for(let f of cargo){state.museum[f.id]=(state.museum[f.id]||0)+1;reward+=catalog[f.id][4];if(!inForest()&&!inSea()&&!state.layers.includes(f.l)&&f.l<3)state.layers.push(f.l)}if(cargo.length||y>0)state.runs++;let exhibit=recovered&&!rescue?Object.keys(state.museum).length*8:0;if(recovered&&!rescue){state.safeRuns++;if(state.expedition>0&&!expeditionEvidence())state.evidence.push(state.expedition)}const specimenCredits=reward;reward=Math.floor(reward*(rescue?.5:1))+exhibit;
 const canyonBonus=!rescue&&state.expedition===1&&state.canyonBonus!==true&&cargo.some(f=>f.deepSurvey)?canyonPocket.bonus:0;
 const pocketLostBonus=rescue&&cargo.some(f=>f.deepSurvey);

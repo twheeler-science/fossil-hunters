@@ -1,5 +1,10 @@
 # Fossil Hunters development tracker
 
+## Scanner detours (Dec. 13 evening, development branch)
+
+- Scan keeps its straightforward routes when available. If all are blocked, it now checks for a multi-turn detour using the same accessible depth and blocked ground as the rig, available cargo slots, and actual drill fuel plus extraction reserve. No movement balance or save changes.
+- Exact locally packed Chromium build passed a forced three-turn scan and real recovery at desktop and 320 px emulated touch; blocked movement spends no fuel and the scanner respects last-slot cargo. Existing Canyon, Seafloor, and interrupted progression checks also ran. No hosted preview update, managed Chromebook or physical iPhone test, or changes to the student build or Classroom.
+
 ## Friday student release (Dec. 11)
 
 - Approved five-tier student build deployed to the existing Science Game Lab URL. Main `3e49d77`, approved exact artifact verified byte-for-byte at GitHub Pages. No Classroom edits, no merge, no private features added to this release.
