@@ -1,5 +1,11 @@
 # Fossil Hunters development tracker
 
+## December 14: student rollout at the existing URL
+
+- Tim approved promoting the complete December 14 teacher build at the same public GitHub Pages URL. Promoted only the tested HTML to main (`20b14ab`), with all previously public portrait and recordings unchanged and no edits to Classroom or the private Site.
+- Exact artifact passed 1366 px desktop and 320 px emulated touch Chromium for Canyon unlock, Seafloor field evidence, museum, reload, scanner detours and interrupted progress. Same-origin previous-student-to-new fixture retained credits, depth, museum finds, expedition progress, paint and per-rig upgrades. No student records read; managed school Chromebook and physical iPhone not verified.
+- Anonymous cache-busted public request returned the exact tested bytes (blob `8879569`).
+
 ## December 14: combined owner-only teacher preview
 
 - Deployed the exact privately packed and previously browser-tested scanner-detour build from source `4958e11` on the existing owner-only preview. Verified the rebuilt package and deployment archive match that tested HTML byte for byte. It includes the interrupted-progress prompts, named marine beds, shared ash-marker evidence check, and scanner detours.
