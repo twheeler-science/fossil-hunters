@@ -1,5 +1,10 @@
 # Fossil Hunters development tracker
 
+## December 14: restore the fast smoke check (development branch)
+
+- Refreshed the Node fixture for the Next Step panel and the current welcome, Workshop, extraction and Canyon flows. It now asserts the exact one-time permit and Canyon payouts, checks that rescue does not count as safe evidence, and runs the keyboard guard after dismissing the welcome screen.
+- `node tests/game-smoke.mjs` and `git diff --check` pass. The Node check is a fast state regression, not browser, managed Chromebook, or physical iPhone validation. No game code, assets, save format, hosted preview, production or Classroom changes.
+
 ## December 14: student rollout at the existing URL
 
 - Tim approved promoting the complete December 14 teacher build at the same public GitHub Pages URL. Promoted only the tested HTML to main (`20b14ab`), with all previously public portrait and recordings unchanged and no edits to Classroom or the private Site.
