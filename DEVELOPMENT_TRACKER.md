@@ -1,5 +1,11 @@
 # Fossil Hunters development tracker
 
+## December 14: combined owner-only teacher preview
+
+- Deployed the exact privately packed and previously browser-tested scanner-detour build from source `4958e11` on the existing owner-only preview. Verified the rebuilt package and deployment archive match that tested HTML byte for byte. It includes the interrupted-progress prompts, named marine beds, shared ash-marker evidence check, and scanner detours.
+- The earlier exact-artifact tests covered desktop and 320 px emulated touch Chromium; no physical iPhone or school-managed Chromebook test. The legacy Node smoke mock fails at startup because it does not construct the Next Step panel; use the browser regressions until the mock is refreshed.
+- Private deployment `appgdep_6b1fdb9e1eac81918c0ed6ede19ef274` succeeded and owner-only access was checked after publication. Public main, student link, and Classroom were not changed.
+
 ## Scanner detours (Dec. 13 evening, development branch)
 
 - Scan keeps its straightforward routes when available. If all are blocked, it now checks for a multi-turn detour using the same accessible depth and blocked ground as the rig, available cargo slots, and actual drill fuel plus extraction reserve. No movement balance or save changes.
