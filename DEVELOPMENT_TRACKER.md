@@ -1,5 +1,10 @@
 # Fossil Hunters development tracker
 
+## December 15: keyboard and touch verification (development branch)
+
+- Recovered the local Chromium runtime and tested the exact current development source with the private local pack. Real keyboard input at 1366 px and 320 px verifies native disclosures and museum reference links, normal drilling, and held or separate Return presses. The touch regression confirms a held or canceled touch drills only one tile and Up still works.
+- The existing Canyon and Ancient Seafloor regressions passed at both widths, including interrupted progress, retry, one-time rewards, museum evidence, and reload. These were desktop and emulated touch checks, not a physical iPhone or school-managed Chromebook test. No game code, hosting, Classroom, or student build changes.
+
 ## December 15: preserve keyboard focus and return feedback (development branch)
 
 - Mining shortcuts leave links, disclosures and other focused controls alone. Workshop and museum controls keep their native field behavior. The return shortcut preserves the safe-return report when held, whether or not Shift is down; a separate press still works at base.
