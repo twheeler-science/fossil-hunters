@@ -1,5 +1,10 @@
 # Fossil Hunters development tracker
 
+## December 15: preserve keyboard focus and return feedback (development branch)
+
+- Mining shortcuts leave links, disclosures and other focused controls alone. Workshop and museum controls keep their native field behavior. The return shortcut preserves the safe-return report when held, whether or not Shift is down; a separate press still works at base.
+- Ran the Node gameplay and keyboard regression and checked the patch with `git diff --check`. The local Chromium executable is unavailable. No fresh viewport, physical iPhone or managed Chromebook test, and no hosted or Classroom changes.
+
 ## December 14: restore the fast smoke check (development branch)
 
 - Refreshed the Node fixture for the Next Step panel and the current welcome, Workshop, extraction and Canyon flows. It now asserts the exact one-time permit and Canyon payouts, checks that rescue does not count as safe evidence, and runs the keyboard guard after dismissing the welcome screen.

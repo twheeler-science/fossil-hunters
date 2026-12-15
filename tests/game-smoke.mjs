@@ -70,5 +70,23 @@ assert.equal(go('state.completed.includes(2)'),true);
 assert.equal(c.eval('welcomeOpen'),false);
 const ev={key:' ',target:{closest:()=>({closest:()=>false})},preventDefault(){throw Error('focused controls should keep space')}};
 c.callbacks.keydown(ev);
+// A shortcut must not steal activation from a focused link or disclosure.
+for(const key of [' ','ArrowDown','r']) {
+ const nativeControl={closest:()=>null};
+ const event={key,target:{closest:s=>s.includes('a[href]')?nativeControl:null},
+  preventDefault(){assert.fail('focused links keep their native keys')}};
+ c.callbacks.keydown(event);
+}
+const keyboard=boot(), play=keyboard.eval;
+const press=(key,repeat=false)=>keyboard.callbacks.keydown({key,repeat,preventDefault(){}});
+press('ArrowDown');keyboard.callbacks.keyup({key:'ArrowDown'});
+assert.equal(play('y'),1,'normal arrow input still drills');
+assert.ok(play('fuel')<play('maxFuel()'));
+press('R');assert.equal(play('y'),0,'uppercase Return shortcut works on its initial press');
+const returnReport=keyboard.el.get('log').textContent;
+assert.match(returnReport,/Returned safely/);
+press('R',true);assert.equal(keyboard.el.get('log').textContent,returnReport,'held uppercase Return preserves the return report');
+press('r',true);assert.equal(keyboard.el.get('log').textContent,returnReport,'held lowercase Return preserves the return report');
+press('r');assert.equal(keyboard.el.get('log').textContent,'Already at base.','a separate press can still run the dock action');
 console.log('PASS: gates, drilling, no empty-return farming, mastery, rescue, evidence persistence, retry, rewards, keyboard controls.');
 
