@@ -323,3 +323,9 @@ Tim approved the Canyon rig feature for the existing student URL. Ported only th
 - After the existing layer-order question, the optional Ancient Seafloor check shows two labeled, fictional undisturbed outcrops with ash from the same eruption. Players choose a relative order and its evidence, using both fossil beds’ positions around the shared event instead of rarity, screen height, or a numeric age. The diagram has a labeled top-to-bottom reading order. Incorrect answers show an explanation and retry that item without awarding credits. This is ungraded practice, not a standalone performance assessment.
 - Code `170c82b`; test `cad6b22`. The exact packed candidate passed Chromium at 1366 px desktop and 320 px emulated touch through Canyon, the real Shell Bench and Deep Channel finds, image credits offline, both evidence checks, one 180 RC award, museum, and reload. Separate fresh First Descent-to-Canyon interruption regression passed both widths. No saved data format changes; previously completed marine checks stay complete. No managed Chromebook or physical iPhone test.
 - Staged on the development branch. No hosted teacher preview, main, student release, or Classroom changes in this pass.
+
+
+## December 16: Readable first-permit rock profiles (development only)
+
+- Added top-to-bottom, text-labeled rock profiles to selected First Descent guided and independent questions. Each check uses its own layer labels, with no age labels or highlighted answers. Existing questions, feedback, permit reward, and saves are unchanged.
+- Node smoke and the privately packed game passed real Chromium at 1366 px and 320 px emulated touch: diagram order and fit, wrong-answer exit and retry, one permit payout, and Canyon resume. No managed Chromebook, physical iPhone, hosted preview, student release, or Classroom changes.

@@ -42,11 +42,17 @@ with sync_playwright() as p:
   dock=resume_at('Start field check')
   assert page.evaluate('state.bank')==initial_bank
   assert page.evaluate('JSON.stringify(state.museum)')==initial_finds
-  dock.click();press('K')
+  dock.click()
+  layers=dialog.get_by_role('list',name='Rock layers from top to bottom')
+  expect(layers.get_by_role('listitem')).to_have_text(['Layer K','Layer M','Layer J'])
+  assert layers.evaluate('e=>{const r=e.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth}')
+  press('K')
   expect(dialog).to_contain_text('Revisit the evidence')
   dialog.get_by_role('button',name='Return to base',exact=True).click()
   expect(dock).to_be_focused()
-  dock.click();press('J');press('P is older than Q')
+  dock.click();press('J')
+  expect(layers.get_by_role('listitem')).to_have_text(['Layer Q','Layer P'])
+  press('P is older than Q')
   expect(dialog).to_contain_text('Expedition 2 unlocked')
   assert page.evaluate('state.bank')==initial_bank+350
   dock=resume_at('Launch Across the Canyon')
