@@ -329,3 +329,8 @@ Tim approved the Canyon rig feature for the existing student URL. Ported only th
 
 - Added top-to-bottom, text-labeled rock profiles to selected First Descent guided and independent questions. Each check uses its own layer labels, with no age labels or highlighted answers. Existing questions, feedback, permit reward, and saves are unchanged.
 - Node smoke and the privately packed game passed real Chromium at 1366 px and 320 px emulated touch: diagram order and fit, wrong-answer exit and retry, one permit payout, and Canyon resume. No managed Chromebook, physical iPhone, hosted preview, student release, or Classroom changes.
+
+## December 16 afternoon: Keep the rock profile beside its feedback (development only)
+
+- First Descent now keeps the same labeled rock profile beside guided-correct and incorrect-answer explanations, including an incorrect independent response. Text-only questions still give text-only feedback. This changes neither the questions and answers nor the progression, payout, or storage.
+- The exact privately packed build passed Node smoke and desktop 1366 px / emulated touch 320 px Chromium. Tests covered layer order on the feedback screens, modal focus, returning to base after a wrong answer, one permit payout, and Canyon resume. No managed Chromebook, physical iPhone, hosted preview, main, student release, or Classroom changes.
