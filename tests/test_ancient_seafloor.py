@@ -80,6 +80,7 @@ with sync_playwright() as p:
   press('Visit the marine museum wing')
   expect(page.locator('#galleryMilestone')).to_contain_text('3 / 3')
   assert page.evaluate('[11,12,13].every(id=>state.museum[id]===1) && state.completed.includes(4)')
+  page.context.set_offline(False)
   page.reload()
   press('Continue Expedition')
   expect(page.locator('#expedition')).to_have_value('4')
