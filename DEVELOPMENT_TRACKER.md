@@ -334,3 +334,8 @@ Tim approved the Canyon rig feature for the existing student URL. Ported only th
 
 - First Descent now keeps the same labeled rock profile beside guided-correct and incorrect-answer explanations, including an incorrect independent response. Text-only questions still give text-only feedback. This changes neither the questions and answers nor the progression, payout, or storage.
 - The exact privately packed build passed Node smoke and desktop 1366 px / emulated touch 320 px Chromium. Tests covered layer order on the feedback screens, modal focus, returning to base after a wrong answer, one permit payout, and Canyon resume. No managed Chromebook, physical iPhone, hosted preview, main, student release, or Classroom changes.
+
+## December 17 morning: Seafloor reload regression (development only)
+
+- Keep the offline fossil-photo check, then restore connectivity before reloading the file-based browser fixture. This isolates saved-game verification from offline navigation; no game code or save format changed.
+- The exact December 16 candidate passed Chromium at 1366 px desktop and 320 px emulated touch: Canyon-to-Seafloor unlock, three offline fossil photos, shared ash evidence, a single payout and museum progress retained after reload. No managed Chromebook, physical iPhone, hosting, or Classroom change.
