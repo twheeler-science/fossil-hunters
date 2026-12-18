@@ -1594,6 +1594,8 @@ function cameraFor(col,row,scanner){
   const top=Math.max(-72,Math.min(H*T-h,(row+.5)*T-h*.47));
   return {zoom,w,h,left,top};
 }
+// Keep essential drill movement and scanner cues; reduce decorative motion only.
+const reduceMiningMotion=globalThis.matchMedia?.("(prefers-reduced-motion: reduce)");
 function draw(now){
   const {zoom,w,h,left,top:cam}=cameraFor(x,y,state.scanner);
   const marine=inSea(), bedRows=marine?seaBedStarts:[1,9,20,36];
@@ -1670,8 +1672,9 @@ function draw(now){
   const px=x*T,py=y*T-cam;
   const glow=ctx.createRadialGradient(px+22,py+15,3,px+22,py+15,78);
   glow.addColorStop(0,'#ffe4a056');glow.addColorStop(1,'#ffc87000');ctx.fillStyle=glow;ctx.fillRect(px-56,py-63,156,156);
-  paintRover(px,py,now);
-  particles=particles.filter(p=>p.life>0);
+  const reduced=reduceMiningMotion?.matches;
+  paintRover(px,py,reduced?0:now);
+  particles=reduced?[]:particles.filter(p=>p.life>0);
   for(const p of particles){p.x+=p.vx*.016;p.y+=p.vy*.016;p.life-=.016;ctx.globalAlpha=Math.max(0,p.life*1.6);ctx.fillStyle='#ffe2ad';ctx.fillRect(p.x,p.y-cam,3,3)}ctx.globalAlpha=1;
   ctx.restore();
   for(const row of bedRows){

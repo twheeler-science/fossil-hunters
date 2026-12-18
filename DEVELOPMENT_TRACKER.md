@@ -339,3 +339,8 @@ Tim approved the Canyon rig feature for the existing student URL. Ported only th
 
 - Keep the offline fossil-photo check, then restore connectivity before reloading the file-based browser fixture. This isolates saved-game verification from offline navigation; no game code or save format changed.
 - The exact December 16 candidate passed Chromium at 1366 px desktop and 320 px emulated touch: Canyon-to-Seafloor unlock, three offline fossil photos, shared ash evidence, a single payout and museum progress retained after reload. No managed Chromebook, physical iPhone, hosting, or Classroom change.
+
+## December 18: Reduced mining motion (development only)
+
+- Mining now honors the browser's reduced-motion preference: the drill's treads stay still and decorative dust is hidden. Drill movement, scanning, the map, and progression are unchanged. The setting takes effect on the next frame without requiring a reload.
+- The branch build passed Node smoke and actual Chromium at 1366 px and 320 px emulated touch, including canvas stability, an actual drill move, and a live preference toggle. No managed Chromebook or physical iPhone test; no preview deployment, student release, or Classroom change.
