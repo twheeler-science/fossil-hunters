@@ -344,3 +344,8 @@ Tim approved the Canyon rig feature for the existing student URL. Ported only th
 
 - Mining now honors the browser's reduced-motion preference: the drill's treads stay still and decorative dust is hidden. Drill movement, scanning, the map, and progression are unchanged. The setting takes effect on the next frame without requiring a reload.
 - The branch build passed Node smoke and actual Chromium at 1366 px and 320 px emulated touch, including canvas stability, an actual drill move, and a live preference toggle. No managed Chromebook or physical iPhone test; no preview deployment, student release, or Classroom change.
+
+## December 18 afternoon: Verify media before the next approved release
+
+- Development source is intentionally unpacked. Before considering a future student release, run `python tools/check_release_media.py APPROVED_STUDENT.html CANDIDATE.html` against the local, exact artifacts. The check detects a missing media bundle, changed portrait or recording, and caption or cue changes without printing media or uploading anything.
+- An unchanged-media result is a packaging check, not release authorization or a substitute for browser playthroughs, save migration, or a managed Chromebook test.
